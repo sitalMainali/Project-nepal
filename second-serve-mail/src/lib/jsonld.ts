@@ -14,7 +14,7 @@ export function localBusinessJsonLd() {
     email: clean(site.email),
     telephone: clean(site.phone),
     image: `${site.url}/opengraph-image`,
-    logo: `${site.url}/icon.svg`,
+    logo: `${site.url}/brand/second-serve-logo.png`,
     address: {
       "@type": "PostalAddress",
       addressLocality: site.locality,

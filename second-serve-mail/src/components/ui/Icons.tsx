@@ -10,7 +10,7 @@ export function StatusIcon({ status, className = "h-5 w-5" }: { status: CompareS
     );
   if (status === "no")
     return (
-      <svg viewBox="0 0 20 20" className={`${className} text-terracotta-dark`} aria-hidden="true">
+      <svg viewBox="0 0 20 20" className={`${className} text-accent-dark`} aria-hidden="true">
         <circle cx="10" cy="10" r="9" fill="currentColor" opacity="0.15" />
         <path d="m7 7 6 6m0-6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       </svg>

@@ -18,9 +18,9 @@ export default function ResourcesIndex() {
           {resources.map((r) => (
             <li key={r.slug}>
               <Link href={`/resources/${r.slug}`} className="card group flex h-full flex-col bg-white transition-shadow hover:shadow-lg">
-                <h2 className="text-xl font-semibold group-hover:text-terracotta-dark">{r.title}</h2>
+                <h2 className="text-xl font-semibold group-hover:text-accent-dark">{r.title}</h2>
                 <p className="mt-2 flex-1 text-muted">{r.description}</p>
-                <span className="mt-4 font-semibold text-terracotta-dark">Read the guide <span aria-hidden="true">→</span></span>
+                <span className="mt-4 font-semibold text-accent-dark">Read the guide <span aria-hidden="true">→</span></span>
               </Link>
             </li>
           ))}

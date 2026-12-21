@@ -75,12 +75,12 @@ export function CookieBanner() {
         >
           <p className="text-[15px] leading-relaxed">
             We&apos;d like to use privacy-friendly analytics to see which pages help venues most. Nothing loads unless you say yes.{" "}
-            <Link href="/privacy#cookies" className="font-semibold text-gold underline underline-offset-2">
+            <Link href="/privacy#cookies" className="font-semibold text-highlight underline underline-offset-2">
               Learn more
             </Link>
           </p>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-            <button type="button" onClick={() => choose("granted")} className="min-h-[44px] rounded-full bg-gold px-5 font-semibold text-ink hover:bg-[#EDC56F]">
+            <button type="button" onClick={() => choose("granted")} className="min-h-[44px] rounded-full bg-highlight px-5 font-semibold text-ink hover:bg-highlight-light">
               Accept analytics
             </button>
             <button type="button" onClick={() => choose("denied")} className="min-h-[44px] rounded-full px-5 font-semibold text-cream ring-1 ring-inset ring-cream/40 hover:bg-white/10">
@@ -96,7 +96,7 @@ export function CookieBanner() {
 export function CookieSettingsButton() {
   if (!analyticsConfigured) return null;
   return (
-    <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))} className="inline-flex min-h-[44px] items-center text-left hover:text-gold">
+    <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))} className="inline-flex min-h-[44px] items-center text-left hover:text-highlight">
       Cookie settings
     </button>
   );

@@ -36,7 +36,7 @@ export function SectionHeading({
 }) {
   return (
     <div className={`mb-10 max-w-2xl ${center ? "mx-auto text-center" : ""}`} data-fade>
-      {eyebrow && <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-terracotta-dark">{eyebrow}</p>}
+      {eyebrow && <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-accent-dark">{eyebrow}</p>}
       <h2 id={id} className="font-serif text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
         {title}
       </h2>

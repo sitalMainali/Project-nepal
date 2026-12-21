@@ -41,14 +41,14 @@ export function Offer() {
         </article>
 
         <aside id="guarantee" className="rounded-card bg-ink p-6 text-cream sm:p-8" data-fade aria-labelledby="guarantee-title">
-          <svg viewBox="0 0 40 40" className="h-10 w-10 text-gold" aria-hidden="true">
+          <svg viewBox="0 0 40 40" className="h-10 w-10 text-highlight" aria-hidden="true">
             <path fill="currentColor" d="M20 2 6 7.4v10.2C6 26.2 12 33.4 20 36c8-2.6 14-9.8 14-18.4V7.4L20 2zm-2.2 23.6-6.6-6.6 2.6-2.6 4 4 8.4-8.4 2.6 2.6-11 11z" />
           </svg>
           <h3 id="guarantee-title" className="mt-4 text-2xl font-semibold">{guarantee.heading}</h3>
           <ul className="mt-4 space-y-3">
             {guarantee.points.map((p) => (
               <li key={p} className="flex gap-2">
-                <CheckIcon className="mt-0.5 h-5 w-5 flex-none text-gold" />
+                <CheckIcon className="mt-0.5 h-5 w-5 flex-none text-highlight" />
                 <span><T>{p}</T></span>
               </li>
             ))}

@@ -12,7 +12,7 @@ export function ProblemStrip() {
         <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
           {problems.items.map((p, i) => (
             <li key={p.title} className="border-t border-cream/20 pt-5" data-fade>
-              <p className="font-serif text-lg font-semibold text-gold">
+              <p className="font-serif text-lg font-semibold text-highlight">
                 <span className="mr-2 text-cream/70" aria-hidden="true">0{i + 1}</span>
                 {p.title}
               </p>
@@ -48,7 +48,7 @@ export function Services() {
       <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {services.items.map((s, i) => (
           <li key={s.title} className="card bg-white/80" data-fade>
-            <svg viewBox="0 0 24 24" className="h-9 w-9 rounded-xl bg-surface p-1.5 text-terracotta-dark" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="h-9 w-9 rounded-xl bg-surface p-1.5 text-accent-dark" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               {serviceIcons[i % serviceIcons.length]}
             </svg>
             <h3 className="mt-4 text-xl font-semibold">{s.title}</h3>
@@ -88,10 +88,10 @@ export function HowItWorks() {
       <ol className="relative grid grid-cols-1 gap-8 md:grid-cols-4 md:gap-6">
         {howItWorks.steps.map((s, i) => (
           <li key={s.title} className="relative pl-16 md:pl-0 md:pt-16" data-fade>
-            <span className="absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-full bg-terracotta font-serif text-lg font-semibold text-white ring-4 ring-surface">
+            <span className="absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-full bg-accent font-serif text-lg font-semibold text-white ring-4 ring-surface">
               {i + 1}
             </span>
-            <p className="text-sm font-semibold uppercase tracking-wide text-terracotta-dark">
+            <p className="text-sm font-semibold uppercase tracking-wide text-accent-dark">
               <T>{s.when}</T>
             </p>
             <h3 className="mt-1 text-2xl font-semibold">{s.title}</h3>
@@ -110,7 +110,7 @@ export function Benefits() {
       <SectionHeading id="benefits-title" eyebrow="What we do better" title={benefits.heading} />
       <ul className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {benefits.items.map((b) => (
-          <li key={b.title} className="border-l-4 border-gold pl-5" data-fade>
+          <li key={b.title} className="border-l-4 border-accent-deco pl-5" data-fade>
             <h3 className="text-xl font-semibold">{b.title}</h3>
             <p className="mt-2 leading-relaxed text-muted">{b.body}</p>
           </li>
