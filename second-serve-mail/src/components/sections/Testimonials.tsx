@@ -14,7 +14,7 @@ export function QuoteCard({ t }: { t: Testimonial }) {
         {t.photo ? (
           <Image src={t.photo} alt={`Photo of ${t.name}`} width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
         ) : (
-          <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full bg-surface font-serif font-semibold text-terracotta-dark">
+          <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full bg-surface font-serif font-semibold text-accent-dark">
             {t.name.slice(0, 1)}
           </span>
         )}
@@ -24,7 +24,7 @@ export function QuoteCard({ t }: { t: Testimonial }) {
             {t.role}, {t.venue}
           </span>
           {t.sourceUrl && (
-            <a href={t.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-terracotta-dark underline underline-offset-2">
+            <a href={t.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-accent-dark underline underline-offset-2">
               View original review<span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
@@ -37,7 +37,7 @@ export function QuoteCard({ t }: { t: Testimonial }) {
 export function CaseStudyCard({ c }: { c: CaseStudy }) {
   return (
     <article className="card bg-white">
-      <p className="text-sm font-semibold uppercase tracking-wide text-terracotta-dark">Case study · {c.period}</p>
+      <p className="text-sm font-semibold uppercase tracking-wide text-accent-dark">Case study · {c.period}</p>
       <h3 className="mt-1 text-2xl font-semibold">{c.venue}</h3>
       <p className="mt-2 text-muted">{c.summary}</p>
       <table className="mt-4 w-full text-left text-sm">
@@ -67,11 +67,11 @@ export function EarlyResults({ showReviewsLink = true }: { showReviewsLink?: boo
   return (
     <div className="grid grid-cols-1 gap-6 rounded-card bg-white p-6 ring-1 ring-line sm:p-10 md:grid-cols-[1.4fr_1fr] md:items-center" data-testid="early-results">
       <div>
-        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-terracotta-dark">Honest by default</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent-dark">Honest by default</p>
         <h3 className="mt-2 text-3xl font-semibold">{reviewsContent.emptyHeading}</h3>
         <p className="mt-3 leading-relaxed text-muted">{reviewsContent.emptyBody}</p>
         {showReviewsLink && (
-          <Link href="/reviews" className="mt-4 inline-flex min-h-[44px] items-center font-semibold text-terracotta-dark underline underline-offset-4">
+          <Link href="/reviews" className="mt-4 inline-flex min-h-[44px] items-center font-semibold text-accent-dark underline underline-offset-4">
             About our reviews policy
           </Link>
         )}

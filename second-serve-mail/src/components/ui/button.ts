@@ -2,10 +2,10 @@ export type Variant = "primary" | "secondary" | "ghost";
 
 const styles: Record<Variant, string> = {
   primary:
-    "bg-terracotta text-white hover:bg-terracotta-dark shadow-sm",
+    "bg-accent text-white hover:bg-accent-dark shadow-sm",
   secondary:
     "bg-transparent text-ink ring-1 ring-inset ring-ink/30 hover:bg-surface hover:ring-ink/60",
-  ghost: "text-terracotta-dark underline underline-offset-4 hover:text-ink",
+  ghost: "text-accent-dark underline underline-offset-4 hover:text-ink",
 };
 
 export function buttonClass(variant: Variant = "primary", extra = "") {

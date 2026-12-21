@@ -53,7 +53,7 @@ export function escapeHtml(s: string): string {
 }
 
 function textToHtml(text: string): string {
-  return `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;line-height:1.6;color:#1F2A24">${escapeHtml(text)
+  return `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;line-height:1.6;color:#12303A">${escapeHtml(text)
     .split("\n\n")
     .map((p) => `<p style="margin:0 0 14px">${p.replace(/\n/g, "<br>")}</p>`)
     .join("")}</div>`;

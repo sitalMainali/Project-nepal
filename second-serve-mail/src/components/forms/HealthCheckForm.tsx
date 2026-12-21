@@ -28,7 +28,7 @@ export function HealthCheckForm({ idPrefix = "hc", onDone }: { idPrefix?: string
       <SuccessPanel title="Thanks, your health check is on its way.">
         <p>We&apos;ve sent a confirmation to your inbox and will reply within two business days.</p>
         {onDone && (
-          <button type="button" onClick={onDone} className="mt-4 min-h-[44px] font-semibold text-terracotta-dark underline underline-offset-4">
+          <button type="button" onClick={onDone} className="mt-4 min-h-[44px] font-semibold text-accent-dark underline underline-offset-4">
             Close
           </button>
         )}

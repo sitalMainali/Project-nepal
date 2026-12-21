@@ -35,7 +35,7 @@ export function BookingEmbed({ height = 680 }: { height?: number }) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track("booking_click", { location: "embed-fallback" })}
-          className="font-semibold text-terracotta-dark underline underline-offset-2"
+          className="font-semibold text-accent-dark underline underline-offset-2"
         >
           Open the booking page<span className="sr-only"> (opens in a new tab)</span>
         </a>

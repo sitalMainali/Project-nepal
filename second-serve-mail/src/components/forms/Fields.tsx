@@ -113,7 +113,7 @@ export function Checkbox({ id, registration, error, children }: { id: string; re
         <input
           id={id}
           type="checkbox"
-          className="mt-0.5 h-6 w-6 flex-none cursor-pointer rounded border-[#8C8577] accent-terracotta"
+          className="mt-0.5 h-6 w-6 flex-none cursor-pointer rounded border-[#8C8577] accent-accent"
           aria-invalid={error ? "true" : "false"}
           aria-describedby={error ? `${id}-error` : undefined}
           {...registration}
@@ -131,7 +131,7 @@ export function ConsentText() {
   return (
     <>
       I agree to Second Serve Mail using these details to respond to me, as described in the{" "}
-      <Link href="/privacy" className="font-semibold text-terracotta-dark underline underline-offset-2">
+      <Link href="/privacy" className="font-semibold text-accent-dark underline underline-offset-2">
         privacy policy
       </Link>
       . We won&apos;t add you to any marketing list without asking.
@@ -158,7 +158,7 @@ export function SubmitButton({ state, children }: { state: SubmitState; children
       type="submit"
       disabled={busy}
       aria-disabled={busy}
-      className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-terracotta px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-terracotta-dark disabled:cursor-wait disabled:opacity-80 sm:w-auto"
+      className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-dark disabled:cursor-wait disabled:opacity-80 sm:w-auto"
     >
       {busy && (
         <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" aria-hidden="true">

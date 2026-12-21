@@ -6,17 +6,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#1F2A24",
-        muted: "#4A5550",
+        ink: "#12303A",
+        muted: "#4A5A62",
         cream: "#F8F3EA",
         surface: "#EFE7D6",
         line: "#D9CFBB",
-        terracotta: {
-          DEFAULT: "#B94E2A", // buttons, white text (5.0:1)
-          dark: "#9A3F20", // accent text on cream/surface (AA)
-          deco: "#D2603A", // decorative only, never for text
+        // Brand colours taken from the Second Serve logo.
+        // ink = logo navy, accent = logo burgundy.
+        accent: {
+          DEFAULT: "#7A2438", // buttons, white text (9.8:1)
+          dark: "#6C1C2C", // accent text on cream/surface (10.3:1)
+          deco: "#A2475B", // decorative only, never for small text
         },
-        gold: "#E3B04B",
+        highlight: {
+          DEFAULT: "#EAC3CB", // soft blush: highlights on navy (8.7:1 with navy text)
+          light: "#F1D3D9", // hover state
+        },
       },
       fontFamily: {
         serif: ["var(--font-fraunces)", "Georgia", "serif"],

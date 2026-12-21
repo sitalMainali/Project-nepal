@@ -16,19 +16,19 @@
   }
   p { text-wrap: pretty; }
   :focus-visible {
-    outline: 3px solid #1F2A24;
+    outline: 3px solid #12303A;
     outline-offset: 3px;
     border-radius: 6px;
   }
-  .bg-ink :focus-visible { outline-color: #E3B04B; }
-  ::selection { background: #E3B04B; color: #1F2A24; }
+  .bg-ink :focus-visible { outline-color: #EAC3CB; }
+  ::selection { background: #EAC3CB; color: #12303A; }
 }
 
 @layer components {
   /* Visible placeholder highlight so the owner can spot [THINGS TO FILL]. */
   .placeholder {
     background: #F3DE9F;
-    color: #1F2A24;
+    color: #12303A;
     border-radius: 4px;
     padding: 0 0.25em;
     font-weight: 600;
@@ -41,8 +41,8 @@
     @apply block min-h-[48px] w-full rounded-xl border border-[#8C8577] bg-white px-4 py-3 text-base text-ink placeholder:text-[#6B6F68];
   }
   .field:focus { @apply border-ink outline-none ring-2 ring-ink/80; }
-  .field[aria-invalid="true"] { @apply border-terracotta-dark ring-1 ring-terracotta-dark; }
-  .field-error { @apply mt-1.5 text-sm font-medium text-terracotta-dark; }
+  .field[aria-invalid="true"] { @apply border-accent-dark ring-1 ring-accent-dark; }
+  .field-error { @apply mt-1.5 text-sm font-medium text-accent-dark; }
   .field-hint { @apply mt-1 text-sm text-muted; }
 }
 
@@ -76,16 +76,16 @@ input[type="range"] {
 input[type="range"]::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 999px;
-  background: linear-gradient(to right, #B94E2A var(--fill, 50%), #D9CFBB var(--fill, 50%));
+  background: linear-gradient(to right, #7A2438 var(--fill, 50%), #D9CFBB var(--fill, 50%));
 }
 input[type="range"]::-moz-range-track { height: 6px; border-radius: 999px; background: #D9CFBB; }
-input[type="range"]::-moz-range-progress { height: 6px; border-radius: 999px; background: #B94E2A; }
+input[type="range"]::-moz-range-progress { height: 6px; border-radius: 999px; background: #7A2438; }
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   height: 26px; width: 26px; margin-top: -10px;
-  border-radius: 999px; background: #fff; border: 3px solid #B94E2A;
+  border-radius: 999px; background: #fff; border: 3px solid #7A2438;
   box-shadow: 0 1px 3px rgba(31, 42, 36, 0.3);
 }
 input[type="range"]::-moz-range-thumb {
-  height: 22px; width: 22px; border-radius: 999px; background: #fff; border: 3px solid #B94E2A;
+  height: 22px; width: 22px; border-radius: 999px; background: #fff; border: 3px solid #7A2438;
 }

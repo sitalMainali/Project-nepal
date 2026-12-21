@@ -17,15 +17,15 @@ export function About() {
           ) : (
             <div className="flex aspect-[4/5] w-full flex-col items-center justify-center rounded-card border-2 border-dashed border-line bg-cream p-6 text-center text-sm text-muted">
               <svg viewBox="0 0 40 40" className="mb-3 h-14 w-14" aria-hidden="true">
-                <circle cx="15" cy="20" r="11" fill="none" stroke="#D2603A" strokeWidth="1.5" />
-                <circle cx="25" cy="20" r="11" fill="none" stroke="#E3B04B" strokeWidth="1.5" />
+                <circle cx="15" cy="20" r="11" fill="none" stroke="#A2475B" strokeWidth="1.5" />
+                <circle cx="25" cy="20" r="11" fill="none" stroke="#EAC3CB" strokeWidth="1.5" />
               </svg>
               <mark className="placeholder">[FOUNDER PHOTO]</mark>
             </div>
           )}
         </div>
         <div data-fade>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-terracotta-dark">About</p>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-accent-dark">About</p>
           <h2 id="about-title" className="text-3xl font-semibold sm:text-4xl">
             <T>{about.heading}</T>
           </h2>
@@ -47,7 +47,7 @@ export function HealthCheckSection() {
     <Section id="health-check" labelledBy="hc-title">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.3fr]">
         <div data-fade>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-terracotta-dark">Free, no call needed</p>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-accent-dark">Free, no call needed</p>
           <h2 id="hc-title" className="text-3xl font-semibold sm:text-4xl">{healthCheck.heading}</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">{healthCheck.body}</p>
         </div>

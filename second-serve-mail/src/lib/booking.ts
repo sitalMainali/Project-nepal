@@ -9,7 +9,7 @@ export function bookingEmbedUrl(url: string = site.bookingUrl): string | null {
     const u = new URL(url);
     if (u.hostname.endsWith("calendly.com")) {
       u.searchParams.set("hide_gdpr_banner", "1");
-      u.searchParams.set("primary_color", "B94E2A");
+      u.searchParams.set("primary_color", "7A2438");
       return u.toString();
     }
     if (u.hostname.endsWith("cal.com")) {

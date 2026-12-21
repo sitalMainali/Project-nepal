@@ -179,7 +179,7 @@ export function Calculator() {
         <button
           type="button"
           onClick={reset}
-          className="mt-4 inline-flex min-h-[44px] items-center rounded-full px-4 font-semibold text-terracotta-dark ring-1 ring-inset ring-terracotta-dark/40 hover:bg-surface"
+          className="mt-4 inline-flex min-h-[44px] items-center rounded-full px-4 font-semibold text-accent-dark ring-1 ring-inset ring-accent-dark/40 hover:bg-surface"
         >
           Reset to defaults
         </button>
@@ -203,7 +203,7 @@ export function Calculator() {
             </div>
             <div className="col-span-2 rounded-xl bg-white/5 p-4">
               <dt className="text-sm text-cream/80">Estimated extra revenue (12 months)</dt>
-              <dd className="mt-1 font-serif text-4xl font-semibold tabular-nums text-gold sm:text-5xl" data-testid="out-revenue">
+              <dd className="mt-1 font-serif text-4xl font-semibold tabular-nums text-highlight sm:text-5xl" data-testid="out-revenue">
                 <CountUp value={results.extraRevenue} format={formatAUD} />
               </dd>
             </div>
@@ -255,7 +255,7 @@ export function Calculator() {
             aria-expanded={showEmail}
             aria-controls="calc-email-panel"
             onClick={() => setShowEmail((s) => !s)}
-            className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-gold px-6 font-semibold text-ink hover:bg-[#EDC56F]"
+            className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-highlight px-6 font-semibold text-ink hover:bg-highlight-light"
           >
             {showEmail ? "Hide email form" : "Email me this breakdown"}
           </button>

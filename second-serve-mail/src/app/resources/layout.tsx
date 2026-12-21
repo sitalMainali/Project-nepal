@@ -15,7 +15,7 @@ export default function ResourcesLayout({ children }: { children: React.ReactNod
             <CtaLink href="/#contact" event="cta_click" eventProps={{ location: "resources" }}>
               {cta.primary}
             </CtaLink>
-            <Link href="/resources" className="inline-flex min-h-[44px] items-center font-semibold text-terracotta-dark underline underline-offset-4">
+            <Link href="/resources" className="inline-flex min-h-[44px] items-center font-semibold text-accent-dark underline underline-offset-4">
               All resources
             </Link>
           </div>
