@@ -10,8 +10,8 @@ export function Footer() {
     <footer className="bg-ink text-cream">
       <div className="mx-auto grid max-w-content gap-10 px-4 pb-28 pt-14 sm:px-6 md:grid-cols-4 md:pb-14">
         <div className="md:col-span-2">
-          <div className="inline-flex rounded-xl bg-cream px-3 py-2">
-            <Logo />
+          <div className="inline-flex rounded-xl bg-cream px-4 py-3">
+            <Logo variant="full" alt="Second Serve: Emails & SMS" className="h-16 w-auto sm:h-[72px]" />
           </div>
           <p className="mt-4 max-w-sm text-cream/85">{site.tagline}</p>
           <address className="mt-4 not-italic text-cream/85">

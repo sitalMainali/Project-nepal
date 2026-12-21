@@ -97,6 +97,7 @@ Testimonials are **never auto-published**. They arrive in your Sheet and inbox. 
 - **Copy, prices, FAQs:** `src/content.ts`. Save, and the site updates.
 - **Testimonials and case studies:** add objects to `testimonials` / `caseStudies` in `content.ts`. Sections with no entries show the honest "Early results coming soon" state instead.
 - **Articles:** `src/app/resources/<slug>/page.mdx`. To add one, create a new folder with a `page.mdx` (copy an existing one), then add it to `resources` in `content.ts` so it appears on the index and in the sitemap.
+- **Logo:** files are in `public/brand/` (original, full logo, and the nav wordmark). The favicon and home-screen icon are `src/app/icon.png` and `src/app/apple-icon.png`. Replace them with files of the same name to update.
 - **Colours and fonts:** `tailwind.config.ts` and `src/app/layout.tsx`.
 
 ## Quality checks (last run)
