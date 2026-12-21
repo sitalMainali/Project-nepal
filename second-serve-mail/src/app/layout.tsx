@@ -8,6 +8,7 @@ import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { HealthCheckPrompt } from "@/components/layout/HealthCheckPrompt";
 import { MotionObserver } from "@/components/MotionObserver";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import "./globals.css";
 
 const fraunces = Fraunces({ subsets: ["latin"], display: "swap", variable: "--font-fraunces", weight: ["500", "600"] });
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <HealthCheckPrompt />
         </Suspense>
         <MotionObserver />
+        <SmoothScroll />
       </body>
     </html>
   );

@@ -47,8 +47,8 @@ export function Services() {
       <SectionHeading id="services-title" eyebrow="Services" title={services.heading} intro={services.intro} />
       <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {services.items.map((s, i) => (
-          <li key={s.title} className="card bg-white/80" data-fade>
-            <svg viewBox="0 0 24 24" className="h-9 w-9 rounded-xl bg-surface p-1.5 text-accent-dark" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <li key={s.title} className="card spotlight lift bg-white/80" data-fade data-spotlight>
+            <svg viewBox="0 0 24 24" className="icon-pop h-9 w-9 rounded-xl bg-surface p-1.5 text-accent-dark" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               {serviceIcons[i % serviceIcons.length]}
             </svg>
             <h3 className="mt-4 text-xl font-semibold">{s.title}</h3>
@@ -85,10 +85,11 @@ export function HowItWorks() {
       <SectionHeading id="how-title" eyebrow="Process" title={howItWorks.heading} intro={howItWorks.intro} />
       <div className="relative">
       <div aria-hidden="true" className="absolute left-[22px] top-0 h-full w-px bg-line md:left-0 md:top-[22px] md:h-px md:w-full" />
+      <div aria-hidden="true" data-scroll-line className="line-fill absolute left-[21px] top-0 h-full w-[3px] rounded-full bg-accent md:left-0 md:top-[21px] md:h-[3px] md:w-full" />
       <ol className="relative grid grid-cols-1 gap-8 md:grid-cols-4 md:gap-6">
         {howItWorks.steps.map((s, i) => (
           <li key={s.title} className="relative pl-16 md:pl-0 md:pt-16" data-fade>
-            <span className="absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-full bg-accent font-serif text-lg font-semibold text-white ring-4 ring-surface">
+            <span className="step-dot absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-full bg-accent font-serif text-lg font-semibold text-white ring-4 ring-surface">
               {i + 1}
             </span>
             <p className="text-sm font-semibold uppercase tracking-wide text-accent-dark">
@@ -110,7 +111,7 @@ export function Benefits() {
       <SectionHeading id="benefits-title" eyebrow="What we do better" title={benefits.heading} />
       <ul className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {benefits.items.map((b) => (
-          <li key={b.title} className="border-l-4 border-accent-deco pl-5" data-fade>
+          <li key={b.title} className="benefit border-l-4 border-accent-deco pl-5" data-fade>
             <h3 className="text-xl font-semibold">{b.title}</h3>
             <p className="mt-2 leading-relaxed text-muted">{b.body}</p>
           </li>

@@ -1,5 +1,6 @@
-import { calculatorContent, cta, faqs, reviewsContent, samples } from "@/content";
+import { calculatorContent, cta, faqs, reviewsContent, samples, services } from "@/content";
 import { Hero } from "@/components/sections/Hero";
+import { Marquee } from "@/components/motion/Marquee";
 import { Benefits, HowItWorks, IntegrationsStrip, ProblemStrip, Services } from "@/components/sections/ContentSections";
 import { Calculator } from "@/components/sections/Calculator";
 import { Comparison } from "@/components/sections/Comparison";
@@ -22,6 +23,7 @@ export default function HomePage() {
       <JsonLd data={faqJsonLd()} />
 
       <Hero />
+      <Marquee items={services.items.map((s) => s.title)} />
       <ProblemStrip />
       <Services />
       <IntegrationsStrip />
