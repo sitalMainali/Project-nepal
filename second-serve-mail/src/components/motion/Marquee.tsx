@@ -13,7 +13,7 @@ export function Marquee({ items }: { items: string[] }) {
     </ul>
   );
   return (
-    <div className="marquee bg-ink py-5 text-cream">
+    <div className="marquee bg-ink py-5 text-cream" data-pause-offscreen>
       <div className="marquee-track font-serif text-2xl font-semibold sm:text-3xl">
         {row(false)}
         {row(true)}

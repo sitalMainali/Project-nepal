@@ -7,7 +7,7 @@ import { Tilt } from "@/components/motion/Tilt";
 export function Hero() {
   const words = hero.headline.split(" ");
   return (
-    <section aria-labelledby="hero-title" className="hero relative overflow-hidden bg-cream">
+    <section aria-labelledby="hero-title" className="hero relative overflow-hidden bg-cream" data-pause-offscreen>
       {/* Drifting light behind everything */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="blob blob-a" />

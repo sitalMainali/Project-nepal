@@ -60,26 +60,25 @@ html.lenis, html.lenis body { height: auto; }
 /* Reveal on scroll, staggered through --d */
 .js [data-fade] {
   opacity: 0;
-  transform: translateY(28px) scale(0.985);
-  filter: blur(6px);
+  transform: translate3d(0, 28px, 0);
   transition:
-    opacity 0.9s var(--ease-out) var(--d, 0ms),
-    transform 0.9s var(--ease-out) var(--d, 0ms),
-    filter 0.9s var(--ease-out) var(--d, 0ms);
+    opacity 0.8s var(--ease-out) var(--d, 0ms),
+    transform 0.8s var(--ease-out) var(--d, 0ms);
 }
-.js [data-fade].in { opacity: 1; transform: none; filter: none; }
+.js [data-fade].in { opacity: 1; transform: none; }
 
 /* Scroll progress bar */
 .scroll-progress {
   position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; pointer-events: none;
   background: linear-gradient(90deg, #7A2438, #A2475B);
   transform-origin: 0 50%;
-  transform: scaleX(var(--scroll, 0));
+  transform: scaleX(0);
+  will-change: transform;
 }
 
 /* Nav lifts off the page once you scroll */
 .site-nav { transition: box-shadow 0.4s var(--ease-out), background-color 0.4s; }
-.scrolled .site-nav { box-shadow: 0 10px 30px -18px rgba(18, 48, 58, 0.35); }
+.site-nav.scrolled { box-shadow: 0 10px 30px -18px rgba(18, 48, 58, 0.35); }
 
 /* Hero: page-load choreography */
 @keyframes rise { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
@@ -91,16 +90,18 @@ html.lenis, html.lenis body { height: auto; }
 .hero .pop { animation: pop 1s var(--ease-spring) both; animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
 
 /* Hero: ambient light, rings and floating cards */
-.blob { position: absolute; border-radius: 999px; filter: blur(70px); opacity: 0.55; will-change: transform; }
-.blob-a { width: 420px; height: 420px; background: #F1D3D9; left: -120px; top: -80px; animation: drift-a 18s ease-in-out infinite alternate; }
-.blob-b { width: 380px; height: 380px; background: #EAC3CB; right: 5%; top: 30%; opacity: 0.45; animation: drift-b 22s ease-in-out infinite alternate; }
-.blob-c { width: 300px; height: 300px; background: #DCE3E8; left: 35%; bottom: -120px; animation: drift-a 26s ease-in-out infinite alternate-reverse; }
+.blob { position: absolute; border-radius: 999px; opacity: 0.7; will-change: transform; contain: strict; }
+.blob-a { width: 560px; height: 560px; background: radial-gradient(closest-side, #F1D3D9, transparent); left: -120px; top: -80px; animation: drift-a 18s ease-in-out infinite alternate; }
+.blob-b { width: 520px; height: 520px; background: radial-gradient(closest-side, #EAC3CB, transparent); right: 5%; top: 30%; opacity: 0.45; animation: drift-b 22s ease-in-out infinite alternate; }
+.blob-c { width: 440px; height: 440px; background: radial-gradient(closest-side, #DCE3E8, transparent); left: 35%; bottom: -120px; animation: drift-a 26s ease-in-out infinite alternate-reverse; }
 @keyframes drift-a { to { transform: translate3d(120px, 60px, 0) scale(1.15); } }
 @keyframes drift-b { to { transform: translate3d(-140px, -40px, 0) scale(0.9); } }
-.rings { animation: spin 60s linear infinite; }
+.rings { animation: spin 60s linear infinite; will-change: transform; }
+[data-parallax] { will-change: transform; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.float-a > *, .float-b > *, .float-c > * { will-change: transform; }
 .float-a > * { animation: float 6s ease-in-out 1.4s infinite; }
 .float-b > * { animation: float 7s ease-in-out 2s infinite; }
 .float-c > * { animation: float 5s ease-in-out 2.6s infinite; }
@@ -134,10 +135,13 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Marquee ribbon */
 .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+.marquee-track { display: flex; width: max-content; will-change: transform; animation: marquee 32s linear infinite; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .marquee-row { display: flex; gap: 2rem; padding-right: 2rem; white-space: nowrap; }
 @keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Anything marked data-pause-offscreen stops animating while out of view */
+.offscreen, .offscreen * { animation-play-state: paused !important; }
 
 /* Cards: lift and a soft spotlight that follows the cursor */
 .lift { transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
@@ -175,7 +179,7 @@ html.lenis, html.lenis body { height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js [data-fade] { opacity: 1; transform: none; filter: none; transition: none; }
+  .js [data-fade] { opacity: 1; transform: none; transition: none; }
   .blob, .rings, .marquee-track, .float-a > *, .float-b > *, .float-c > * { animation: none !important; }
   .typing { display: none; }
   .line-fill { transform: none !important; }
