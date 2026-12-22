@@ -32,7 +32,7 @@ export function Footer() {
           <p className="mt-2 text-sm text-cream/75">ABN <T>{site.abn}</T></p>
         </div>
         <nav aria-label="Footer">
-          <h2 className="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-cream/75">Explore</h2>
+          <h2 className="font-sans text-sm font-semibold text-cream/75">Explore</h2>
           <ul className="mt-3 space-y-1">
             {[
               ["/#how-it-works", "How it works"],
@@ -50,7 +50,7 @@ export function Footer() {
           </ul>
         </nav>
         <div>
-          <h2 className="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-cream/75">Legal</h2>
+          <h2 className="font-sans text-sm font-semibold text-cream/75">Legal</h2>
           <ul className="mt-3 space-y-1">
             <li><Link href="/privacy" className="inline-flex min-h-[44px] items-center hover:text-highlight">Privacy policy</Link></li>
             <li><Link href="/terms" className="inline-flex min-h-[44px] items-center hover:text-highlight">Terms</Link></li>
@@ -59,7 +59,7 @@ export function Footer() {
           </ul>
           {socials.length > 0 && (
             <>
-              <h2 className="mt-6 font-sans text-sm font-semibold uppercase tracking-[0.14em] text-cream/75">Follow</h2>
+              <h2 className="mt-6 font-sans text-sm font-semibold text-cream/75">Follow</h2>
               <ul className="mt-3 flex flex-wrap gap-x-4">
                 {socials.map((s) => (
                   <li key={s.label}>

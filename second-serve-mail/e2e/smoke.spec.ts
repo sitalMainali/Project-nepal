@@ -184,13 +184,13 @@ test.describe("mobile", () => {
     await expect(page.getByTestId("mobile-cta")).toBeVisible();
     await page.locator("#compare").scrollIntoViewIfNeeded();
     await expect(page.locator("#compare table")).toBeHidden();
-    await expect(page.getByRole("region", { name: "Doing it yourself" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Doing it yourself", exact: true })).toBeVisible();
     // No horizontal scroll
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);
     // Nothing clipped off the right edge (sections use overflow-hidden for decoration).
     const vw = page.viewportSize()!.width;
-    for (const sel of ["h1", "#hero-title + p", "#calculator h2", "#contact form"]) {
+    for (const sel of ["h1", "#hero-subhead", "#calculator h2", "#contact form"]) {
       const box = await page.locator(sel).first().boundingBox();
       expect(box!.x + box!.width, sel).toBeLessThanOrEqual(vw + 1);
     }

@@ -10,7 +10,7 @@ const TABS = [
 ] as const;
 
 function SampleBadge() {
-  return <span className="rounded-full bg-highlight/35 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-ink">Sample</span>;
+  return <span className="rounded-full bg-highlight/35 px-2.5 py-0.5 text-xs font-bold text-ink">Sample</span>;
 }
 
 export function SampleCampaigns() {
@@ -53,7 +53,6 @@ export function SampleCampaigns() {
           </button>
         ))}
       </div>
-      <p className="mt-4 text-sm text-muted">All examples are written for {samples.venue}.</p>
 
       <div role="tabpanel" id="panel-email" aria-labelledby="tab-email" hidden={active !== "email"} tabIndex={0} className="mt-6">
         <ul className="grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -71,7 +70,7 @@ export function SampleCampaigns() {
                 <p className="mt-1 text-muted">{e.preheader}</p>
               </div>
               <div className="flex flex-1 flex-col px-5 py-4">
-                <p className="font-serif text-2xl font-semibold text-accent-dark">Fig &amp; Ember</p>
+                <p className="font-serif text-3xl text-accent-dark">Fig &amp; Ember</p>
                 <div className="mt-3 space-y-3 text-[15px] leading-relaxed">
                   {e.body.map((p, i) => (
                     <p key={i}>{p}</p>
@@ -95,7 +94,7 @@ export function SampleCampaigns() {
             <li key={s.name} className="rounded-card bg-ink p-5 text-cream">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-semibold">{s.name}</p>
-                <span className="rounded-full bg-highlight px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-ink">Sample</span>
+                <span className="rounded-full bg-highlight px-2.5 py-0.5 text-xs font-bold text-ink">Sample</span>
               </div>
               <p className="mt-4 rounded-2xl rounded-tl-sm bg-cream px-4 py-3 text-[15px] leading-relaxed text-ink">{s.body}</p>
               <p className="mt-3 text-xs text-cream/75">{s.body.length} characters</p>

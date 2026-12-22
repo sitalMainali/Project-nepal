@@ -8,12 +8,12 @@ import { T } from "@/components/ui/T";
 export function Offer() {
   return (
     <Section id="pricing" labelledBy="pricing-title" tone="surface">
-      <SectionHeading id="pricing-title" eyebrow="Pricing" title={pricing.heading} intro="One simple plan per venue. No tiers to decode." />
+      <SectionHeading id="pricing-title" eyebrow="Pricing" title={pricing.heading} intro="No tiers to decode." />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.3fr_1fr]">
         <article className="rounded-card bg-white p-6 ring-2 ring-ink sm:p-8" data-fade aria-labelledby="plan-name">
-          <h3 id="plan-name" className="text-2xl font-semibold">{pricing.planName}</h3>
+          <h3 id="plan-name" className="font-serif text-3xl">{pricing.planName}</h3>
           <p className="mt-4 flex flex-wrap items-baseline gap-x-2">
-            <span className="font-serif text-4xl font-semibold" data-testid="price">
+            <span className="font-serif text-5xl" data-testid="price">
               <T>{pricing.price}</T>
             </span>
             <span className="text-muted">{pricing.priceUnit}</span>
@@ -22,7 +22,7 @@ export function Offer() {
             <li><T>{pricing.setup}</T></li>
             <li><T>{pricing.softwareCosts}</T></li>
           </ul>
-          <h4 className="mt-6 font-sans text-sm font-semibold uppercase tracking-[0.14em] text-muted">What&apos;s included</h4>
+          <h4 className="mt-6 font-sans text-sm font-semibold text-muted">What&apos;s included</h4>
           <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {pricing.includes.map((item) => (
               <li key={item} className="flex gap-2">
@@ -44,7 +44,7 @@ export function Offer() {
           <svg viewBox="0 0 40 40" className="h-10 w-10 text-highlight" aria-hidden="true">
             <path fill="currentColor" d="M20 2 6 7.4v10.2C6 26.2 12 33.4 20 36c8-2.6 14-9.8 14-18.4V7.4L20 2zm-2.2 23.6-6.6-6.6 2.6-2.6 4 4 8.4-8.4 2.6 2.6-11 11z" />
           </svg>
-          <h3 id="guarantee-title" className="mt-4 text-2xl font-semibold">{guarantee.heading}</h3>
+          <h3 id="guarantee-title" className="mt-4 font-serif text-3xl">{guarantee.heading}</h3>
           <ul className="mt-4 space-y-3">
             {guarantee.points.map((p) => (
               <li key={p} className="flex gap-2">

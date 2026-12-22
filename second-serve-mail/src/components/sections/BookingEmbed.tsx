@@ -10,7 +10,7 @@ export function BookingEmbed({ height = 680 }: { height?: number }) {
   if (!src) {
     return (
       <div className="flex min-h-[320px] flex-col items-center justify-center rounded-card border-2 border-dashed border-line bg-white p-8 text-center" data-testid="booking-placeholder">
-        <p className="font-serif text-xl font-semibold">Online booking coming soon</p>
+        <p className="font-serif text-[1.65rem] leading-tight">Online booking coming soon</p>
         <p className="mt-2 max-w-sm text-muted">
           Booking calendar: <T>{site.bookingUrl}</T>
         </p>

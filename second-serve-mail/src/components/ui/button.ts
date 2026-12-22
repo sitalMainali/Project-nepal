@@ -12,7 +12,7 @@ export function buttonClass(variant: Variant = "primary", extra = "") {
   const base =
     variant === "ghost"
       ? "inline-flex min-h-[44px] items-center font-medium"
-      : "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-[color,background-color,box-shadow,transform] duration-300 ease-out";
+      : "inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-base font-semibold transition-[color,background-color,box-shadow,transform] duration-300 ease-out";
   return `${base} ${styles[variant]} ${extra}`.trim();
 }
 

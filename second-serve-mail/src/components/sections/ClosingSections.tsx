@@ -25,11 +25,10 @@ export function About() {
           )}
         </div>
         <div data-fade>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-accent-dark">About</p>
-          <h2 id="about-title" className="text-3xl font-semibold sm:text-4xl">
+          <h2 id="about-title" className="section-title font-serif text-ink">
             <T>{about.heading}</T>
           </h2>
-          <div className="mt-5 space-y-4 text-lg leading-relaxed text-muted">
+          <div className="letter mt-6 space-y-4 text-lg leading-relaxed text-ink/85">
             {about.story.map((p, i) => (
               <p key={i}>
                 <T>{p}</T>
@@ -47,8 +46,8 @@ export function HealthCheckSection() {
     <Section id="health-check" labelledBy="hc-title">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.3fr]">
         <div data-fade>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-accent-dark">Free, no call needed</p>
-          <h2 id="hc-title" className="text-3xl font-semibold sm:text-4xl">{healthCheck.heading}</h2>
+          <p className="mb-3 text-sm font-semibold text-accent-dark">Free, no call needed</p>
+          <h2 id="hc-title" className="section-title font-serif text-ink">{healthCheck.heading}</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">{healthCheck.body}</p>
         </div>
         <div className="card bg-white" data-fade>
@@ -66,11 +65,11 @@ export function Contact() {
       <RiskReversal className="-mt-6 mb-10" />
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div>
-          <h3 className="mb-4 text-xl font-semibold">{contact.bookingHeading}</h3>
+          <h3 className="mb-4 font-serif text-[1.65rem] leading-tight">{contact.bookingHeading}</h3>
           <BookingEmbed />
         </div>
         <div>
-          <h3 className="mb-4 text-xl font-semibold">{contact.formHeading}</h3>
+          <h3 className="mb-4 font-serif text-[1.65rem] leading-tight">{contact.formHeading}</h3>
           <div className="card bg-white">
             <AuditForm />
           </div>

@@ -53,7 +53,7 @@ export function Comparison() {
       <div className="grid grid-cols-1 gap-4 md:hidden">
         {cols.map((c, ci) => (
           <section key={c} aria-label={c} className={`rounded-card bg-white p-5 ${ci === 0 ? "ring-2 ring-ink" : "ring-1 ring-line"}`}>
-            <h3 className="font-serif text-xl font-semibold">{c}</h3>
+            <h3 className="font-serif text-[1.65rem] leading-tight">{c}</h3>
             <ul className="mt-3 divide-y divide-line">
               {comparison.rows.map((row) => {
                 const cell = row.cells[ci];

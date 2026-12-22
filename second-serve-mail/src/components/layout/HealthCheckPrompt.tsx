@@ -45,23 +45,7 @@ export function HealthCheckPrompt() {
       open();
       return;
     }
-    if (SKIP_PATHS.includes(pathname)) return;
-    if (ss(SEEN_KEY) || ss(SUBMITTED_KEY)) return;
-    if (navigator.webdriver) return; // keep automated tests and crawlers unblocked
-
-    const start = Date.now();
-    const canShow = () => !ss(SEEN_KEY) && !ss(SUBMITTED_KEY) && !document.querySelector("dialog[open]");
-
-    const onLeave = (e: MouseEvent) => {
-      if (e.clientY <= 0 && !e.relatedTarget && Date.now() - start > MIN_DESKTOP_DELAY_MS && canShow()) open();
-    };
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
-    if (finePointer) document.addEventListener("mouseout", onLeave);
-    const timer = window.setTimeout(() => canShow() && open(), TIMED_DELAY_MS);
-    return () => {
-      document.removeEventListener("mouseout", onLeave);
-      window.clearTimeout(timer);
-    };
+    // No timed or exit-intent pop-up: it only opens from a ?healthcheck=1 link.
   }, [pathname, params, open]);
 
   const close = () => ref.current?.close();

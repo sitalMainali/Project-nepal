@@ -37,8 +37,8 @@ export function QuoteCard({ t }: { t: Testimonial }) {
 export function CaseStudyCard({ c }: { c: CaseStudy }) {
   return (
     <article className="card bg-white">
-      <p className="text-sm font-semibold uppercase tracking-wide text-accent-dark">Case study · {c.period}</p>
-      <h3 className="mt-1 text-2xl font-semibold">{c.venue}</h3>
+      <p className="text-sm font-semibold text-accent-dark">Case study · {c.period}</p>
+      <h3 className="mt-1 font-serif text-3xl">{c.venue}</h3>
       <p className="mt-2 text-muted">{c.summary}</p>
       <table className="mt-4 w-full text-left text-sm">
         <thead>
@@ -67,8 +67,8 @@ export function EarlyResults({ showReviewsLink = true }: { showReviewsLink?: boo
   return (
     <div className="grid grid-cols-1 gap-6 rounded-card bg-white p-6 ring-1 ring-line sm:p-10 md:grid-cols-[1.4fr_1fr] md:items-center" data-testid="early-results">
       <div>
-        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-accent-dark">Honest by default</p>
-        <h3 className="mt-2 text-3xl font-semibold">{reviewsContent.emptyHeading}</h3>
+        <p className="text-sm font-semibold text-accent-dark">Honest by default</p>
+        <h3 className="mt-2 font-serif text-4xl">{reviewsContent.emptyHeading}</h3>
         <p className="mt-3 leading-relaxed text-muted">{reviewsContent.emptyBody}</p>
         {showReviewsLink && (
           <Link href="/reviews" className="mt-4 inline-flex min-h-[44px] items-center font-semibold text-accent-dark underline underline-offset-4">
@@ -77,7 +77,7 @@ export function EarlyResults({ showReviewsLink = true }: { showReviewsLink?: boo
         )}
       </div>
       <div className="rounded-card bg-surface p-6">
-        <p className="font-serif text-xl font-semibold">Founding-client offer</p>
+        <p className="font-serif text-[1.65rem] leading-tight">Founding-client offer</p>
         <p className="mt-2 leading-relaxed">
           <T>{reviewsContent.foundingOffer}</T>
         </p>

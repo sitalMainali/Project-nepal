@@ -11,7 +11,6 @@ import Lenis from "lenis";
  * - fills [data-scroll-line] elements as they pass through the viewport (--line: 0..1)
  * - moves [data-parallax="0.15"] elements at a fraction of scroll speed
  * - pauses CSS animations inside [data-pause-offscreen] while they are out of view
- * - feeds the cursor position to [data-spotlight] cards (--mx / --my)
  *
  * Work per frame is kept small: element lists are cached, only elements
  * currently on screen are measured or moved, and nothing is written to <html>
@@ -59,7 +58,8 @@ export function SmoothScroll() {
       for (const el of lines) {
         if (!visible.has(el)) continue;
         const r = el.getBoundingClientRect();
-        const p = (vh * 0.75 - r.top) / Math.max(1, r.height > 4 ? r.height : r.width);
+        // 0 when the element's top is near the bottom of the screen, 1 about half a screen later
+        const p = (vh * 0.85 - r.top) / (r.height + vh * 0.45);
         el.style.setProperty("--line", Math.min(1, Math.max(0, p)).toFixed(3));
       }
       for (const el of parallax) {
@@ -75,36 +75,14 @@ export function SmoothScroll() {
       }
     };
 
-    let spot: HTMLElement | null = null;
-    let sx = 0;
-    let sy = 0;
-    let spotQueued = false;
-    const onMove = (e: PointerEvent) => {
-      spot = (e.target as Element | null)?.closest?.<HTMLElement>("[data-spotlight]") ?? null;
-      if (!spot) return;
-      sx = e.clientX;
-      sy = e.clientY;
-      if (spotQueued) return;
-      spotQueued = true;
-      requestAnimationFrame(() => {
-        spotQueued = false;
-        if (!spot) return;
-        const r = spot.getBoundingClientRect();
-        spot.style.setProperty("--mx", `${sx - r.left}px`);
-        spot.style.setProperty("--my", `${sy - r.top}px`);
-      });
-    };
-
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
-    window.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       io.disconnect();
       lenis?.destroy();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      window.removeEventListener("pointermove", onMove);
     };
   }, []);
 
