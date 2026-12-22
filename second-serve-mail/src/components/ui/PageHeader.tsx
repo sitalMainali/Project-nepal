@@ -4,7 +4,7 @@ export function PageHeader({ eyebrow, title, intro }: { eyebrow?: string; title:
   return (
     <div className="border-b border-line bg-surface">
       <div className="mx-auto max-w-content px-4 py-12 sm:px-6 md:py-16">
-        {eyebrow && <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-accent-dark">{eyebrow}</p>}
+        {eyebrow && <p className="mb-3 text-sm font-semibold text-accent-dark">{eyebrow}</p>}
         <h1 className="max-w-3xl font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{title}</h1>
         {intro && <div className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{intro}</div>}
       </div>

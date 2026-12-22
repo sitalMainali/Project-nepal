@@ -167,7 +167,7 @@ export function Calculator() {
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start">
       <div className="card bg-white/80" data-fade>
         <fieldset>
-          <legend className="font-serif text-xl font-semibold">Your numbers</legend>
+          <legend className="font-serif text-[1.65rem] leading-tight">Your numbers</legend>
           {MAIN_FIELDS.map(renderField)}
         </fieldset>
         <fieldset className="mt-4">
@@ -187,30 +187,30 @@ export function Calculator() {
 
       <div className="lg:sticky lg:top-24" data-fade>
         <div className="rounded-card bg-ink p-6 text-cream sm:p-8" aria-live="polite" aria-atomic="false">
-          <h3 className="font-serif text-xl font-semibold">Your estimate</h3>
+          <h3 className="font-serif text-[1.65rem] leading-tight">Your estimate</h3>
           <dl className="mt-5 grid grid-cols-2 gap-4">
             <div className="rounded-xl bg-white/5 p-4">
               <dt className="text-sm text-cream/80">Lapsed guests</dt>
-              <dd className="mt-1 font-serif text-2xl font-semibold tabular-nums" data-testid="out-lapsed">
+              <dd className="mt-1 font-serif text-3xl tabular-nums" data-testid="out-lapsed">
                 {formatNumber(results.lapsedGuests)}
               </dd>
             </div>
             <div className="rounded-xl bg-white/5 p-4">
               <dt className="text-sm text-cream/80">Guests won back</dt>
-              <dd className="mt-1 font-serif text-2xl font-semibold tabular-nums" data-testid="out-wonback">
+              <dd className="mt-1 font-serif text-3xl tabular-nums" data-testid="out-wonback">
                 {formatNumber(results.guestsWonBack)}
               </dd>
             </div>
             <div className="col-span-2 rounded-xl bg-white/5 p-4">
               <dt className="text-sm text-cream/80">Estimated extra revenue (12 months)</dt>
-              <dd className="mt-1 font-serif text-4xl font-semibold tabular-nums text-highlight sm:text-5xl" data-testid="out-revenue">
+              <dd className="mt-1 font-serif text-5xl tabular-nums text-highlight sm:text-5xl" data-testid="out-revenue">
                 <CountUp value={results.extraRevenue} format={formatAUD} />
               </dd>
             </div>
             {results.extraProfit !== null && (
               <div className="col-span-2 rounded-xl bg-white/5 p-4">
                 <dt className="text-sm text-cream/80">Estimated extra profit (at {inputs.marginPct}% margin)</dt>
-                <dd className="mt-1 font-serif text-2xl font-semibold tabular-nums" data-testid="out-profit">
+                <dd className="mt-1 font-serif text-3xl tabular-nums" data-testid="out-profit">
                   {formatAUD(results.extraProfit)}
                 </dd>
               </div>
@@ -219,7 +219,7 @@ export function Calculator() {
               <>
                 <div className="rounded-xl bg-white/5 p-4">
                   <dt className="text-sm text-cream/80">Return on fee</dt>
-                  <dd className="mt-1 font-serif text-2xl font-semibold tabular-nums" data-testid="out-roi">
+                  <dd className="mt-1 font-serif text-3xl tabular-nums" data-testid="out-roi">
                     {formatMultiple(results.returnOnFee)}
                   </dd>
                   {results.profitReturnOnFee !== null && (
@@ -228,7 +228,7 @@ export function Calculator() {
                 </div>
                 <div className="rounded-xl bg-white/5 p-4">
                   <dt className="text-sm text-cream/80">Payback period</dt>
-                  <dd className="mt-1 font-serif text-2xl font-semibold tabular-nums" data-testid="out-payback">
+                  <dd className="mt-1 font-serif text-3xl tabular-nums" data-testid="out-payback">
                     {formatPayback(results.paybackMonths)}
                   </dd>
                 </div>

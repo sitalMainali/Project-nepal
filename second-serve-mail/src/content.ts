@@ -56,12 +56,12 @@ export const site = {
 
 // ── Shared calls to action ──────────────────────────────────────────────────
 export const cta = {
-  primary: "Book a free audit",
-  secondary: "Try the revenue calculator",
+  primary: "Audit my guest list",
+  secondary: "See what it could be worth",
   /** Shown near every main call to action. */
   riskReversal:
-    "Free 20-minute call. No obligation, no lock-in contract, no hard sell.",
-  mobileBar: "Book a free audit",
+    "20 minutes, free. No contract, no pitch.",
+  mobileBar: "Audit my guest list",
 };
 
 // ── Navigation ──────────────────────────────────────────────────────────────
@@ -78,7 +78,15 @@ export const hero = {
   eyebrow: "Email & SMS for Brisbane restaurants and bars",
   headline: "Give every guest a reason to come back.",
   subhead:
-    "Second Serve Mail writes, builds and sends the welcome, win-back, birthday and booking messages that turn a first visit into a regular. Done for you, in your venue's voice, with consent handled properly.",
+    "We write and send the messages that bring guests back: a thank-you after their visit, a nudge when they go quiet, an invitation before their birthday. In your venue's voice, and you approve every one.",
+  // The dockets on the hero rail: one guest's first months, for a fictional venue.
+  dockets: [
+    { when: "Day 1", channel: "Email", title: "Thanks for last night", line: "A short note from the owner. No offer, just thanks." },
+    { when: "Day 4", channel: "Email", title: "How did we do?", line: "A Google review ask, sent to every guest, happy or not." },
+    { when: "Day 21", channel: "SMS", title: "Friday's looking good", line: "A rebook nudge timed to the night they usually come in." },
+    { when: "Day 60", channel: "Email", title: "We've missed you", line: "A win-back with dessert on us if they book this month." },
+    { when: "Birthday", channel: "Email", title: "It's your month", line: "Sent a week before, so there's time to book a group." },
+  ] as const,
   preview: {
     label: "Sample messages for a fictional venue",
     sms: {
@@ -119,28 +127,33 @@ export const problems = {
 
 // ── What we do ──────────────────────────────────────────────────────────────
 export const services = {
-  heading: "What we do",
+  heading: "What goes out, and when",
   intro:
-    "A small set of automated messages and a monthly campaign, built around how your guests actually book and dine.",
+    "Five messages that run on their own, timed to how your guests book and dine. Plus a campaign each month.",
   items: [
     {
       title: "Welcome flow",
+      fires: "After a first booking or sign-up",
       body: "A warm hello after a guest's first booking or sign-up, introducing your venue, your people and the dishes worth coming back for.",
     },
     {
       title: "Win-back campaigns",
+      fires: "When a regular goes quiet",
       body: "Friendly nudges to guests who haven't visited in a while, timed to your venue's rhythm rather than a generic template.",
     },
     {
       title: "Birthdays and milestones",
+      fires: "A week before the date",
       body: "Birthday, anniversary and 'first visit a year ago' messages that give guests a reason to celebrate with you.",
     },
     {
       title: "Booking reminders",
+      fires: "The day before they dine",
       body: "Clear SMS and email reminders that help guests keep their booking, with an easy way to change it.",
     },
     {
       title: "Monthly reports",
+      fires: "First week of every month",
       body: "A one-page, plain-English summary each month: what we sent, who opened and clicked, bookings we can trace, and what we'll try next.",
     },
   ],
@@ -149,7 +162,7 @@ export const services = {
 // ── How it works ────────────────────────────────────────────────────────────
 export const howItWorks = {
   heading: "How it works",
-  intro: "Four steps, with you approving everything before it goes out.",
+  intro: "Nothing reaches a guest until you've read it.",
   steps: [
     {
       title: "Audit",
@@ -193,9 +206,9 @@ export const calculatorContent = {
 export type CompareStatus = "yes" | "no" | "partly";
 export type CompareCell = { status: CompareStatus; note?: string };
 export const comparison = {
-  heading: "How we compare",
+  heading: "Us, doing it yourself, or a big agency",
   intro:
-    "A general, honest comparison. Every venue and every agency is different, so treat this as a guide rather than a verdict.",
+    "A general guide. Every venue and agency is different.",
   columns: ["Second Serve Mail", "Doing it yourself", "Typical big agency"] as const,
   rows: [
     {
@@ -275,7 +288,7 @@ export const comparison = {
 
 // ── What we do better ───────────────────────────────────────────────────────
 export const benefits = {
-  heading: "Why venues work with us",
+  heading: "Built by someone who works service",
   items: [
     {
       title: "Hospitality only",
@@ -307,9 +320,9 @@ export const benefits = {
 // ── Sample campaigns gallery ────────────────────────────────────────────────
 // Fictional venue. Clearly labelled as samples on the site.
 export const samples = {
-  heading: "Sample campaigns",
+  heading: "What your guests would read",
   intro:
-    "Examples written for Fig & Ember, a fictional Brisbane bistro. Your messages are written from scratch for your venue.",
+    "Written for Fig & Ember, a fictional Brisbane bistro. Yours are written from scratch.",
   venue: "Fig & Ember (fictional venue)",
   email: [
     {
@@ -417,7 +430,7 @@ export const reviewsContent = {
 
 // ── Pricing and guarantee ───────────────────────────────────────────────────
 export const pricing = {
-  heading: "Our offer",
+  heading: "One plan per venue",
   planName: "Retention program",
   price: "[YOUR PRICE]",
   priceUnit: "per venue, per month",

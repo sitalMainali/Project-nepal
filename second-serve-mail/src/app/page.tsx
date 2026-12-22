@@ -1,6 +1,6 @@
 import { calculatorContent, cta, faqs, reviewsContent, samples } from "@/content";
 import { Hero } from "@/components/sections/Hero";
-import { Benefits, HowItWorks, IntegrationsStrip, ProblemStrip, Services } from "@/components/sections/ContentSections";
+import { HowItWorks, ProblemStrip, Services } from "@/components/sections/ContentSections";
 import { Calculator } from "@/components/sections/Calculator";
 import { Comparison } from "@/components/sections/Comparison";
 import { SampleCampaigns } from "@/components/sections/SampleCampaigns";
@@ -24,7 +24,6 @@ export default function HomePage() {
       <Hero />
       <ProblemStrip />
       <Services />
-      <IntegrationsStrip />
       <HowItWorks />
 
       <Section id="calculator" labelledBy="calc-title">
@@ -39,7 +38,6 @@ export default function HomePage() {
       </Section>
 
       <Comparison />
-      <Benefits />
 
       <Section id="samples" labelledBy="samples-title" tone="surface">
         <SectionHeading id="samples-title" eyebrow="Examples" title={samples.heading} intro={samples.intro} />
