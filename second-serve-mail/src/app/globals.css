@@ -58,13 +58,18 @@
   --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.098, 1.072 31.9%, 1.009 38.5%, 0.991 42.4%, 0.984 46%, 0.992 55.4%, 1.001 66.7%, 1);
 }
 
-/* Display type: heavy and tight, with the logo's italic serif for one word */
-h1, h2, h3, h4, .font-serif { font-weight: 700; letter-spacing: -0.035em; font-synthesis: none; }
-.hero-title { font-size: clamp(3.6rem, 10.5vw, 8.6rem); line-height: 0.9; letter-spacing: -0.055em; font-weight: 800; }
-.section-title { font-size: clamp(2.3rem, 4.8vw, 4.1rem); line-height: 0.98; letter-spacing: -0.045em; }
+/* Display type: tall poster caps, with the logo's italic serif for one word */
+h1, h2, h3, h4, .font-serif { font-weight: 700; letter-spacing: -0.02em; font-synthesis: none; }
+.hero-title, .section-title, .problem .lit, .stack-title {
+  font-family: var(--font-display), Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.002em;
+}
+.hero-title { font-size: clamp(4.2rem, 11.5vw, 9.6rem); line-height: 0.88; }
+.section-title { font-size: clamp(2.6rem, 5.4vw, 4.6rem); line-height: 0.92; }
 em.accent, .font-accent {
   font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: #7A2438;
+  text-transform: none;
 }
+.hero-title em.accent, .section-title em.accent { font-size: 1.08em; line-height: 0.8; }
 .hero-title em.accent { padding-right: 0.04em; }
 .bg-ink em.accent { color: #EAC3CB; }
 
@@ -111,7 +116,7 @@ html.lenis, html.lenis body { height: auto; }
 .stack-card:active { cursor: grabbing; }
 .js .stack-card { opacity: 0; }
 .stack-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 500; opacity: 0.7; }
-.stack-title { margin-top: 26px; font-size: clamp(1.9rem, 3vw, 2.4rem); line-height: 0.98; font-weight: 700; letter-spacing: -0.035em; }
+.stack-title { margin-top: 24px; font-size: clamp(2rem, 3.2vw, 2.6rem); line-height: 0.95; }
 .stack-line { margin-top: 12px; font-size: 15.5px; line-height: 1.45; opacity: 0.82; max-width: 26ch; }
 .stack-pill { display: inline-flex; margin-top: 22px; padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; background: #12303A; color: #F8F3EA; }
 .tone-paper { background: #F8F3EA; color: #12303A; }
@@ -136,7 +141,7 @@ html.lenis, html.lenis body { height: auto; }
 .stack-next:active { transform: scale(0.92); transition-duration: 0.1s; }
 
 /* Problem: the sentence lights up word by word as you read down */
-.problem .lit { font-size: clamp(2.3rem, 5.4vw, 4.6rem); line-height: 1.04; max-width: 20ch; }
+.problem .lit { font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: 0.95; max-width: 22ch; }
 .problem .lit span { opacity: clamp(0.16, calc((var(--line, 1) * 1.2 - var(--w)) * 7), 1); }
 
 /* Services as a run sheet: when it fires, what it is */
