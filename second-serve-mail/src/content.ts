@@ -512,7 +512,7 @@ export const faqs: { q: string; a: string }[] = [
 
 // ── About / founder ─────────────────────────────────────────────────────────
 export const about = {
-  heading: "Hi, I'm [FOUNDER NAME]",
+  heading: "I'm a chef. I know what an empty Tuesday costs.",
   /** Path in /public, e.g. "/founder.jpg". Leave empty for a text-only block. */
   photo: "",
   photoAlt: "[FOUNDER NAME], founder of Second Serve Mail",
