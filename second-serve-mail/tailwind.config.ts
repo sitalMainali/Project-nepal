@@ -24,9 +24,11 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ["var(--font-serif)", "Georgia", "serif"],
+        // "serif" is the display face (a tight, heavy grotesk). The italic serif
+        // from the logo is kept as "accent" for one or two words per heading.
+        serif: ["var(--font-sans)", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        accent: ["var(--font-serif)", "Georgia", "serif"],
       },
       borderRadius: { card: "1.25rem" },
       maxWidth: { content: "76rem" },

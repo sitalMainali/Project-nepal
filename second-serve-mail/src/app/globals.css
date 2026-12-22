@@ -58,9 +58,15 @@
   --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.098, 1.072 31.9%, 1.009 38.5%, 0.991 42.4%, 0.984 46%, 0.992 55.4%, 1.001 66.7%, 1);
 }
 
-h1, h2, h3, h4, .font-serif { font-weight: 400 !important; font-synthesis: none; }
-.hero-title { font-size: clamp(3.1rem, 8.4vw, 7.4rem); line-height: 0.94; letter-spacing: -0.015em; }
-.section-title { font-size: clamp(2.4rem, 4.6vw, 3.9rem); line-height: 1; letter-spacing: -0.01em; }
+/* Display type: heavy and tight, with the logo's italic serif for one word */
+h1, h2, h3, h4, .font-serif { font-weight: 700; letter-spacing: -0.035em; font-synthesis: none; }
+.hero-title { font-size: clamp(3.6rem, 10.5vw, 8.6rem); line-height: 0.9; letter-spacing: -0.055em; font-weight: 800; }
+.section-title { font-size: clamp(2.3rem, 4.8vw, 4.1rem); line-height: 0.98; letter-spacing: -0.045em; }
+em.accent, .font-accent {
+  font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: #7A2438;
+}
+.hero-title em.accent { padding-right: 0.04em; }
+.bg-ink em.accent { color: #EAC3CB; }
 
 /* Lenis smooth scroll */
 html.lenis, html.lenis body { height: auto; }
@@ -86,52 +92,48 @@ html.lenis, html.lenis body { height: auto; }
 /* Hero entrance: words rise in order, then the copy */
 @keyframes rise { from { opacity: 0; transform: translate3d(0, 24px, 0); } to { opacity: 1; transform: none; } }
 .hero .intro { animation: rise 0.9s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms + 80ms); }
-.hero .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
-.hero .word > span { display: inline-block; animation: word 1.05s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 65ms + 60ms); }
-@keyframes word { from { transform: translate3d(0, 105%, 0); } to { transform: none; } }
 
-/* The ticket rail */
-.rail { position: relative; margin: 0; padding-bottom: 3.5rem; }
-.rail-bar {
-  position: relative; z-index: 2; height: 14px; margin: 0 max(-1rem, -2vw);
-  background: linear-gradient(#e9eef0, #b7c2c7 45%, #8a989f 55%, #d3dadd);
-  box-shadow: 0 6px 14px -6px rgba(18, 48, 58, 0.45), inset 0 1px 0 #fff;
+/* The hero pile: one guest's messages, drag or flick the front card */
+.stack { position: relative; margin: 0; }
+.stamp { position: absolute; z-index: 60; right: max(-8px, 2%); top: -14px; width: clamp(92px, 9vw, 120px); pointer-events: none; animation: stamp-spin 28s linear infinite; }
+.stamp circle { fill: #12303A; }
+.stamp .stamp-inner { fill: none; stroke: #EAC3CB; stroke-width: 1; stroke-dasharray: 2 3; }
+.stamp text { fill: #EAC3CB; font-family: var(--font-sans), sans-serif; font-size: 10.5px; font-weight: 700; }
+.stamp .stamp-mark { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 400; font-size: 26px; letter-spacing: 0; }
+@keyframes stamp-spin { to { transform: rotate(360deg); } }
+.offscreen .stamp { animation-play-state: paused; }
+.stack-pile { position: relative; height: clamp(330px, 34vw, 400px); margin: 0; padding: 0; list-style: none; }
+.stack-card {
+  position: absolute; left: 50%; top: 56px; width: min(86vw, 360px); margin-left: calc(min(86vw, 360px) / -2);
+  padding: 22px 24px 24px; border-radius: 22px; will-change: transform; cursor: grab; user-select: none; touch-action: pan-y;
+  box-shadow: 0 1px 0 rgba(18, 48, 58, 0.06), 0 30px 50px -28px rgba(18, 48, 58, 0.55);
 }
-.rail-tickets {
-  display: flex; gap: clamp(10px, 1.6vw, 22px); margin: -5px 0 0; padding: 0 max(1rem, calc((100vw - 76rem) / 2 + 1.5rem)) 2rem;
-  scroll-padding-inline: max(1rem, calc((100vw - 76rem) / 2 + 1.5rem));
-  list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+.stack-card:active { cursor: grabbing; }
+.js .stack-card { opacity: 0; }
+.stack-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 500; opacity: 0.7; }
+.stack-title { margin-top: 26px; font-size: clamp(1.9rem, 3vw, 2.4rem); line-height: 0.98; font-weight: 700; letter-spacing: -0.035em; }
+.stack-line { margin-top: 12px; font-size: 15.5px; line-height: 1.45; opacity: 0.82; max-width: 26ch; }
+.stack-pill { display: inline-flex; margin-top: 22px; padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; background: #12303A; color: #F8F3EA; }
+.tone-paper { background: #F8F3EA; color: #12303A; }
+.tone-white { background: #fff; color: #12303A; }
+.tone-butter { background: #F2D27A; color: #12303A; }
+.tone-ink { background: #12303A; color: #F8F3EA; }
+.tone-blush { background: #EAC3CB; color: #12303A; }
+.tone-ink .stack-pill { background: #EAC3CB; color: #12303A; }
+.stack-caption { position: relative; display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 8px; font-size: 14px; color: rgba(248, 243, 234, 0.8); }
+.plate { position: absolute; left: 50%; top: 50%; width: min(118%, 560px); transform: translate(-50%, -52%); pointer-events: none; fill: none; stroke: rgba(234, 195, 203, 0.32); stroke-width: 1.5; stroke-linecap: round; }
+.hero em.accent { color: #EAC3CB; }
+.hero .text-accent-dark { color: #EAC3CB; }
+.hero-cta { background: #EAC3CB !important; color: #12303A !important; }
+.hero-cta:hover { background: #F8F3EA !important; box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.45) !important; }
+.hero :focus-visible { outline-color: #EAC3CB; }
+.stack-next {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: #F8F3EA;
+  box-shadow: inset 0 0 0 1px rgba(248, 243, 234, 0.45); transition: transform 0.6s var(--spring), background-color 0.3s;
 }
-@media (min-width: 1024px) {
-  .rail-tickets { overflow: visible; }
-  .docket { flex: 1 1 0 !important; min-width: 0; max-width: 250px; }
-}
-.rail-tickets::-webkit-scrollbar { display: none; }
-.docket {
-  position: relative; flex: 0 0 clamp(200px, 19vw, 236px); scroll-snap-align: start;
-  transform-origin: 50% 0; will-change: transform; cursor: grab;
-  margin-top: calc(var(--n) * 7px % 21px);
-}
-.js .docket { opacity: 0; }
-.docket-clip {
-  position: absolute; left: 50%; top: -3px; z-index: 1; width: 46px; height: 20px; margin-left: -23px; border-radius: 3px;
-  background: linear-gradient(#c9d2d6, #8d9aa1); box-shadow: 0 2px 3px rgba(18, 48, 58, 0.3);
-}
-.docket-paper {
-  position: relative; padding: 26px 18px 30px; background: #fffdf8; color: #12303A;
-  font-family: var(--font-mono), ui-monospace, monospace; font-size: 13px; line-height: 1.5;
-  box-shadow: 0 1px 0 rgba(18, 48, 58, 0.06), 0 18px 30px -18px rgba(18, 48, 58, 0.45);
-  /* torn bottom edge */
-  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 8px repeat-x;
-  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 8px repeat-x;
-}
-.docket-meta, .docket-foot { display: flex; justify-content: space-between; gap: 8px; color: #4A5A62; }
-.docket-meta { padding-bottom: 10px; border-bottom: 1px dashed rgba(18, 48, 58, 0.35); }
-.docket-meta span:first-child { color: #7A2438; font-weight: 500; }
-.docket-title { margin-top: 12px; font-family: var(--font-serif), Georgia, serif; font-size: 1.55rem; line-height: 1.05; }
-.docket-line { margin-top: 8px; color: #33474F; }
-.docket-foot { margin-top: 16px; padding-top: 10px; border-top: 1px dashed rgba(18, 48, 58, 0.35); font-size: 12px; }
-.rail-caption { padding: 0 max(1rem, calc((100vw - 76rem) / 2 + 1.5rem)); color: #4A5A62; font-size: 14px; }
+.stack-next svg { width: 18px; height: 18px; }
+.stack-next:hover { background: rgba(255, 255, 255, 0.12); transform: translateX(2px); }
+.stack-next:active { transform: scale(0.92); transition-duration: 0.1s; }
 
 /* Problem: the sentence lights up word by word as you read down */
 .problem .lit { font-size: clamp(2.3rem, 5.4vw, 4.6rem); line-height: 1.04; max-width: 20ch; }
@@ -140,13 +142,13 @@ html.lenis, html.lenis body { height: auto; }
 /* Services as a run sheet: when it fires, what it is */
 .fires { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid #D9CFBB; }
 .fire-row { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 1.5rem; padding: 1.75rem 0; border-top: 1px solid #D9CFBB; }
-.fire-when { position: relative; padding-left: 18px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 13.5px; color: #6C1C2C; padding-top: 0.55rem; }
-.fire-when::before { content: ""; position: absolute; left: 0; top: 0.95rem; width: 8px; height: 8px; border-radius: 50%; background: #7A2438; transform: scale(0); transition: transform 0.7s var(--spring) calc(var(--d, 0ms) + 250ms); }
+.fire-when { position: relative; padding-left: 18px; font-family: var(--font-serif), Georgia, serif; font-style: italic; font-size: 1.35rem; color: #6C1C2C; padding-top: 0.2rem; }
+.fire-when::before { content: ""; position: absolute; left: 0; top: 0.85rem; width: 8px; height: 8px; border-radius: 50%; background: #7A2438; transform: scale(0); transition: transform 0.7s var(--spring) calc(var(--d, 0ms) + 250ms); }
 .fire-row.in .fire-when::before, html:not(.js) .fire-when::before { transform: none; }
 @media (max-width: 640px) { .fire-row { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; } }
 
 /* Founder note */
-.letter p:first-child::first-letter { font-family: var(--font-serif), Georgia, serif; font-size: 3.4em; float: left; line-height: 0.8; padding: 0.08em 0.1em 0 0; color: #7A2438; }
+.letter p:first-child::first-letter { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-size: 3.4em; float: left; line-height: 0.8; padding: 0.08em 0.1em 0 0; color: #7A2438; }
 
 /* How it works: the line fills as you scroll, dots settle on a spring */
 .line-fill { transform-origin: 0 0; transform: scaleY(var(--line, 0)); }
@@ -161,7 +163,7 @@ html.lenis, html.lenis body { height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js [data-fade], .js .docket { opacity: 1; transform: none; transition: none; }
+  .js [data-fade], .js .stack-card { opacity: 1; transform: none; transition: none; }
   .problem .lit span { opacity: 1; }
   .line-fill { transform: none !important; }
   *, *::before, *::after {

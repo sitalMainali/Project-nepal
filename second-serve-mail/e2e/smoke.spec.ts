@@ -13,7 +13,7 @@ test.describe("homepage", () => {
   test("loads with headline, all sections and no console errors", async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Give every guest a reason to come back.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Seconds, anyone?");
     for (const id of ["how-it-works", "calculator", "compare", "samples", "reviews", "pricing", "faq", "about", "health-check", "contact"]) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }

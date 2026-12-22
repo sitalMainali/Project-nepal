@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Serif } from "next/font/google";
 import { site } from "@/content";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
@@ -11,11 +11,10 @@ import { MotionObserver } from "@/components/MotionObserver";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import "./globals.css";
 
-// Display serif echoes the high-contrast lettering of the Second Serve logo.
-const serif = Instrument_Serif({ subsets: ["latin"], display: "swap", variable: "--font-serif", weight: "400", style: ["normal", "italic"] });
-const sans = Instrument_Sans({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
-// Thermal-printer face for the kitchen dockets only.
-const mono = IBM_Plex_Mono({ subsets: ["latin"], display: "swap", variable: "--font-mono", weight: ["400", "500"] });
+// A heavy, slightly quirky grotesk does the talking; the logo's italic serif
+// comes in for the odd word, like a handwritten note on the docket.
+const sans = Bricolage_Grotesque({ subsets: ["latin"], display: "swap", variable: "--font-sans", axes: ["opsz"] });
+const serif = Instrument_Serif({ subsets: ["latin"], display: "swap", variable: "--font-serif", weight: "400", style: ["italic"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -41,14 +40,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F8F3EA",
+  themeColor: "#7A2438",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-AU" className={`${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en-AU" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         {/* Enable fade-up only when JS is running, so content is never hidden without it. */}
         <script dangerouslySetInnerHTML={{ __html: "if('IntersectionObserver' in window)document.documentElement.classList.add('js')" }} />
