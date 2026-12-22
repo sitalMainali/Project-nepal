@@ -76,10 +76,10 @@ export const nav = [
 // ── Hero ────────────────────────────────────────────────────────────────────
 export const hero = {
   eyebrow: "Email & SMS for Brisbane restaurants and bars",
-  headline: "Give every guest a reason to come back.",
+  headline: "Seconds, *anyone?*",
   subhead:
-    "We write and send the messages that bring guests back: a thank-you after their visit, a nudge when they go quiet, an invitation before their birthday. In your venue's voice, and you approve every one.",
-  // The dockets on the hero rail: one guest's first months, for a fictional venue.
+    "Email and SMS that bring your diners back for another table. Written in your venue's voice, approved by you, sent by us.",
+  // The hero card stack: one guest's first months, for a fictional venue.
   dockets: [
     { when: "Day 1", channel: "Email", title: "Thanks for last night", line: "A short note from the owner. No offer, just thanks." },
     { when: "Day 4", channel: "Email", title: "How did we do?", line: "A Google review ask, sent to every guest, happy or not." },
@@ -127,7 +127,7 @@ export const problems = {
 
 // ── What we do ──────────────────────────────────────────────────────────────
 export const services = {
-  heading: "What goes out, and when",
+  heading: "What goes out, *and when.*",
   intro:
     "Five messages that run on their own, timed to how your guests book and dine. Plus a campaign each month.",
   items: [
@@ -161,7 +161,7 @@ export const services = {
 
 // ── How it works ────────────────────────────────────────────────────────────
 export const howItWorks = {
-  heading: "How it works",
+  heading: "How it *works.*",
   intro: "Nothing reaches a guest until you've read it.",
   steps: [
     {
@@ -320,7 +320,7 @@ export const benefits = {
 // ── Sample campaigns gallery ────────────────────────────────────────────────
 // Fictional venue. Clearly labelled as samples on the site.
 export const samples = {
-  heading: "What your guests would read",
+  heading: "What your guests *would read.*",
   intro:
     "Written for Fig & Ember, a fictional Brisbane bistro. Yours are written from scratch.",
   venue: "Fig & Ember (fictional venue)",
@@ -430,7 +430,7 @@ export const reviewsContent = {
 
 // ── Pricing and guarantee ───────────────────────────────────────────────────
 export const pricing = {
-  heading: "One plan per venue",
+  heading: "One plan. *Per venue.*",
   planName: "Retention program",
   price: "[YOUR PRICE]",
   priceUnit: "per venue, per month",

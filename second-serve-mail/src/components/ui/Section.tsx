@@ -1,3 +1,4 @@
+import { Emph } from "./Emph";
 import type { ReactNode } from "react";
 
 export function Section({
@@ -37,7 +38,7 @@ export function SectionHeading({
   return (
     <div className={`mb-12 max-w-2xl ${center ? "mx-auto text-center" : ""}`} data-fade>
       <h2 id={id} className="section-title font-serif text-ink">
-        {title}
+        <Emph>{title}</Emph>
       </h2>
       {intro && <p className="mt-5 text-lg leading-relaxed text-muted">{intro}</p>}
     </div>
