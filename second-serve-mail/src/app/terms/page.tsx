@@ -32,7 +32,7 @@ export default function TermsPage() {
           otherwise:
         </p>
         <ul>
-          <li>Fees: <T>{pricing.price}</T> {pricing.priceUnit}. <T>{pricing.setup}</T>. <T>{pricing.softwareCosts}</T>.</li>
+          <li>Fees: {pricing.summary}. {pricing.setup}. {pricing.softwareCosts}. {pricing.gst}.</li>
           {guarantee.points.map((p) => (
             <li key={p}><T>{p}</T></li>
           ))}

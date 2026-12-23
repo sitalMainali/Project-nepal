@@ -151,7 +151,7 @@ export const problems = {
 export const services = {
   heading: "What goes out, *and when.*",
   intro:
-    "Five messages that run on their own, timed to how your guests book and dine. Plus a campaign each month.",
+    "Six flows that run on their own, timed to how your guests book and dine. Plus campaigns planned around your menu and events.",
   items: [
     {
       title: "Welcome flow",
@@ -159,7 +159,12 @@ export const services = {
       body: "A warm hello after a guest's first booking or sign-up, introducing your venue, your people and the dishes worth coming back for.",
     },
     {
-      title: "Win-back campaigns",
+      title: "Post-visit flow",
+      fires: "In the weeks after they dine",
+      body: "A thank-you the next day, a review request to every guest a few days later, then a nudge to book again.",
+    },
+    {
+      title: "Win-back flow",
       fires: "When a regular goes quiet",
       body: "Friendly nudges to guests who haven't visited in a while, timed to your venue's rhythm rather than a generic template.",
     },
@@ -172,6 +177,11 @@ export const services = {
       title: "Booking reminders",
       fires: "The day before they dine",
       body: "Clear SMS and email reminders that help guests keep their booking, with an easy way to change it.",
+    },
+    {
+      title: "VIP flow",
+      fires: "When someone becomes a regular",
+      body: "Early word on new menus and events for the guests who already love you.",
     },
     {
       title: "Monthly reports",
@@ -199,7 +209,7 @@ export const howItWorks = {
     {
       title: "Send",
       when: "Ongoing",
-      body: "Flows run automatically, plus a monthly campaign planned around your menu, events and quiet nights.",
+      body: "Flows run automatically, plus regular campaigns planned around your menu, events and quiet nights. We A/B test as we go.",
     },
     {
       title: "Report",
@@ -221,7 +231,7 @@ export const calculatorContent = {
    * decided (e.g. 990). 0 means "not set": visitors can type their own.
    */
   defaultMonthlyFee: 0,
-  feeHint: "Our fee per venue: [YOUR PRICE]",
+  feeHint: "Our plans are $1,200, $1,800 or $2,800 a month per venue, plus a $2,500 setup fee.",
 };
 
 // ── Us vs them comparison ───────────────────────────────────────────────────
@@ -459,22 +469,75 @@ export const reviewsContent = {
 };
 
 // ── Pricing and guarantee ───────────────────────────────────────────────────
+export type Plan = { name: string; price: string; popular?: boolean; includes: string[] };
 export const pricing = {
-  heading: "One plan. *Per venue.*",
-  planName: "Retention program",
-  price: "[YOUR PRICE]",
+  heading: "Three plans. *Per venue.*",
+  intro: "Every plan includes all six flows, A/B testing and the 3x guarantee. They differ in how much we send, and how closely we tailor it.",
   priceUnit: "per venue, per month",
-  setup: "Setup: [SETUP FEE or \"included\"]",
-  softwareCosts: "Software and sending costs: [DETAILS]",
-  includes: [
-    "Welcome, win-back, birthday and booking-reminder flows",
-    "Monthly campaign calendar, written and sent for you",
-    "List cleaning and de-duplication",
-    "Consent and unsubscribe management",
-    "Monthly plain-English report and check-in",
-    "Direct access to the person doing the work",
-  ],
+  plans: [
+    {
+      name: "Essentials",
+      price: "$1,200",
+      includes: [
+        "All six flows, by email",
+        "2 campaigns a month",
+        "Sign-up form for your website",
+        "A/B testing",
+        "Monthly report and check-in",
+      ],
+    },
+    {
+      name: "Core",
+      price: "$1,800",
+      popular: true,
+      includes: [
+        "Everything in Essentials",
+        "A campaign every week",
+        "SMS for reminders and offers",
+        "Monthly planning call",
+      ],
+    },
+    {
+      name: "Signature",
+      price: "$2,800",
+      includes: [
+        "Everything in Core",
+        "2 campaigns a week",
+        "Messages tailored to each type of guest",
+        "Designed vs plain-text email tests",
+      ],
+    },
+  ] as Plan[],
+  /** One-line summary, used in the FAQ, terms and calculator hint. */
+  summary: "Essentials is $1,200, Core is $1,800 and Signature is $2,800 per venue, per month",
+  setup: "One-off setup fee: $2,500",
+  softwareCosts: "Software and sending costs are billed to you by the platform",
+  gst: "Prices are in Australian dollars and exclude any GST",
   multiVenue: "Running more than one venue? [MULTI-VENUE PRICING DETAILS]",
+};
+
+// ── Learn, test, improve ────────────────────────────────────────────────────
+export const improvement = {
+  heading: "We learn your venue. *Then keep improving.*",
+  intro: "Your first emails are the starting point. Each month we use what your guests do to make the next ones better.",
+  items: [
+    {
+      title: "We dive deep into your venue",
+      body: "Your menu, your team, your busy nights and your quiet ones. We learn what makes people choose you before we write a word.",
+    },
+    {
+      title: "We get to know your guests",
+      body: "We build simple personas from your bookings and reviews: the Friday regulars, the birthday groups, the once-a-year couples. They shape what we write and when we send it.",
+    },
+    {
+      title: "We A/B test",
+      body: "Two versions go to two groups of guests, changing one thing at a time: the subject line, the offer, the timing. We keep the winner and test again.",
+    },
+    {
+      title: "We stay in touch",
+      body: "You'll hear from us regularly, not only when the report lands. Tell us about a new dish or a slow Tuesday and we'll work it in.",
+    },
+  ],
 };
 
 export const guarantee = {
@@ -529,7 +592,11 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "What does it cost and are there contracts?",
-    a: "[YOUR PRICE] per venue per month. Setup: [SETUP FEE or \"included\"]. It's month-to-month with no lock-in contract; cancel with 30 days' notice. Software and sending costs: [DETAILS].",
+    a: `${pricing.summary}. ${pricing.setup}. ${pricing.softwareCosts}. ${pricing.gst}. It's month-to-month with no lock-in contract; cancel with 30 days' notice.`,
+  },
+  {
+    q: "How do you keep improving results?",
+    a: "We start by learning your venue, your guests and why they come. Then we A/B test one thing at a time, such as the subject line, offer or timing, and keep what works. We talk with you regularly and use what we learn in the next round.",
   },
   {
     q: "What if we already use Mailchimp or similar?",

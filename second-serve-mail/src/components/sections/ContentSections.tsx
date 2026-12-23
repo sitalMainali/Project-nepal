@@ -1,4 +1,4 @@
-import { benefits, howItWorks, integrations, problems, services } from "@/content";
+import { benefits, howItWorks, improvement, integrations, problems, services } from "@/content";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { T } from "@/components/ui/T";
 
@@ -94,6 +94,22 @@ export function HowItWorks() {
         ))}
       </ol>
       </div>
+    </Section>
+  );
+}
+
+export function Improvement() {
+  return (
+    <Section id="improve" labelledBy="improve-title">
+      <SectionHeading id="improve-title" title={improvement.heading} intro={improvement.intro} />
+      <ul className="grid grid-cols-1 gap-x-12 gap-y-9 sm:grid-cols-2">
+        {improvement.items.map((b) => (
+          <li key={b.title} className="benefit border-t border-line pt-5" data-fade>
+            <h3 className="font-serif text-2xl text-ink">{b.title}</h3>
+            <p className="mt-2 leading-relaxed text-muted">{b.body}</p>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }

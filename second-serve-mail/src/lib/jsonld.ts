@@ -31,7 +31,6 @@ export function localBusinessJsonLd() {
 }
 
 export function serviceJsonLd() {
-  const price = pricing.price.replace(/[^0-9.]/g, "");
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -48,9 +47,13 @@ export function serviceJsonLd() {
         itemOffered: { "@type": "Service", name: s.title, description: s.body },
       })),
     },
-    ...(price && !/\[/.test(pricing.price)
-      ? { offers: { "@type": "Offer", price, priceCurrency: "AUD", description: pricing.priceUnit } }
-      : {}),
+    offers: pricing.plans.map((p) => ({
+      "@type": "Offer",
+      name: p.name,
+      price: p.price.replace(/[^0-9.]/g, ""),
+      priceCurrency: "AUD",
+      description: `${pricing.priceUnit}, excluding any GST. ${pricing.setup}.`,
+    })),
   };
 }
 
