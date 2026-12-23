@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Anton, DM_Sans, Instrument_Serif } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/content";
 import { Nav } from "@/components/layout/Nav";
 import { GuaranteeBar } from "@/components/layout/GuaranteeBar";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Suspense>
         <MotionObserver />
         <SmoothScroll />
+        <Analytics />
       </body>
     </html>
   );

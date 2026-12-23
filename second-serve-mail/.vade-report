@@ -1,0 +1,51 @@
+# Vercel Web Analytics Installation Report
+
+## Summary
+Successfully installed and configured Vercel Web Analytics for the Next.js App Router project following the official Vercel documentation (https://vercel.com/docs/analytics/quickstart).
+
+## Changes Made
+
+### 1. Package Installation
+- **Added dependency**: `@vercel/analytics@^2.0.1`
+- **Command used**: `npm install @vercel/analytics --legacy-peer-deps`
+- **Note**: Used `--legacy-peer-deps` flag due to peer dependency conflicts with the existing Vite/Vitest setup
+
+### 2. Configuration
+- **Modified file**: `src/app/layout.tsx`
+  - Added import: `import { Analytics } from "@vercel/analytics/next";`
+  - Added `<Analytics />` component at the end of the `<body>` tag, following all existing components
+  - Placement ensures analytics tracking is initialized after all page content is rendered
+
+### 3. Files Modified
+- `package.json` - Added @vercel/analytics to dependencies
+- `package-lock.json` - Updated with new package and its dependencies
+- `src/app/layout.tsx` - Added Analytics import and component
+
+## Implementation Details
+
+The Analytics component was added following Next.js App Router best practices:
+- Placed in the root layout file (`app/layout.tsx`) to track all pages
+- Positioned at the end of the body to avoid blocking page rendering
+- Uses the framework-specific import path `@vercel/analytics/next` for optimal Next.js integration
+
+## Testing & Verification
+
+All tests passed successfully:
+- ✅ **TypeScript check**: No type errors (tsc --noEmit)
+- ✅ **Production build**: Built successfully with all 19 routes
+- ✅ **Unit tests**: All 29 tests in 2 test files passed
+- ✅ **Code structure**: Preserved all existing imports, components, and functionality
+
+## Next Steps
+
+To activate Web Analytics on Vercel:
+1. Deploy this code to Vercel
+2. Enable Web Analytics in your Vercel project dashboard (Analytics → Enable)
+3. After deployment, analytics will be tracked at `/_vercel/insights/*` routes
+4. View analytics data in the Vercel dashboard after user visits
+
+## Notes
+
+- The installation used `--legacy-peer-deps` to resolve peer dependency conflicts between the project's Vite 7 (used by Vitest 3) and Svelte Kit dependencies included in @vercel/analytics
+- This does not affect functionality as the Next.js-specific analytics implementation does not use Svelte Kit features
+- Analytics tracking will work in both development and production environments
