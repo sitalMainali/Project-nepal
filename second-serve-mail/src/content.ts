@@ -585,11 +585,13 @@ export const faqs: { q: string; a: string }[] = [
 export const about = {
   heading: "I'm a chef. I know what an empty Tuesday costs.",
   /** Path in /public, e.g. "/founder.jpg". Leave empty for a text-only block. */
-  photo: "",
-  photoAlt: "[FOUNDER NAME], founder of Second Serve Mail",
+  photo: "/founder.jpg",
+  photoAlt: "The founder of Second Serve Mail in chef whites and a black apron, in a restaurant kitchen",
   story: [
-    "[FOUNDER STORY – owner to write]",
-    "[A second paragraph: why restaurants and bars, why Brisbane, and how you work with venues.]",
+    "I've been cooking for three years, and I see the same thing in every kitchen. Restaurants spend a fortune getting new guests in the door and almost nothing keeping the ones who already came.",
+    "Brisbane has over 3,700 restaurants, and attention spans are short. A guest has a great night, forgets about you by the weekend, and ads keep getting more expensive.",
+    "But the people who already ate with you already love your food. They just need a reason and a reminder to come back.",
+    "That's Second Serve. I build the relationship between guest and venue, so the second visit happens.",
   ],
 };
 

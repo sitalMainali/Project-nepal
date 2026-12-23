@@ -14,7 +14,7 @@ export function About() {
       <div className="grid grid-cols-1 gap-10 md:grid-cols-[280px_1fr] md:items-center">
         <div className="mx-auto w-full max-w-[280px]" data-fade>
           {about.photo ? (
-            <Image src={about.photo} alt={about.photoAlt} width={560} height={680} className="aspect-[4/5] w-full rounded-card object-cover" />
+            <Image src={about.photo} alt={about.photoAlt} width={800} height={1067} sizes="280px" className="aspect-[4/5] w-full rounded-card object-cover object-top" />
           ) : (
             <div className="flex aspect-[4/5] w-full flex-col items-center justify-center rounded-card border-2 border-dashed border-line bg-cream p-6 text-center text-sm text-muted">
               <svg viewBox="0 0 40 40" className="mb-3 h-14 w-14" aria-hidden="true">
@@ -29,7 +29,7 @@ export function About() {
           <h2 id="about-title" className="section-title font-serif text-ink">
             <T>{about.heading}</T>
           </h2>
-          <div className="letter mt-6 space-y-4 text-lg leading-relaxed text-ink/85">
+          <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/85">
             {about.story.map((p, i) => (
               <p key={i}>
                 <T>{p}</T>
