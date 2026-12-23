@@ -23,7 +23,7 @@ export const site = {
   shortName: "Second Serve",
   tagline: "Email & SMS retention for Brisbane restaurants.",
   /** Production URL, used for SEO, sitemap and Open Graph. No trailing slash. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.secondservemail.com.au",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://secondservemails.com",
   description:
     "Done-for-you email and SMS marketing for Brisbane restaurants and bars. Welcome flows, win-backs, birthdays and booking reminders that bring guests back. 3x ROI within 3 months or we work for free. Conditions apply.",
   keywords: [
