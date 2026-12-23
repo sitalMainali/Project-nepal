@@ -5,11 +5,13 @@ import { Calculator } from "@/components/sections/Calculator";
 import { Comparison } from "@/components/sections/Comparison";
 import { SampleCampaigns } from "@/components/sections/SampleCampaigns";
 import { EarlyResults, TestimonialsGrid, hasSocialProof } from "@/components/sections/Testimonials";
+import { Guarantee } from "@/components/sections/Guarantee";
 import { Offer } from "@/components/sections/Offer";
 import { FaqAccordion } from "@/components/sections/Faq";
 import { About, Contact, HealthCheckSection } from "@/components/sections/ClosingSections";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { CtaLink } from "@/components/ui/CtaLink";
+import { GuaranteeBadge } from "@/components/ui/GuaranteeBadge";
 import { RiskReversal } from "@/components/ui/RiskReversal";
 import { JsonLd } from "@/components/JsonLd";
 import { faqJsonLd, localBusinessJsonLd, serviceJsonLd } from "@/lib/jsonld";
@@ -22,6 +24,7 @@ export default function HomePage() {
       <JsonLd data={faqJsonLd()} />
 
       <Hero />
+      <Guarantee />
       <ProblemStrip />
       <Services />
       <HowItWorks />
@@ -30,6 +33,7 @@ export default function HomePage() {
         <SectionHeading id="calc-title" eyebrow="Revenue calculator" title={calculatorContent.heading} intro={calculatorContent.intro} />
         <Calculator />
         <div className="mt-10 flex flex-col items-start gap-3">
+          <GuaranteeBadge className="mb-3" />
           <CtaLink href="/#contact" event="cta_click" eventProps={{ location: "calculator" }}>
             {cta.primary}
           </CtaLink>

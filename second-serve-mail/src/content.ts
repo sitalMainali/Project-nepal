@@ -12,7 +12,8 @@
  *  Rules for this file (Australian Consumer Law):
  *   - Never add a testimonial, review, rating, logo or statistic that is not
  *     real and that you do not have permission to publish.
- *   - Do not promise revenue or sales outcomes.
+ *   - The only results promise is the 3x ROI guarantee (`grandSlam`). Keep its
+ *     conditions next to it, and don't promise other revenue or sales outcomes.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -24,7 +25,7 @@ export const site = {
   /** Production URL, used for SEO, sitemap and Open Graph. No trailing slash. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.secondservemail.com.au",
   description:
-    "Done-for-you email and SMS marketing for Brisbane restaurants and bars. Welcome flows, win-backs, birthdays and booking reminders that bring guests back. Book a free guest-list audit.",
+    "Done-for-you email and SMS marketing for Brisbane restaurants and bars. Welcome flows, win-backs, birthdays and booking reminders that bring guests back. 3x ROI within 3 months or we work for free. Conditions apply.",
   keywords: [
     "Brisbane restaurant email marketing",
     "SMS marketing for restaurants",
@@ -64,11 +65,32 @@ export const cta = {
   mobileBar: "Audit my guest list",
 };
 
+// ── 3x ROI guarantee ────────────────────────────────────────────────────────
+// Shown in the top bar, hero, its own section, calculator, pricing, FAQ,
+// contact and terms. This is a binding promise: keep the conditions visible.
+export const grandSlam = {
+  bar: "3x ROI within 3 months, or we work for free until you get it.",
+  badge: "3x ROI within 3 months, or we work for free until you get it. Guaranteed.",
+  conditionsLink: "See conditions",
+  figure: "3x",
+  heading: "3x ROI in 3 months, or we work *for free.*",
+  body: "If our emails and texts haven't brought in at least $3 in tracked booking revenue for every $1 you've paid us, you stop paying our monthly fee. We keep working until they have.",
+  conditionsHeading: "What we need from you",
+  conditions: [
+    "A guest list of at least 2,000 people who have agreed to hear from you",
+    "Messages approved, or changes sent back, within 5 days of getting them",
+    "Bookings and guest spend tracked in your booking system, with access for us",
+  ],
+  terms:
+    "The guarantee applies while all three are in place. The 3 months start the day your flows go live. We compare revenue from bookings tracked to our emails and texts with all the fees you've paid us, including any setup fee. Software and sending costs are separate. We agree on the tracking with you in writing before we start.",
+};
+
 // ── Navigation ──────────────────────────────────────────────────────────────
 export const nav = [
   { label: "How it works", href: "/#how-it-works" },
   { label: "Calculator", href: "/#calculator" },
   { label: "Compare", href: "/#compare" },
+  { label: "Guarantee", href: "/#guarantee" },
   { label: "Pricing", href: "/#pricing" },
   { label: "FAQ", href: "/#faq" },
 ];
@@ -182,7 +204,7 @@ export const howItWorks = {
     {
       title: "Report",
       when: "Monthly",
-      body: "A short plain-English report and a quick check-in on what to change next month.",
+      body: "A short plain-English report and a quick check-in on what to change next month. Not at 3x after 3 months? We work for free until you are.",
     },
   ],
 };
@@ -257,6 +279,14 @@ export const comparison = {
         { status: "yes" },
         { status: "partly", note: "If you find the time" },
         { status: "partly", note: "Often dashboards or long decks" },
+      ],
+    },
+    {
+      label: "3x ROI in 3 months, or free work until you get it",
+      cells: [
+        { status: "yes", note: "Conditions apply" },
+        { status: "no" },
+        { status: "partly", note: "Some offer guarantees; terms vary" },
       ],
     },
     {
@@ -448,18 +478,23 @@ export const pricing = {
 };
 
 export const guarantee = {
-  heading: "Our guarantee",
-  // DRAFT: approve or edit before launch. Never promise revenue or sales.
+  heading: "What we promise",
+  // DRAFT: approve or edit before launch. The 3x wording lives in `grandSlam`.
   points: [
+    "3x ROI within 3 months of launch, or we work for free until you get it. Conditions apply.",
     "Month-to-month. No lock-in.",
     "Cancel with 30 days' notice.",
     "Your first welcome and win-back flows go live within [X] days of onboarding, or [REMEDY].",
   ],
-  note: "We don't promise revenue or sales figures, because nobody honestly can. We do promise the work, on time, done properly.",
+  note: "The 3x guarantee is measured on tracked bookings, using a method we agree on in writing before we start.",
 };
 
 // ── FAQ ─────────────────────────────────────────────────────────────────────
 export const faqs: { q: string; a: string }[] = [
+  {
+    q: "How does the 3x guarantee work?",
+    a: "Your 3 months start the day your flows go live. If tracked booking revenue from our emails and texts isn't at least three times the fees you've paid us by then, you stop paying our monthly fee and we keep working until it is. It applies if you have at least 2,000 guests who've agreed to hear from you, approve or return messages within 5 days, and track bookings and spend in your booking system.",
+  },
   {
     q: "Who is this for?",
     a: "Independent restaurants, bars and small hospitality groups in Brisbane and South East Queensland that already have a guest list (from bookings, Wi-Fi, loyalty or a POS) and want it to bring people back. It suits venues where a repeat visit is worth a meaningful amount.",
@@ -478,7 +513,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How long until we see results?",
-    a: "Your first flows go live within [X] days of onboarding. Opens and clicks show up straight away; bookings take longer to measure and depend on your list, your offer and the season. We won't promise a number, but we'll show you exactly what happened each month.",
+    a: "Your first flows go live within [X] days of onboarding. Opens and clicks show up straight away; bookings take longer to measure and depend on your list, your offer and the season. We guarantee 3x ROI within 3 months of launch, or we work for free until you get it. Conditions apply.",
   },
   {
     q: "What do I need to provide?",

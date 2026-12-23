@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Anton, DM_Sans, Instrument_Serif } from "next/font/google";
 import { site } from "@/content";
 import { Nav } from "@/components/layout/Nav";
+import { GuaranteeBar } from "@/components/layout/GuaranteeBar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
 import { CookieBanner } from "@/components/layout/CookieBanner";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: "if('IntersectionObserver' in window)document.documentElement.classList.add('js')" }} />
       </head>
       <body>
+        <GuaranteeBar />
         <Nav />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
