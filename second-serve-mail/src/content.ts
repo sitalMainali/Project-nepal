@@ -589,7 +589,7 @@ export const about = {
   photoAlt: "The founder of Second Serve Mail in chef whites and a black apron, in a restaurant kitchen",
   story: [
     "I've been cooking for three years, and I see the same thing in every kitchen. Restaurants spend a fortune getting new guests in the door and almost nothing keeping the ones who already came.",
-    "Brisbane has over 3,700 restaurants, and attention spans are short. A guest has a great night, forgets about you by the weekend, and ads keep getting more expensive.",
+    "Brisbane has over 5,000 restaurants, cafés and takeaways, and attention spans are short. A guest has a great night, forgets about you by the weekend, and ads keep getting more expensive.",
     "But the people who already ate with you already love your food. They just need a reason and a reminder to come back.",
     "That's Second Serve. I build the relationship between guest and venue, so the second visit happens.",
   ],
