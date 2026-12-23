@@ -204,3 +204,7 @@ input[type="range"]::-webkit-slider-thumb {
 input[type="range"]::-moz-range-thumb {
   height: 22px; width: 22px; border-radius: 999px; background: #fff; border: 3px solid #7A2438;
 }
+
+/* Sample email previews scroll inside their card */
+.email-scroll { scrollbar-width: thin; scrollbar-color: rgba(18, 48, 58, 0.35) transparent; }
+.email-scroll:focus-visible { outline-offset: -3px; }

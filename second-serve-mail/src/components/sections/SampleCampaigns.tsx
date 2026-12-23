@@ -2,7 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import { samples } from "@/content";
-import { T } from "@/components/ui/T";
+import Image from "next/image";
 
 const TABS = [
   { id: "email", label: "Email examples" },
@@ -55,37 +55,25 @@ export function SampleCampaigns() {
       </div>
 
       <div role="tabpanel" id="panel-email" aria-labelledby="tab-email" hidden={active !== "email"} tabIndex={0} className="mt-6">
-        <ul className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {samples.email.map((e) => (
-            <li key={e.name} className="flex flex-col overflow-hidden rounded-card bg-white ring-1 ring-line">
-              <div className="flex items-center justify-between border-b border-line bg-surface/60 px-5 py-3">
-                <p className="text-sm font-semibold">{e.name} email</p>
-                <SampleBadge />
-              </div>
-              <div className="px-5 pt-4 text-sm">
-                <p>
-                  <span className="text-muted">Subject: </span>
-                  <span className="font-semibold">{e.subject}</span>
-                </p>
-                <p className="mt-1 text-muted">{e.preheader}</p>
-              </div>
-              <div className="flex flex-1 flex-col px-5 py-4">
-                <p className="font-serif text-3xl text-accent-dark">Fig &amp; Ember</p>
-                <div className="mt-3 space-y-3 text-[15px] leading-relaxed">
-                  {e.body.map((p, i) => (
-                    <p key={i}>{p}</p>
-                  ))}
+            <li key={e.name} className="flex flex-col overflow-hidden rounded-card bg-white shadow-[0_30px_60px_-35px_rgba(18,48,58,0.45)] ring-1 ring-line">
+              <div className="border-b border-line px-5 py-4">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-sm font-semibold text-accent-dark">{e.name}</p>
+                  <SampleBadge />
                 </div>
-                <span className="mt-5 inline-flex min-h-[44px] items-center justify-center self-start rounded-full bg-accent px-5 text-sm font-semibold text-white" aria-hidden="true">
-                  {e.button}
-                </span>
-                <p className="mt-auto pt-5 text-xs text-muted">
-                  <T>{e.footer}</T>
-                </p>
+                <p className="mt-2 font-semibold leading-snug text-ink">{e.subject}</p>
+                <p className="mt-1 text-sm leading-snug text-muted">{e.preheader}</p>
+              </div>
+              {/* The whole email, scrollable inside the card like an inbox preview */}
+              <div className="email-scroll h-[520px] overflow-y-auto overscroll-contain bg-surface" data-lenis-prevent tabIndex={0} aria-label={`${e.name} email, scroll to read`}>
+                <Image src={e.image} width={e.width} height={e.height} alt={e.alt} sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw" className="block h-auto w-full" />
               </div>
             </li>
           ))}
         </ul>
+        <p className="mt-4 text-sm text-muted">Scroll inside each email to read it all.</p>
       </div>
 
       <div role="tabpanel" id="panel-sms" aria-labelledby="tab-sms" hidden={active !== "sms"} tabIndex={0} className="mt-6">
