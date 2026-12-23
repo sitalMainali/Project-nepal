@@ -69,20 +69,19 @@ export const cta = {
 // Shown in the top bar, hero, its own section, calculator, pricing, FAQ,
 // contact and terms. This is a binding promise: keep the conditions visible.
 export const grandSlam = {
-  bar: "3x ROI within 3 months, or we work for free until you get it.",
-  badge: "3x ROI within 3 months, or we work for free until you get it. Guaranteed.",
-  conditionsLink: "See conditions",
+  bar: "3x your fees in tracked bookings by day 90, or month 3 is refunded.",
+  badge: "3x your fees in tracked bookings by day 90. If not, we refund month 3 and keep working for free until you get there.",
+  conditionsLink: "How it's measured",
   figure: "3x",
-  heading: "3x ROI in 3 months, or we work *for free.*",
-  body: "If our emails and texts haven't brought in at least $3 in tracked booking revenue for every $1 you've paid us, you stop paying our monthly fee. We keep working until they have.",
-  conditionsHeading: "What we need from you",
+  heading: "3x by day 90, or month 3 is *on us.*",
+  body: "If bookings traced to our emails and texts haven't reached three times what you've paid us by day 90, we refund your third month and keep working for free until they do. It applies to every venue we work with.",
+  conditionsHeading: "How it's measured",
   conditions: [
-    "A guest list of at least 2,000 people who have agreed to hear from you",
-    "Messages approved, or changes sent back, within 5 days of getting them",
-    "Bookings and guest spend tracked in your booking system, with access for us",
+    "Day 90 is counted from the day your flows go live",
+    "We count revenue from bookings traced to our emails and texts in your booking system",
+    "We compare it with the monthly fees you've paid us. Software and sending costs aren't counted",
   ],
-  terms:
-    "The guarantee applies while all three are in place. The 3 months start the day your flows go live. We compare revenue from bookings tracked to our emails and texts with all the fees you've paid us, including any setup fee. Software and sending costs are separate. We agree on the tracking with you in writing before we start.",
+  terms: "Before we start, we agree in writing how bookings are traced, so we both read the same number on day 90.",
 };
 
 // ── Navigation ──────────────────────────────────────────────────────────────
@@ -214,7 +213,7 @@ export const howItWorks = {
     {
       title: "Report",
       when: "Monthly",
-      body: "A short plain-English report and a quick check-in on what to change next month. Not at 3x after 3 months? We work for free until you are.",
+      body: "A short plain-English report and a quick check-in on what to change next month. Not at 3x by day 90? Month 3 is refunded and we keep working for free.",
     },
   ],
 };
@@ -231,7 +230,7 @@ export const calculatorContent = {
    * decided (e.g. 990). 0 means "not set": visitors can type their own.
    */
   defaultMonthlyFee: 0,
-  feeHint: "Our plans are $1,200, $1,800 or $2,800 a month per venue, plus a $2,500 setup fee.",
+  feeHint: "Our package is $1,800 a month per venue.",
 };
 
 // ── Us vs them comparison ───────────────────────────────────────────────────
@@ -292,9 +291,9 @@ export const comparison = {
       ],
     },
     {
-      label: "3x ROI in 3 months, or free work until you get it",
+      label: "3x your fees by day 90, or month 3 refunded",
       cells: [
-        { status: "yes", note: "Conditions apply" },
+        { status: "yes", note: "Every venue" },
         { status: "no" },
         { status: "partly", note: "Some offer guarantees; terms vary" },
       ],
@@ -469,51 +468,31 @@ export const reviewsContent = {
 };
 
 // ── Pricing and guarantee ───────────────────────────────────────────────────
-export type Plan = { name: string; price: string; popular?: boolean; includes: string[] };
+export type ValueLine = { service: string; detail: string; price: string };
 export const pricing = {
-  heading: "Three plans. *Per venue.*",
-  intro: "Every plan includes all six flows, A/B testing and the 3x guarantee. They differ in how much we send, and how closely we tailor it.",
+  heading: "One package. *Everything in it.*",
+  intro: "No tiers to decode. Every venue gets the full kit.",
+  name: "Core",
+  price: "$1,800",
   priceUnit: "per venue, per month",
-  plans: [
-    {
-      name: "Essentials",
-      price: "$1,200",
-      includes: [
-        "All six flows, by email",
-        "2 campaigns a month",
-        "Sign-up form for your website",
-        "A/B testing",
-        "Monthly report and check-in",
-      ],
-    },
-    {
-      name: "Core",
-      price: "$1,800",
-      popular: true,
-      includes: [
-        "Everything in Essentials",
-        "A campaign every week",
-        "SMS for reminders and offers",
-        "Monthly planning call",
-      ],
-    },
-    {
-      name: "Signature",
-      price: "$2,800",
-      includes: [
-        "Everything in Core",
-        "2 campaigns a week",
-        "Messages tailored to each type of guest",
-        "Designed vs plain-text email tests",
-      ],
-    },
-  ] as Plan[],
-  /** One-line summary, used in the FAQ, terms and calculator hint. */
-  summary: "Essentials is $1,200, Core is $1,800 and Signature is $2,800 per venue, per month",
-  setup: "One-off setup fee: $2,500",
+  // Standalone prices: only show a service here if it is genuinely sold on its own at this price.
+  value: [
+    { service: "Lifecycle flows", detail: "All six, plus anniversary and guest-type versions, kept up to date", price: "$800" },
+    { service: "Campaigns", detail: "Up to 8 a month, split by guest type", price: "$2,400" },
+    { service: "SMS", detail: "Birthday and win-back texts", price: "$300" },
+    { service: "Sign-up popup", detail: "For your website, with A/B testing", price: "$200" },
+    { service: "Google review requests", detail: "To every guest on day 4, worded neutrally", price: "$150" },
+    { service: "Testing", detail: "Subject lines and plain vs designed, on every flow", price: "$200" },
+    { service: "Reporting and strategy", detail: "Monthly report with traced bookings, quarterly planning", price: "$300" },
+  ] as ValueLine[],
+  separately: "$4,350",
+  separatelyLabel: "If bought separately",
+  capacity: "We take on two venues at a time, so each gets our full attention. After that, there's a waitlist.",
+  ctaLabel: "Ask about a spot",
+  /** One-line summary, used in the terms and calculator hint. */
+  summary: "Core is $1,800 per venue, per month",
   softwareCosts: "Software and sending costs are billed to you by the platform",
   gst: "Prices are in Australian dollars and exclude any GST",
-  multiVenue: "Running more than one venue? [MULTI-VENUE PRICING DETAILS]",
 };
 
 // ── Learn, test, improve ────────────────────────────────────────────────────
@@ -544,10 +523,9 @@ export const guarantee = {
   heading: "What we promise",
   // DRAFT: approve or edit before launch. The 3x wording lives in `grandSlam`.
   points: [
-    "3x ROI within 3 months of launch, or we work for free until you get it. Conditions apply.",
+    "3x your fees in tracked bookings by day 90, or we refund month 3 and keep working for free.",
     "Month-to-month. No lock-in.",
     "Cancel with 30 days' notice.",
-    "Your first welcome and win-back flows go live within [X] days of onboarding, or [REMEDY].",
   ],
   note: "The 3x guarantee is measured on tracked bookings, using a method we agree on in writing before we start.",
 };
@@ -556,7 +534,7 @@ export const guarantee = {
 export const faqs: { q: string; a: string }[] = [
   {
     q: "How does the 3x guarantee work?",
-    a: "Your 3 months start the day your flows go live. If tracked booking revenue from our emails and texts isn't at least three times the fees you've paid us by then, you stop paying our monthly fee and we keep working until it is. It applies if you have at least 2,000 guests who've agreed to hear from you, approve or return messages within 5 days, and track bookings and spend in your booking system.",
+    a: "Day 90 is counted from the day your flows go live. If revenue from bookings traced to our emails and texts isn't at least three times the monthly fees you've paid us by then, we refund your third month and keep working for free until it is. It applies to every venue we work with.",
   },
   {
     q: "Who is this for?",
@@ -576,7 +554,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How long until we see results?",
-    a: "Your first flows go live within [X] days of onboarding. Opens and clicks show up straight away; bookings take longer to measure and depend on your list, your offer and the season. We guarantee 3x ROI within 3 months of launch, or we work for free until you get it. Conditions apply.",
+    a: "Your first flows go live within [X] days of onboarding. Opens and clicks show up straight away; bookings take longer to measure and depend on your list, your offer and the season. We guarantee 3x your fees in tracked bookings by day 90, or we refund month 3 and keep working for free.",
   },
   {
     q: "What do I need to provide?",
@@ -592,7 +570,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "What does it cost and are there contracts?",
-    a: `${pricing.summary}. ${pricing.setup}. ${pricing.softwareCosts}. ${pricing.gst}. It's month-to-month with no lock-in contract; cancel with 30 days' notice.`,
+    a: `${pricing.summary}. ${pricing.softwareCosts}. ${pricing.gst}. It's month-to-month with no lock-in contract; cancel with 30 days' notice.`,
   },
   {
     q: "How do you keep improving results?",

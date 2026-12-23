@@ -32,7 +32,7 @@ export default function TermsPage() {
           otherwise:
         </p>
         <ul>
-          <li>Fees: {pricing.summary}. {pricing.setup}. {pricing.softwareCosts}. {pricing.gst}.</li>
+          <li>Fees: {pricing.summary}. {pricing.softwareCosts}. {pricing.gst}.</li>
           {guarantee.points.map((p) => (
             <li key={p}><T>{p}</T></li>
           ))}
@@ -44,7 +44,7 @@ export default function TermsPage() {
 
         <h2>3x ROI guarantee</h2>
         <p>{grandSlam.body}</p>
-        <p>To qualify, you need:</p>
+        <p>{grandSlam.conditionsHeading}:</p>
         <ul>
           {grandSlam.conditions.map((c) => (
             <li key={c}>{c}</li>
