@@ -451,8 +451,8 @@ export const reviewsContent = {
   heading: "What clients say",
   emptyHeading: "Early results coming soon",
   emptyBody:
-    "Second Serve Mail is a new Brisbane agency, so we don't have published client reviews yet. We won't fake them. Instead, we're offering a small number of founding-client places.",
-  foundingOffer: "[FOUNDING CLIENT OFFER – owner to define]",
+    "Second Serve Mail is a new Brisbane agency, so we don't have published client reviews yet. We won't fake them. Instead, our first venues get our full attention while we earn them.",
+  foundingOffer: "The full Core package at $1,800 a month per venue, the same as everyone (about $4,350 a month if bought separately). Every venue gets the 3x by day 90 guarantee. We take on two venues at a time, then there's a waitlist.",
   submitHeading: "Worked with us? Share your experience",
   submitIntro:
     "Your words help other venue owners decide. We only publish testimonials with your permission, and we never edit the meaning of what you write.",
