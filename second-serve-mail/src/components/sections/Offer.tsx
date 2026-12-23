@@ -3,51 +3,60 @@ import { Section, SectionHeading } from "@/components/ui/Section";
 import { CheckIcon } from "@/components/ui/Icons";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { RiskReversal } from "@/components/ui/RiskReversal";
-import { GuaranteeBadge } from "@/components/ui/GuaranteeBadge";
 import { T } from "@/components/ui/T";
 
 export function Offer() {
   return (
     <Section id="pricing" labelledBy="pricing-title" tone="surface">
       <SectionHeading id="pricing-title" eyebrow="Pricing" title={pricing.heading} intro={pricing.intro} />
-      <GuaranteeBadge className="-mt-4 mb-8" />
-      <ul className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {pricing.plans.map((plan) => (
-          <li
-            key={plan.name}
-            data-fade
-            className={`flex flex-col rounded-card p-6 sm:p-8 ${plan.popular ? "bg-accent text-cream" : "bg-white ring-1 ring-line"}`}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+        <div className="flex flex-col rounded-card bg-accent p-7 text-cream sm:p-10" data-fade>
+          <h3 className="font-sans text-xl font-semibold text-highlight">{pricing.name}</h3>
+          <p className="mt-3">
+            <span className="section-title block !text-[clamp(4.5rem,9vw,7rem)] !leading-[0.9]" data-testid="price">
+              {pricing.price}
+            </span>
+            <span className="mt-2 block text-cream/85">{pricing.priceUnit}</span>
+          </p>
+          <p className="mt-8 max-w-sm leading-relaxed text-cream/90">{pricing.capacity}</p>
+          <CtaLink
+            href="/#contact"
+            className="mt-8 w-full !bg-highlight !text-ink hover:!bg-cream lg:mt-auto"
+            event="cta_click"
+            eventProps={{ location: "pricing-core" }}
           >
-            <h3 className="font-serif text-3xl">{plan.name}</h3>
-            <p className="mt-4">
-              <span className="block font-serif text-5xl" data-testid="price">{plan.price}</span>
-              <span className={plan.popular ? "text-cream/85" : "text-muted"}>{pricing.priceUnit}</span>
-            </p>
-            <ul className="mb-8 mt-6 space-y-3">
-              {plan.includes.map((item) => (
-                <li key={item} className="flex gap-2">
-                  <CheckIcon className={`mt-0.5 h-5 w-5 flex-none ${plan.popular ? "text-highlight" : "text-[#2F6B45]"}`} />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <CtaLink
-              href="/#contact"
-              className={`mt-auto w-full ${plan.popular ? "!bg-highlight !text-ink hover:!bg-highlight-light" : ""}`}
-              event="cta_click"
-              eventProps={{ location: `pricing-${plan.name.toLowerCase()}` }}
-            >
-              Ask about {plan.name}
-            </CtaLink>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-6 space-y-1 text-[15px] text-muted">
-        <p>{pricing.setup}. {pricing.softwareCosts}. {pricing.gst}.</p>
-        <p><T>{pricing.multiVenue}</T></p>
-      </div>
+            {pricing.ctaLabel}
+          </CtaLink>
+        </div>
 
-      <aside className="mt-8 rounded-card bg-ink p-6 text-cream sm:p-8" data-fade aria-labelledby="promise-title">
+        <div className="rounded-card bg-white p-7 ring-1 ring-line sm:p-10" data-fade>
+          <h3 className="font-sans text-xl font-semibold text-ink">What&apos;s in it</h3>
+          <ul className="mt-5 divide-y divide-line">
+            {pricing.value.map((v) => (
+              <li key={v.service} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 py-3.5">
+                <div>
+                  <p className="font-semibold text-ink">{v.service}</p>
+                  <p className="text-[15px] leading-snug text-muted">{v.detail}</p>
+                </div>
+                <p className="tabular-nums text-muted">{v.price}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-2 border-t-2 border-ink pt-4">
+            <p className="flex justify-between gap-6 text-muted">
+              <span>{pricing.separatelyLabel}</span>
+              <span className="tabular-nums">{pricing.separately} a month</span>
+            </p>
+            <p className="mt-2 flex justify-between gap-6 text-lg font-semibold text-ink">
+              <span>With {pricing.name}</span>
+              <span className="tabular-nums text-accent">{pricing.price} a month</span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <p className="mt-5 text-[15px] text-muted">{pricing.softwareCosts}. {pricing.gst}.</p>
+
+      <aside className="mt-10 rounded-card bg-ink p-6 text-cream sm:p-8" data-fade aria-labelledby="promise-title">
         <h3 id="promise-title" className="font-serif text-3xl">{guarantee.heading}</h3>
         <ul className="mt-4 grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-2">
           {guarantee.points.map((p) => (

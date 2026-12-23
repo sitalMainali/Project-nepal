@@ -47,13 +47,15 @@ export function serviceJsonLd() {
         itemOffered: { "@type": "Service", name: s.title, description: s.body },
       })),
     },
-    offers: pricing.plans.map((p) => ({
-      "@type": "Offer",
-      name: p.name,
-      price: p.price.replace(/[^0-9.]/g, ""),
-      priceCurrency: "AUD",
-      description: `${pricing.priceUnit}, excluding any GST. ${pricing.setup}.`,
-    })),
+    offers: [
+      {
+        "@type": "Offer",
+        name: pricing.name,
+        price: pricing.price.replace(/[^0-9.]/g, ""),
+        priceCurrency: "AUD",
+        description: `${pricing.priceUnit}, excluding any GST.`,
+      },
+    ],
   };
 }
 
