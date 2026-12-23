@@ -14,10 +14,10 @@ Placeholders appear on the site highlighted in **yellow**, so you can spot any y
 
 ## 2. Pricing and guarantee (`pricing`, `guarantee`, `calculatorContent`)
 
-- [ ] `[YOUR PRICE]`: monthly price per venue (pricing card, FAQ, terms, calculator hint)
+- [x] Three plans set in `pricing.plans` ($1,200 / $1,800 / $2,800). If a price changes, also update `pricing.summary` and `calculatorContent.feeHint`
 - [ ] `calculatorContent.defaultMonthlyFee`: set to the same number (e.g. `990`) so the calculator shows return on fee and payback by default
-- [ ] `[SETUP FEE or "included"]`
-- [ ] `[DETAILS]`: software and sending costs (who pays, roughly how much)
+- [x] Setup fee: $2,500
+- [x] Software and sending costs: billed to the client by the platform
 - [ ] `[MULTI-VENUE PRICING DETAILS]`: pricing card and FAQ
 - [ ] **Confirm the 3x ROI guarantee** (`grandSlam` in `src/content.ts`): list size (2,000), approval time (5 days), and have a lawyer review it
 - [ ] **Approve the guarantee wording.** It is a draft: "Month-to-month. No lock-in. Cancel with 30 days' notice. Your first welcome and win-back flows go live within `[X]` days of onboarding, or `[REMEDY]`."
