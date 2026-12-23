@@ -14,7 +14,7 @@ test.describe("homepage", () => {
     const errors = watchErrors(page);
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Seconds, anyone?");
-    for (const id of ["how-it-works", "calculator", "compare", "samples", "reviews", "pricing", "faq", "about", "health-check", "contact"]) {
+    for (const id of ["guarantee", "how-it-works", "calculator", "compare", "samples", "reviews", "pricing", "faq", "about", "health-check", "contact"]) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
     // No real testimonials yet, so the honest empty state shows.

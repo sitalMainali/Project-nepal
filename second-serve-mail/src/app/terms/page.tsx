@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { guarantee, legal, pricing, site } from "@/content";
+import { grandSlam, guarantee, legal, pricing, site } from "@/content";
 import { PageHeader, Prose } from "@/components/ui/PageHeader";
 import { T } from "@/components/ui/T";
 
@@ -38,9 +38,19 @@ export default function TermsPage() {
           ))}
           <li>You own your guest list, content and accounts. We work inside accounts you control wherever possible.</li>
           <li>You confirm that guest contact details you provide were collected lawfully and with the consent required by the Spam Act 2003.</li>
-          <li>We do not guarantee any particular revenue, bookings or sales outcome.</li>
+          <li>Apart from the 3x ROI guarantee below, we do not guarantee any particular revenue, bookings or sales outcome.</li>
           <li><T>{legal.paymentTerms}</T></li>
         </ul>
+
+        <h2>3x ROI guarantee</h2>
+        <p>{grandSlam.body}</p>
+        <p>To qualify, you need:</p>
+        <ul>
+          {grandSlam.conditions.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
+        <p>{grandSlam.terms}</p>
 
         <h2>Australian Consumer Law</h2>
         <p>

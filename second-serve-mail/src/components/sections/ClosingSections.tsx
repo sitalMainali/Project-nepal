@@ -2,6 +2,7 @@ import Image from "next/image";
 import { about, contact, healthCheck } from "@/content";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { RiskReversal } from "@/components/ui/RiskReversal";
+import { GuaranteeBadge } from "@/components/ui/GuaranteeBadge";
 import { T } from "@/components/ui/T";
 import { AuditForm } from "@/components/forms/AuditForm";
 import { HealthCheckForm } from "@/components/forms/HealthCheckForm";
@@ -62,7 +63,8 @@ export function Contact() {
   return (
     <Section id="contact" labelledBy="contact-title" tone="surface">
       <SectionHeading id="contact-title" eyebrow="Get started" title={contact.heading} intro={contact.body} />
-      <RiskReversal className="-mt-6 mb-10" />
+      <RiskReversal className="-mt-6 mb-6" />
+      <GuaranteeBadge className="mb-10" />
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div>
           <h3 className="mb-4 font-serif text-[1.65rem] leading-tight">{contact.bookingHeading}</h3>

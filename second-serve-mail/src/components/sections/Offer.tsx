@@ -3,6 +3,7 @@ import { Section, SectionHeading } from "@/components/ui/Section";
 import { CheckIcon } from "@/components/ui/Icons";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { RiskReversal } from "@/components/ui/RiskReversal";
+import { GuaranteeBadge } from "@/components/ui/GuaranteeBadge";
 import { T } from "@/components/ui/T";
 
 export function Offer() {
@@ -22,6 +23,7 @@ export function Offer() {
             <li><T>{pricing.setup}</T></li>
             <li><T>{pricing.softwareCosts}</T></li>
           </ul>
+          <GuaranteeBadge className="mt-5" />
           <h4 className="mt-6 font-sans text-sm font-semibold text-muted">What&apos;s included</h4>
           <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {pricing.includes.map((item) => (
@@ -40,11 +42,11 @@ export function Offer() {
           </div>
         </article>
 
-        <aside id="guarantee" className="rounded-card bg-ink p-6 text-cream sm:p-8" data-fade aria-labelledby="guarantee-title">
+        <aside className="rounded-card bg-ink p-6 text-cream sm:p-8" data-fade aria-labelledby="promise-title">
           <svg viewBox="0 0 40 40" className="h-10 w-10 text-highlight" aria-hidden="true">
             <path fill="currentColor" d="M20 2 6 7.4v10.2C6 26.2 12 33.4 20 36c8-2.6 14-9.8 14-18.4V7.4L20 2zm-2.2 23.6-6.6-6.6 2.6-2.6 4 4 8.4-8.4 2.6 2.6-11 11z" />
           </svg>
-          <h3 id="guarantee-title" className="mt-4 font-serif text-3xl">{guarantee.heading}</h3>
+          <h3 id="promise-title" className="mt-4 font-serif text-3xl">{guarantee.heading}</h3>
           <ul className="mt-4 space-y-3">
             {guarantee.points.map((p) => (
               <li key={p} className="flex gap-2">

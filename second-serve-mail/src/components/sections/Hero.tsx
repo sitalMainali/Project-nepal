@@ -1,6 +1,7 @@
 import { cta, hero } from "@/content";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { RiskReversal } from "@/components/ui/RiskReversal";
+import { GuaranteeBadge } from "@/components/ui/GuaranteeBadge";
 import { Emph, plain } from "@/components/ui/Emph";
 import { MessageStack } from "@/components/motion/MessageStack";
 
@@ -18,7 +19,10 @@ export function Hero() {
           <p id="hero-subhead" className="intro mt-7 max-w-[30rem] text-lg leading-relaxed text-cream/85 md:text-xl" style={{ ["--i" as string]: 3 }}>
             {hero.subhead}
           </p>
-          <div className="intro mt-9 flex flex-col gap-3 sm:flex-row" style={{ ["--i" as string]: 4 }}>
+          <div className="intro mt-7" style={{ ["--i" as string]: 4 }}>
+            <GuaranteeBadge />
+          </div>
+          <div className="intro mt-7 flex flex-col gap-3 sm:flex-row" style={{ ["--i" as string]: 4 }}>
             <CtaLink href="/#contact" className="hero-cta" event="cta_click" eventProps={{ location: "hero" }}>
               {cta.primary}
             </CtaLink>

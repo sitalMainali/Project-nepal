@@ -19,6 +19,7 @@ Placeholders appear on the site highlighted in **yellow**, so you can spot any y
 - [ ] `[SETUP FEE or "included"]`
 - [ ] `[DETAILS]`: software and sending costs (who pays, roughly how much)
 - [ ] `[MULTI-VENUE PRICING DETAILS]`: pricing card and FAQ
+- [ ] **Confirm the 3x ROI guarantee** (`grandSlam` in `src/content.ts`): list size (2,000), approval time (5 days), and have a lawyer review it
 - [ ] **Approve the guarantee wording.** It is a draft: "Month-to-month. No lock-in. Cancel with 30 days' notice. Your first welcome and win-back flows go live within `[X]` days of onboarding, or `[REMEDY]`."
   - [ ] `[X]`: number of days (also in `howItWorks.steps[1].when` → "Weeks 1–[X]", and the FAQ "How long until we see results?")
   - [ ] `[REMEDY]`: what happens if you miss it (e.g. "your next month is free")
