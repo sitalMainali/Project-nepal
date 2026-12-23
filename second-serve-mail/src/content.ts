@@ -130,8 +130,8 @@ export const problems = {
   items: [
     {
       title: "One great night, then silence",
-      body: "Guests leave happy, but nothing reminds them to book again. [STATISTIC ON FIRST-TIME GUEST RETURN RATE, OPTIONAL]",
-      source: "",
+      body: "Guests leave happy, but nothing reminds them to book again. In one study of nearly a million first-time guests, about 85% had only one recorded visit.",
+      source: "Bloom Intelligence, 2026",
     },
     {
       title: "The list sits there unused",
@@ -202,7 +202,7 @@ export const howItWorks = {
     },
     {
       title: "Build",
-      when: "Weeks 1–[X]",
+      when: "Weeks 1–3",
       body: "We clean your list, check consent and write your welcome and win-back flows in your venue's voice. You approve every message.",
     },
     {
@@ -545,7 +545,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How long until we see results?",
-    a: "Your first flows go live within [X] days of onboarding. Opens and clicks show up straight away; bookings take longer to measure and depend on your list, your offer and the season. We guarantee 3x your fees in tracked bookings by day 90, or we refund month 3 and keep working for free.",
+    a: "Your first flows go live within 3 weeks of onboarding. Opens and clicks show up straight away; bookings take longer to measure and depend on your list, your offer and the season. We guarantee 3x your fees in tracked bookings by day 90, or we refund month 3 and keep working for free.",
   },
   {
     q: "What do I need to provide?",
