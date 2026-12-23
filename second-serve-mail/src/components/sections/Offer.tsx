@@ -12,6 +12,12 @@ export function Offer() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <div className="flex flex-col rounded-card bg-accent p-7 text-cream sm:p-10" data-fade>
           <h3 className="font-sans text-xl font-semibold text-highlight">{pricing.name}</h3>
+          <p className="mt-4 flex items-baseline gap-3 text-highlight">
+            <s className="section-title !text-[clamp(2.6rem,5vw,3.6rem)] !leading-none decoration-[3px]">
+              {pricing.separately}
+            </s>
+            <span className="text-[15px] font-medium text-cream/85">{pricing.separatelyLabel.toLowerCase()}</span>
+          </p>
           <p className="mt-3">
             <span className="section-title block !text-[clamp(4.5rem,9vw,7rem)] !leading-[0.9]" data-testid="price">
               {pricing.price}
