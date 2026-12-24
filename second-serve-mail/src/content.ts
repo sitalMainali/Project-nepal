@@ -38,9 +38,9 @@ export const site = {
   region: "Queensland",
   regionCode: "QLD",
   country: "AU",
-  email: "[YOUR EMAIL]",
-  phone: "[PHONE]",
-  abn: "[ABN]",
+  email: "mainalisital123@gmail.com",
+  phone: "0451 308 609",
+  abn: "81 431 380 210",
   founderName: "[FOUNDER NAME]",
   /** Leave href empty ("") to hide a social link. */
   social: [
