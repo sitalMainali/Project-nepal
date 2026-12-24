@@ -533,7 +533,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Which tools do you use?",
-    a: "We work with the tools you already have where we can, and recommend simple ones where you don't. Current tools: [ADD TOOLS]. We'll talk through the costs of any software before you sign up for it.",
+    a: "We work with the tools you already have where we can, and recommend simple ones where you don't. Current tools include SevenRooms, Klaviyo and Mailchimp. We'll talk through the costs of any software before you sign up for it.",
   },
   {
     q: "Do guests have to opt in?",
@@ -616,7 +616,7 @@ export const healthCheck = {
 export const integrations = {
   heading: "Tools we work with",
   /** Replace with the real tools you support. Text only, no logos. */
-  tools: ["[ADD TOOLS]"],
+  tools: ["SevenRooms", "Klaviyo", "Mailchimp"],
 };
 
 // ── Contact section ─────────────────────────────────────────────────────────
@@ -675,12 +675,12 @@ export const resources = [
 
 // ── Legal pages ─────────────────────────────────────────────────────────────
 export const legal = {
-  lastUpdated: "[DATE]",
+  lastUpdated: "24 December 2026",
   businessName: "Second Serve Emails",
   /** How long enquiry data is kept if someone doesn't become a client. */
-  retentionPeriod: "[RETENTION PERIOD, e.g. 24 months]",
-  bookingProvider: "[Cal.com or Calendly]",
-  analyticsProvider: "[Plausible and/or Google Analytics]",
-  paymentTerms: "[PAYMENT TERMS, e.g. invoiced monthly in advance, payable within 7 days]",
-  liabilityCap: "[LIABILITY CAP WORDING – have reviewed by a lawyer]",
+  retentionPeriod: "24 months",
+  bookingProvider: "Calendly",
+  analyticsProvider: "Vercel Web Analytics, which uses no cookies; any extra analytics tool loads only if you accept it",
+  paymentTerms: "Fees are invoiced monthly in advance and are payable within 7 days of the invoice. After the first 3 months, either of us can end the service with 30 days' written notice.",
+  liabilityCap: "Nothing in these terms excludes, restricts or changes any right or remedy you have under the Australian Consumer Law. Subject to that, our total liability for any claim connected with our services is limited to the fees you paid us in the 3 months before the claim arose, and where the law allows, to supplying the services again or paying the cost of having them supplied again.",
 };

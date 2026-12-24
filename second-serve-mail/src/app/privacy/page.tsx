@@ -25,7 +25,7 @@ export default function PrivacyPage() {
           <li><strong>Forms on this website:</strong> your name, email address, venue name, and anything else you choose to give us (phone number, number of venues, list size, tools you use, messages and testimonials).</li>
           <li><strong>Calculator:</strong> the numbers you enter stay in your browser. We only receive them if you ask us to email you the breakdown.</li>
           <li><strong>Technical information:</strong> your IP address and browser type when you submit a form, used for spam protection and rate limiting.</li>
-          <li><strong>Analytics (only with your consent):</strong> aggregated information about which pages are visited. See <a href="#cookies">Cookies and analytics</a>.</li>
+          <li><strong>Analytics:</strong> aggregated, anonymous information about which pages are visited, collected without cookies. See <a href="#cookies">Cookies and analytics</a>.</li>
           <li><strong>Client guest data:</strong> when a venue engages us, we process its guests&apos; contact details on the venue&apos;s behalf, only to send messages the guests have consented to receive.</li>
         </ul>
 
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
           <li>To reply to your enquiry, book your audit call, send you the information you asked for (such as a health check or calculator breakdown) and provide our services.</li>
           <li>To publish testimonials, only where you have given explicit permission.</li>
           <li>To protect our forms from spam and abuse.</li>
-          <li>To understand, in aggregate, how the website is used so we can improve it (only with consent).</li>
+          <li>To understand, in aggregate, how the website is used so we can improve it.</li>
         </ul>
         <p>Submitting a form does <strong>not</strong> add you to any marketing list. We will only send you marketing if you separately opt in.</p>
 
@@ -45,8 +45,8 @@ export default function PrivacyPage() {
           <li>Lead storage (Google Workspace / Google Sheets)</li>
           <li>Spam protection (Cloudflare Turnstile)</li>
           <li>Appointment booking (<T>{legal.bookingProvider}</T>)</li>
-          <li>Analytics, only with consent (<T>{legal.analyticsProvider}</T>)</li>
-          <li>Email and SMS platforms used to deliver client campaigns: <T>{integrations.tools.join(", ")}</T></li>
+          <li>Analytics (<T>{legal.analyticsProvider}</T>)</li>
+          <li>Email and SMS platforms used to deliver client campaigns, such as <T>{integrations.tools.join(", ")}</T></li>
         </ul>
 
         <h2>How we keep it safe and how long we keep it</h2>
@@ -63,8 +63,9 @@ export default function PrivacyPage() {
 
         <h2 id="cookies">Cookies and analytics</h2>
         <p>
-          The site works without any analytics cookies. If you choose &ldquo;Accept analytics&rdquo; in the banner, we load an analytics script to measure page
-          visits and button clicks such as calculator use and form submissions. If you choose &ldquo;No thanks&rdquo;, nothing is loaded. You can change your choice
+          We use Vercel Web Analytics to count page visits in aggregate. It sets no cookies and doesn&apos;t identify you. If we add another analytics tool,
+          it loads only if you choose &ldquo;Accept analytics&rdquo; in the banner, to measure clicks such as calculator use and form submissions. If you choose
+          &ldquo;No thanks&rdquo;, it isn&apos;t loaded. You can change your choice
           at any time using &ldquo;Cookie settings&rdquo; in the footer. We remember your choice in your browser&apos;s local storage.
         </p>
 
