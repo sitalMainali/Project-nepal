@@ -6,7 +6,7 @@ import { TestimonialForm } from "@/components/forms/TestimonialForm";
 
 export const metadata: Metadata = {
   title: "Reviews and client results",
-  description: "Testimonials and results from Brisbane restaurants and bars working with Second Serve Mail. Real reviews only, published with permission.",
+  description: "Testimonials and results from Brisbane restaurants and bars working with Second Serve Emails. Real reviews only, published with permission.",
   alternates: { canonical: "/reviews" },
 };
 

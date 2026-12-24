@@ -6,7 +6,7 @@ import { T } from "@/components/ui/T";
 
 export const metadata: Metadata = {
   title: "Terms",
-  description: "Terms of use for the Second Serve Mail website and an overview of our service terms.",
+  description: "Terms of use for the Second Serve Emails website and an overview of our service terms.",
   alternates: { canonical: "/terms" },
 };
 
@@ -16,7 +16,7 @@ export default function TermsPage() {
       <PageHeader eyebrow="Legal" title="Terms" intro={<p>Last updated: <T>{legal.lastUpdated}</T></p>} />
       <Prose>
         <p>
-          These terms apply to your use of this website, operated by <T>{legal.businessName}</T> trading as {site.name} (ABN <T>{site.abn}</T>), based in{" "}
+          These terms apply to your use of this website, operated by {legal.businessName === site.name ? site.name : <><T>{legal.businessName}</T> trading as {site.name}</>} (ABN <T>{site.abn}</T>), based in{" "}
           {site.locality}, {site.region}.
         </p>
 

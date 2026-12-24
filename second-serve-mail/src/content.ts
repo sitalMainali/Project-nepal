@@ -19,7 +19,7 @@
 
 // ── Brand and contact ───────────────────────────────────────────────────────
 export const site = {
-  name: "Second Serve Mail",
+  name: "Second Serve Emails",
   shortName: "Second Serve",
   tagline: "Email & SMS retention for Brisbane restaurants.",
   /** Production URL, used for SEO, sitemap and Open Graph. No trailing slash. */
@@ -38,7 +38,7 @@ export const site = {
   region: "Queensland",
   regionCode: "QLD",
   country: "AU",
-  email: "mainalisital123@gmail.com",
+  email: "info.secondservemails@gmail.com",
   phone: "0451 308 609",
   abn: "81 431 380 210",
   founderName: "[FOUNDER NAME]",
@@ -52,7 +52,7 @@ export const site = {
    * Cal.com or Calendly booking link, e.g. https://cal.com/your-name/audit
    * or https://calendly.com/your-name/audit. NEXT_PUBLIC_BOOKING_URL overrides it.
    */
-  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "[BOOKING LINK]",
+  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "https://calendly.com/info-secondservemails/30min",
 };
 
 // ── Shared calls to action ──────────────────────────────────────────────────
@@ -240,7 +240,7 @@ export const comparison = {
   heading: "Us, doing it yourself, or a big agency",
   intro:
     "A general guide. Every venue and agency is different.",
-  columns: ["Second Serve Mail", "Doing it yourself", "Typical big agency"] as const,
+  columns: ["Second Serve Emails", "Doing it yourself", "Typical big agency"] as const,
   rows: [
     {
       label: "Built only for restaurants and bars",
@@ -451,7 +451,7 @@ export const reviewsContent = {
   heading: "What clients say",
   emptyHeading: "Early results coming soon",
   emptyBody:
-    "Second Serve Mail is a new Brisbane agency, so we don't have published client reviews yet. We won't fake them. Instead, our first venues get our full attention while we earn them.",
+    "Second Serve Emails is a new Brisbane agency, so we don't have published client reviews yet. We won't fake them. Instead, our first venues get our full attention while we earn them.",
   foundingOffer: "The full Core package at $1,800 a month per venue (about $4,350 a month if bought separately). Every venue gets the 3x by day 90 guarantee. We take on two venues at a time, then there's a waitlist.",
   submitHeading: "Worked with us? Share your experience",
   submitIntro:
@@ -586,7 +586,7 @@ export const about = {
   heading: "I'm a chef. I know what an empty Tuesday costs.",
   /** Path in /public, e.g. "/founder.jpg". Leave empty for a text-only block. */
   photo: "/founder.jpg",
-  photoAlt: "The founder of Second Serve Mail in chef whites and a black apron, in a restaurant kitchen",
+  photoAlt: "The founder of Second Serve Emails in chef whites and a black apron, in a restaurant kitchen",
   story: [
     "I've been cooking for three years, and I see the same thing in every kitchen. Restaurants spend a fortune getting new guests in the door and almost nothing keeping the ones who already came.",
     "Brisbane has over 5,000 restaurants, cafés and takeaways, and attention spans are short. A guest has a great night, forgets about you by the weekend, and ads keep getting more expensive.",
@@ -629,7 +629,7 @@ export const contact = {
 
 // ── Email copy (auto-replies) ───────────────────────────────────────────────
 export const emails = {
-  signoff: "Cheers,\n[FOUNDER NAME]\nSecond Serve Mail · Brisbane",
+  signoff: "Cheers,\n[FOUNDER NAME]\nSecond Serve Emails · Brisbane",
   auditReply: {
     subject: "Thanks, we've got your audit request",
     intro:
@@ -676,7 +676,7 @@ export const resources = [
 // ── Legal pages ─────────────────────────────────────────────────────────────
 export const legal = {
   lastUpdated: "[DATE]",
-  businessName: "[LEGAL BUSINESS NAME]",
+  businessName: "Second Serve Emails",
   /** How long enquiry data is kept if someone doesn't become a client. */
   retentionPeriod: "[RETENTION PERIOD, e.g. 24 months]",
   bookingProvider: "[Cal.com or Calendly]",

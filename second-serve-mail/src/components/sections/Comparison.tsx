@@ -12,7 +12,7 @@ export function Comparison() {
       <div className="hidden overflow-hidden rounded-card bg-white ring-1 ring-line md:block" data-fade>
         <table className="w-full table-fixed border-collapse text-left">
           <caption className="sr-only">
-            Comparison of Second Serve Mail, doing it yourself, and a typical big agency. Each cell says Yes, No or Partly.
+            Comparison of Second Serve Emails, doing it yourself, and a typical big agency. Each cell says Yes, No or Partly.
           </caption>
           <thead>
             <tr className="border-b border-line">

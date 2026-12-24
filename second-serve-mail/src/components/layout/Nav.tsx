@@ -25,7 +25,7 @@ export function Nav() {
         Skip to content
       </a>
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-content items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" aria-label="Second Serve Mail, home" className="flex min-h-[44px] items-center">
+        <Link href="/" aria-label="Second Serve Emails, home" className="flex min-h-[44px] items-center">
           <Logo priority />
         </Link>
         <ul className="hidden items-center gap-1 lg:flex">

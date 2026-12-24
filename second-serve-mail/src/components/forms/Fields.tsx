@@ -130,7 +130,7 @@ export function Checkbox({ id, registration, error, children }: { id: string; re
 export function ConsentText() {
   return (
     <>
-      I agree to Second Serve Mail using these details to respond to me, as described in the{" "}
+      I agree to Second Serve Emails using these details to respond to me, as described in the{" "}
       <Link href="/privacy" className="font-semibold text-accent-dark underline underline-offset-2">
         privacy policy
       </Link>
