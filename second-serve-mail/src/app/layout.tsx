@@ -22,8 +22,8 @@ const serif = Instrument_Serif({ subsets: ["latin"], display: "swap", variable: 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Brisbane Restaurant Email & SMS Marketing | Second Serve Mail",
-    template: "%s | Second Serve Mail",
+    default: "Brisbane Restaurant Email & SMS Marketing | Second Serve Emails",
+    template: "%s | Second Serve Emails",
   },
   description: site.description,
   keywords: site.keywords,
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     locale: "en_AU",
     siteName: site.name,
     url: site.url,
-    title: "Second Serve Mail: Email & SMS retention for Brisbane restaurants",
+    title: "Second Serve Emails: Email & SMS retention for Brisbane restaurants",
     description: site.description,
   },
   twitter: { card: "summary_large_image" },

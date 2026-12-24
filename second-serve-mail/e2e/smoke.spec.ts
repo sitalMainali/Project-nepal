@@ -65,7 +65,7 @@ test.describe("homepage", () => {
     await form.getByRole("button", { name: "Email me this breakdown" }).click();
     await expect(form.getByText("Please enter your name.")).toBeVisible();
     await form.getByLabel("Your name").fill("Test Owner");
-    await form.getByLabel("Email").fill("owner@example.com");
+    await form.getByRole("textbox", { name: "Email" }).fill("owner@example.com");
     await form.getByLabel("Venue name").fill("Test Bistro");
     await form.getByRole("checkbox").check();
     await form.getByRole("button", { name: "Email me this breakdown" }).click();
@@ -96,7 +96,7 @@ test.describe("homepage", () => {
     await expect(form.getByText("Please tick the box to agree before sending.")).toBeVisible();
 
     await form.getByLabel("Your name").fill("Alex Smith");
-    await form.getByLabel("Email").fill("alex@example.com");
+    await form.getByRole("textbox", { name: "Email" }).fill("alex@example.com");
     await form.getByLabel("Venue name").fill("Example Bar");
     await form.getByLabel(/Anything we should know/).fill("We use a booking system and have about 4,000 guests.");
     await form.getByRole("checkbox").check();
@@ -109,7 +109,7 @@ test.describe("homepage", () => {
     await page.goto("/#health-check");
     const form = page.getByRole("form", { name: "Free guest-list health check" }).first();
     await form.getByLabel("Your name").fill("Jo Lee");
-    await form.getByLabel("Email").fill("jo@example.com");
+    await form.getByRole("textbox", { name: "Email" }).fill("jo@example.com");
     await form.getByLabel("Venue name").fill("Jo's Kitchen");
     await form.getByLabel("Roughly how big is your list?").selectOption("1,000–5,000");
     await form.getByLabel("When did you last send?").selectOption("3–12 months ago");
@@ -149,7 +149,7 @@ test.describe("site", () => {
     await page.goto("/reviews");
     const form = page.getByRole("form", { name: "Submit a testimonial" });
     await form.getByLabel("Your name").fill("Sam Chef");
-    await form.getByLabel(/Email/).fill("sam@example.com");
+    await form.getByRole("textbox", { name: /^Email/ }).fill("sam@example.com");
     await form.getByLabel("Your role").fill("Owner");
     await form.getByLabel("Venue name").fill("Sam's Place");
     await form.getByLabel("Your testimonial").fill("Working with Second Serve was straightforward and the messages sounded like us.");

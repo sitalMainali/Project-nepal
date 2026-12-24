@@ -53,7 +53,7 @@ export function TestimonialForm() {
       <SelectField id={id("rating")} label="Rating" optional options={ratingOptions} placeholder="No rating" registration={register("rating")} />
       <Honeypot registration={register("company_website")} />
       <Checkbox id={id("permission")} registration={register("permission")} error={errors.permission}>
-        I give Second Serve Mail permission to publish this testimonial with my name, role and venue on its website and marketing.
+        I give Second Serve Emails permission to publish this testimonial with my name, role and venue on its website and marketing.
       </Checkbox>
       <Checkbox id={id("consent")} registration={register("consent")} error={errors.consent}>
         <ConsentText />

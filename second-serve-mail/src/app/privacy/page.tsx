@@ -6,7 +6,7 @@ import { T } from "@/components/ui/T";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
-  description: "How Second Serve Mail collects, uses and protects personal information under the Australian Privacy Act 1988.",
+  description: "How Second Serve Emails collects, uses and protects personal information under the Australian Privacy Act 1988.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <PageHeader eyebrow="Legal" title="Privacy policy" intro={<p>Last updated: <T>{legal.lastUpdated}</T></p>} />
       <Prose>
         <p>
-          This policy explains how <T>{legal.businessName}</T> trading as {site.name} (ABN <T>{site.abn}</T>) (&ldquo;we&rdquo;, &ldquo;us&rdquo;) handles
+          This policy explains how {legal.businessName === site.name ? site.name : <><T>{legal.businessName}</T> trading as {site.name}</>} (ABN <T>{site.abn}</T>) (&ldquo;we&rdquo;, &ldquo;us&rdquo;) handles
           personal information. We follow the Australian Privacy Principles in the <em>Privacy Act 1988</em> (Cth).
         </p>
 

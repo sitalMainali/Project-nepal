@@ -7,7 +7,7 @@ import { RiskReversal } from "@/components/ui/RiskReversal";
 
 export const metadata: Metadata = {
   title: "Book a free guest-list audit",
-  description: "Book a free 20-minute guest-list audit call with Second Serve Mail, Brisbane's email and SMS retention specialist for restaurants and bars.",
+  description: "Book a free 20-minute guest-list audit call with Second Serve Emails, Brisbane's email and SMS retention specialist for restaurants and bars.",
   alternates: { canonical: "/book" },
 };
 

@@ -6,7 +6,7 @@ import { T } from "@/components/ui/T";
 
 export const metadata: Metadata = {
   title: "Spam Act and consent policy",
-  description: "How Second Serve Mail keeps every email and SMS consent-based, identified and easy to unsubscribe from, under the Australian Spam Act 2003.",
+  description: "How Second Serve Emails keeps every email and SMS consent-based, identified and easy to unsubscribe from, under the Australian Spam Act 2003.",
   alternates: { canonical: "/spam-act-compliance" },
 };
 
