@@ -70,11 +70,11 @@ Every form (audit, health check, calculator breakdown, testimonial) posts to `PO
 2. **Honeypot**: a hidden `company_website` field. If a bot fills it, the API returns a fake success and nothing is stored.
 3. **Validates** with the same Zod schema the browser uses (`src/lib/schemas.ts`). Consent is required on every form, and testimonials also need publishing permission.
 4. **Verifies Cloudflare Turnstile** when `TURNSTILE_SECRET_KEY` is set.
-5. **Stores** the lead in your Google Sheet (`SHEETS_WEBHOOK_URL`). Locally it uses `.data/leads.jsonl` instead. Every lead is also written to the server log, so nothing is silently lost.
-6. **Emails you** (`LEAD_NOTIFY_EMAIL`) via Resend, with reply-to set to the visitor.
+5. **Stores** the lead in your Google Sheet (`SHEETS_WEBHOOK_URL`). Locally it uses `.data/leads.jsonl` instead. The server log only records the ID, type and venue, not the visitor's details.
+6. **Emails you** (`LEAD_NOTIFY_EMAIL`, default `site.email`) via Resend, with reply-to set to the visitor.
 7. **Auto-replies** to the visitor. Calculator requests get the full breakdown, recomputed on the server from the submitted inputs.
 
-If both storage and the notification email fail, the visitor sees an error and can try again.
+If the lead is neither stored nor emailed to you, including because neither is set up, the visitor sees an error and can try again.
 
 Testimonials are **never auto-published**. They arrive in your Sheet and inbox. Once you've confirmed the wording, add them to `testimonials` in `content.ts` yourself.
 
@@ -83,7 +83,7 @@ Testimonials are **never auto-published**. They arrive in your Sheet and inbox. 
 1. Push this repository to GitHub.
 2. In Vercel: **Add New → Project**, import the repo, and set **Root Directory** to `second-serve-mail`. Framework is detected as Next.js automatically.
 3. Add the environment variables from `.env.example` (Project → Settings → Environment Variables):
-   - **Resend:** create an account, verify your sending domain (add the DNS records it gives you), create an API key, then set `RESEND_API_KEY`, `EMAIL_FROM` (e.g. `Second Serve Mail <hello@yourdomain.com.au>`) and `LEAD_NOTIFY_EMAIL`.
+   - **Resend:** create an account with the `site.email` address, create an API key, then set `RESEND_API_KEY`. Lead emails to that inbox now work. For auto-replies to visitors, also verify your sending domain (add the DNS records it gives you) and set `EMAIL_FROM` (e.g. `Second Serve Emails <hello@secondservemails.com>`). `LEAD_NOTIFY_EMAIL` defaults to `site.email`.
    - **Google Sheet:** follow the steps at the top of `docs/google-sheets-apps-script.js`, then set `SHEETS_WEBHOOK_URL` and `SHEETS_WEBHOOK_SECRET`.
    - **Turnstile:** Cloudflare dashboard → Turnstile → Add site (add your domain, plus `localhost` if you want it in dev). Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`.
    - **Booking:** `NEXT_PUBLIC_BOOKING_URL` = your Cal.com or Calendly event link.

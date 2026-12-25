@@ -57,7 +57,8 @@ Placeholders appear on the site highlighted in **yellow**, so you can spot any y
 
 ## 7. Services and environment (see README → Deploy)
 
-- [ ] Resend: verify your domain, then set `RESEND_API_KEY`, `EMAIL_FROM` and `LEAD_NOTIFY_EMAIL`
+- [ ] Resend: sign up with the `site.email` address and set `RESEND_API_KEY` (the forms show an error until this or the Google Sheet is set)
+- [ ] Resend: verify secondservemails.com, then set `EMAIL_FROM`, so visitors get auto-replies. Namecheap email forwarding is on for the domain, so check it survives the DNS change
 - [ ] Google Sheet: deploy `docs/google-sheets-apps-script.js`, then set `SHEETS_WEBHOOK_URL` and `SHEETS_WEBHOOK_SECRET`
 - [ ] Cloudflare Turnstile: set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`
 - [ ] Analytics: set `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` and/or `NEXT_PUBLIC_GA4_ID`. In Plausible, add these custom-event goals: `calculator_used`, `calculator_reset`, `calculator_email_submitted`, `audit_form_submitted`, `health_check_submitted`, `testimonial_submitted`, `booking_click`, `cta_click`

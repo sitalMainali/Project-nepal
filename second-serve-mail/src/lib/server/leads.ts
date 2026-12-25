@@ -109,12 +109,19 @@ export function buildAutoReply(lead: StoredLead) {
 }
 
 // ── Delivery ────────────────────────────────────────────────────────────────
+/**
+ * Resend's shared test sender. It works with no DNS setup but only delivers to
+ * the Resend account's own address, so sign up with site.email. Auto-replies to
+ * visitors need a verified domain and EMAIL_FROM.
+ */
+const DEFAULT_FROM = `${site.name} <onboarding@resend.dev>`;
+
 async function sendViaResend(msg: { to: string; subject: string; text: string; html: string; replyTo?: string }) {
   const key = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM;
-  if (!key || !from) {
-    console.info(`[leads] RESEND_API_KEY/EMAIL_FROM not set; would send "${msg.subject}" to ${msg.to}`);
-    return { skipped: true };
+  const from = process.env.EMAIL_FROM || DEFAULT_FROM;
+  if (!key) {
+    console.warn(`[leads] RESEND_API_KEY not set, email not sent: "${msg.subject}"`);
+    return false;
   }
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -129,16 +136,17 @@ async function sendViaResend(msg: { to: string; subject: string; text: string; h
     }),
   });
   if (!res.ok) throw new Error(`Resend error ${res.status}: ${await res.text()}`);
-  return { skipped: false };
+  return true;
 }
 
 /**
  * Store the lead. In order of preference:
  *  1. Google Sheet via an Apps Script web app (SHEETS_WEBHOOK_URL) - see docs/google-sheets-apps-script.js
  *  2. Local JSON-lines file (.data/leads.jsonl) when running locally
- *  3. Server log (always), so nothing is silently lost on Vercel
+ * Resolves to whether the lead was actually kept. The server log only gets the
+ * ID, type and venue, so on Vercel without a Sheet nothing is stored.
  */
-async function storeLead(lead: StoredLead) {
+async function storeLead(lead: StoredLead): Promise<boolean> {
   console.info("[leads] received", JSON.stringify({ id: lead.id, type: lead.type, venue: lead.venue }));
   const hook = process.env.SHEETS_WEBHOOK_URL;
   if (hook) {
@@ -151,29 +159,33 @@ async function storeLead(lead: StoredLead) {
     if (!res.ok) throw new Error(`Sheets webhook error ${res.status}`);
     const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
     if (data && data.ok === false) throw new Error(`Sheets webhook rejected lead: ${data.error ?? "unknown"}`);
-    return;
+    return true;
   }
   if (!process.env.VERCEL) {
     const dir = path.join(process.cwd(), ".data");
     await fs.mkdir(dir, { recursive: true });
     await fs.appendFile(path.join(dir, "leads.jsonl"), JSON.stringify(lead) + "\n", "utf8");
+    return true;
   }
+  return false;
 }
 
 export async function processLead(input: LeadInput, meta: { ip?: string; userAgent?: string }) {
   const lead = toStoredLead(input, meta);
-  const owner = process.env.LEAD_NOTIFY_EMAIL;
+  const owner = process.env.LEAD_NOTIFY_EMAIL || site.email;
 
-  // Storage and owner notification are the critical path: if both fail, the
-  // visitor gets an error so they can try again or email directly.
+  // Storage and owner notification are the critical path: if neither one
+  // happens, including because it isn't set up, the visitor gets an error and
+  // our email address instead of a false "thanks".
   const results = await Promise.allSettled([
     storeLead(lead),
-    owner ? sendViaResend({ to: owner, replyTo: lead.email, ...buildOwnerEmail(lead) }) : Promise.resolve({ skipped: true }),
+    sendViaResend({ to: owner, replyTo: lead.email, ...buildOwnerEmail(lead) }),
   ]);
   const [stored, notified] = results;
   if (stored.status === "rejected") console.error("[leads] storage failed", stored.reason);
   if (notified.status === "rejected") console.error("[leads] owner email failed", notified.reason);
-  if (stored.status === "rejected" && notified.status === "rejected") {
+  const reached = results.some((r) => r.status === "fulfilled" && r.value);
+  if (!reached) {
     throw new Error("Lead could not be stored or delivered");
   }
 
