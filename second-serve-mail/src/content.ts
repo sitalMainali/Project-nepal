@@ -633,7 +633,7 @@ export const contact = {
 
 // ── Email copy (auto-replies) ───────────────────────────────────────────────
 export const emails = {
-  signoff: "Cheers,\n[FOUNDER NAME]\nSecond Serve Emails · Brisbane",
+  signoff: "Cheers,\nSecond Serve Emails\nBrisbane",
   auditReply: {
     subject: "Thanks, we've got your audit request",
     intro:
