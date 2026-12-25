@@ -19,25 +19,15 @@ const display = Anton({ subsets: ["latin"], display: "swap", variable: "--font-d
 const sans = DM_Sans({ subsets: ["latin"], display: "swap", variable: "--font-sans", axes: ["opsz"] });
 const serif = Instrument_Serif({ subsets: ["latin"], display: "swap", variable: "--font-serif", weight: "400", style: ["italic"] });
 
+// Each page sets its own title, canonical URL and share preview with pageMeta().
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Brisbane Restaurant Email & SMS Marketing | Second Serve Emails",
+    default: site.name,
     template: "%s | Second Serve Emails",
   },
   description: site.description,
-  keywords: site.keywords,
   applicationName: site.name,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "en_AU",
-    siteName: site.name,
-    url: site.url,
-    title: "Second Serve Emails: Email & SMS retention for Brisbane restaurants",
-    description: site.description,
-  },
-  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
 };

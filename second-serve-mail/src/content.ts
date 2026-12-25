@@ -22,10 +22,13 @@ export const site = {
   name: "Second Serve Emails",
   shortName: "Second Serve",
   tagline: "Email & SMS retention for Brisbane restaurants.",
-  /** Production URL, used for SEO, sitemap and Open Graph. No trailing slash. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://secondservemails.com",
+  /**
+   * Production URL, used for SEO, sitemap and Open Graph. No trailing slash.
+   * Must be the address the domain ends up on: secondservemails.com forwards to www.
+   */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.secondservemails.com",
   description:
-    "Done-for-you email and SMS marketing for Brisbane restaurants and bars. Welcome flows, win-backs, birthdays and booking reminders that bring guests back. 3x ROI within 3 months or we work for free. Conditions apply.",
+    "Email and SMS marketing for Brisbane restaurants and bars, done for you by a working chef. $1,800 a month per venue, with a 3x by day 90 guarantee.",
   keywords: [
     "Brisbane restaurant email marketing",
     "SMS marketing for restaurants",
@@ -651,25 +654,42 @@ export const emails = {
   },
 };
 
+// ── Service page (/restaurant-email-marketing) ──────────────────────────────
+export const servicePage = {
+  path: "/restaurant-email-marketing",
+  title: "Restaurant email and SMS marketing in Brisbane",
+  description:
+    "What restaurant email and SMS marketing includes, what it costs in Brisbane, who it suits and how results are measured. $1,800 a month per venue.",
+  intro:
+    "Second Serve Emails writes, sends and measures email and SMS for Brisbane restaurants and bars, so guests who've already eaten with you book again. It costs $1,800 a month per venue.",
+  updated: "2026-12-25",
+};
+
 // ── Resources (MDX articles live in src/app/resources/<slug>/page.mdx) ──────
 export const resources = [
   {
     slug: "welcome-email-for-restaurants",
+    published: "2026-12-21",
+    updated: "2026-12-25",
     title: "How to write a welcome email for your restaurant",
     description:
       "What to say after a guest's first booking, when to send it, and the mistakes that make welcome emails feel like spam.",
   },
   {
     slug: "win-back-timing",
+    published: "2026-12-21",
+    updated: "2026-12-25",
     title: "Win-back timing: when to message lapsed guests",
     description:
       "How to work out when a guest has 'lapsed' for your venue, and how to space win-back messages without wearing out your list.",
   },
   {
     slug: "sms-consent-basics",
+    published: "2026-12-21",
+    updated: "2026-12-25",
     title: "SMS consent basics for Australian venues",
     description:
-      "A plain-English look at consent, sender identification and unsubscribes under the Spam Act 2003.",
+      "Who you can text, what every message must include, and how the SMS Sender ID Register affects your venue's name.",
   },
 ];
 

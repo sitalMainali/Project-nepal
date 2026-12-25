@@ -1,19 +1,23 @@
 import type { MetadataRoute } from "next";
-import { resources, site } from "@/content";
+import { legal, resources, servicePage, site } from "@/content";
+import { hasSocialProof } from "@/components/sections/Testimonials";
 
+const legalDate = new Date(`${legal.lastUpdated} UTC`);
+
+/**
+ * `lastModified` is only given where we know the real date. Stamping every page
+ * with the build time teaches search engines to ignore it.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const pages: [string, number, MetadataRoute.Sitemap[number]["changeFrequency"]][] = [
-    ["", 1, "monthly"],
-    ["/book", 0.9, "monthly"],
-    ["/reviews", 0.6, "monthly"],
-    ["/resources", 0.6, "monthly"],
-    ["/spam-act-compliance", 0.4, "yearly"],
-    ["/privacy", 0.3, "yearly"],
-    ["/terms", 0.3, "yearly"],
-  ];
   return [
-    ...pages.map(([path, priority, changeFrequency]) => ({ url: `${site.url}${path}`, lastModified: now, changeFrequency, priority })),
-    ...resources.map((r) => ({ url: `${site.url}/resources/${r.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.5 })),
+    { url: site.url },
+    { url: `${site.url}${servicePage.path}`, lastModified: servicePage.updated },
+    { url: `${site.url}/book` },
+    ...(hasSocialProof ? [{ url: `${site.url}/reviews` }] : []),
+    { url: `${site.url}/resources` },
+    ...resources.map((r) => ({ url: `${site.url}/resources/${r.slug}`, lastModified: r.updated })),
+    { url: `${site.url}/spam-act-compliance`, lastModified: legalDate },
+    { url: `${site.url}/privacy`, lastModified: legalDate },
+    { url: `${site.url}/terms`, lastModified: legalDate },
   ];
 }

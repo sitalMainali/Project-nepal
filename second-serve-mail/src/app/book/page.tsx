@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import { contact, cta } from "@/content";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { BookingEmbed } from "@/components/sections/BookingEmbed";
 import { AuditForm } from "@/components/forms/AuditForm";
 import { RiskReversal } from "@/components/ui/RiskReversal";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Book a free guest-list audit",
   description: "Book a free 20-minute guest-list audit call with Second Serve Emails, Brisbane's email and SMS retention specialist for restaurants and bars.",
-  alternates: { canonical: "/book" },
-};
+  path: "/book",
+});
 
 export default function BookPage() {
   return (

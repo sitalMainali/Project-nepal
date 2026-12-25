@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/content";
+import { servicePage, site } from "@/content";
 import { Logo } from "@/components/ui/Logo";
 import { T, isPlaceholder } from "@/components/ui/T";
 import { CookieSettingsButton } from "./CookieBanner";
@@ -35,6 +35,7 @@ export function Footer() {
           <h2 className="font-sans text-sm font-semibold text-cream/75">Explore</h2>
           <ul className="mt-3 space-y-1">
             {[
+              [servicePage.path, "What's included"],
               ["/#how-it-works", "How it works"],
               ["/#calculator", "Revenue calculator"],
               ["/#pricing", "Pricing"],
