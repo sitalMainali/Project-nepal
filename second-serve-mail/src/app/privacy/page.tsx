@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { integrations, legal, site } from "@/content";
 import { PageHeader, Prose } from "@/components/ui/PageHeader";
 import { T } from "@/components/ui/T";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Privacy policy",
   description: "How Second Serve Emails collects, uses and protects personal information under the Australian Privacy Act 1988.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

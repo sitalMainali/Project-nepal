@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { resources } from "@/content";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Resources: email and SMS marketing for restaurants",
   description: "Practical guides on restaurant welcome emails, win-back timing and SMS consent for Brisbane and Australian venues.",
-  alternates: { canonical: "/resources" },
-};
+  path: "/resources",
+});
 
 export default function ResourcesIndex() {
   return (

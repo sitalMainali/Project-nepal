@@ -1,42 +1,61 @@
-import { PageHeader, Prose } from "@/components/ui/PageHeader";
+import { GuideHeader, guideMeta } from "@/components/ui/GuideHeader";
+import { Prose } from "@/components/ui/PageHeader";
 
-export const metadata = {
-  title: "SMS consent basics for Australian venues",
-  description: "A plain-English look at consent, sender identification and unsubscribes for restaurant SMS marketing under the Spam Act 2003.",
-  alternates: { canonical: "/resources/sms-consent-basics" },
-};
+export const metadata = guideMeta("sms-consent-basics");
 
-<PageHeader eyebrow="Guide · Outline" title="SMS consent basics for Australian venues" intro="The three rules every venue needs to get right before sending a marketing text." />
+<GuideHeader slug="sms-consent-basics" intro="Get permission, say who you are and make it easy to stop. Since 1 July 2026 there's also a register for texts sent under your venue's name." />
 
 <Prose>
 
-_This is a starter outline and general information only, not legal advice. Expand and check before publishing._
+_This is general information, not legal advice. It was checked against ACMA's guidance on 25 December 2026._
 
-## The three rules of the Spam Act 2003
+## The three rules
 
-1. **Consent.** The guest agreed to receive marketing (express), or there's a genuine existing relationship where consent can reasonably be inferred.
-2. **Identify yourself.** Every message says who it's from.
-3. **Unsubscribe.** Every message tells people how to opt out, and you honour it within five working days.
+The Spam Act 2003 covers marketing by email and SMS. [ACMA](https://www.acma.gov.au/avoid-sending-spam), the regulator, sums it up in three parts:
 
-## Getting express consent at your venue
+1. **Consent.** You have the guest's permission, and you can prove it.
+2. **Identification.** The message says who it's from and how to contact you.
+3. **Unsubscribe.** Every message has a clear way to opt out.
 
-- An unticked opt-in box at online booking: "Send me news and offers by SMS".
-- Wi-Fi sign-up with a clear, separate marketing opt-in.
-- A QR code at the table linking to a sign-up form.
+## Who you can text
 
-## What a compliant SMS looks like
+**Express consent** is the safe option. The guest knew they were signing up for marketing and said yes, by ticking a box, filling in a form or telling you in person. Keep a record of who agreed, when and how, because it's up to you to prove it.
+
+**Inferred consent** is narrower than most venues think. It needs a provable, ongoing relationship, such as a membership, and marketing that relates directly to it. ACMA says it doesn't cover messages sent just after someone buys something, so one booking isn't a safe basis for adding a guest to your list.
+
+You also can't text someone to ask for consent. That request counts as marketing too.
+
+## How to ask at your venue
+
+- **Online booking:** an unticked box that says "Text me news and offers from [venue]".
+- **Wi-Fi login:** a marketing opt-in that's separate from the terms of use.
+- **At the table:** a QR code to a short sign-up form that says what they'll get.
+
+## How unsubscribing has to work
+
+- Honour it within five working days.
+- Don't charge for it, ask for extra personal details or make people log in.
+- Keep the opt-out working for at least 30 days after you send.
+
+## Register your venue's name
+
+If your texts show your venue's name instead of a phone number, that name is a sender ID. Since 1 July 2026, [unregistered sender IDs show as "Unverified"](https://www.acma.gov.au/sending-text-messages-your-business-or-organisation-name) and are grouped with other unverified messages, including scams.
+
+Register through the company that sends your texts. The name must be 2 to 11 characters and match your registered business name, company name, trademark or domain name. If you send from an ordinary phone number, you don't need to register.
+
+## What a good text looks like
 
 > Fig & Ember: Tuesday Pasta Club is back. 2 bowls + a bottle of house red, $69. Book: fig.ember/tue Reply STOP to opt out
 
-## Common mistakes
+Fig & Ember is a made-up venue. The text opens with its name, makes one offer, gives one link that leads to its contact details and ends with a way out.
 
-- Texting everyone who ever made a booking.
-- Hiding the opt-out, or making people call to unsubscribe.
+## Mistakes to avoid
+
+- Texting everyone who has ever made a booking.
 - Importing an old list that includes people who already unsubscribed.
+- Buying a list. You're still responsible for having consent from everyone on it.
+- Making people call or email to opt out of a text.
 
-## Where to learn more
-
-- ACMA: [Avoid sending spam](https://www.acma.gov.au/avoid-sending-spam)
-- Our [Spam Act and consent policy](/spam-act-compliance)
+See how we handle this for our clients in our [Spam Act and consent policy](/spam-act-compliance).
 
 </Prose>

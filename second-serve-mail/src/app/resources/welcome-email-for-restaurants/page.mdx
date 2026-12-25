@@ -1,49 +1,64 @@
-import { PageHeader, Prose } from "@/components/ui/PageHeader";
+import { GuideHeader, guideMeta } from "@/components/ui/GuideHeader";
+import { Prose } from "@/components/ui/PageHeader";
 
-export const metadata = {
-  title: "How to write a welcome email for your restaurant",
-  description: "What to say after a guest's first booking, when to send it, and the mistakes that make restaurant welcome emails feel like spam.",
-  alternates: { canonical: "/resources/welcome-email-for-restaurants" },
-};
+export const metadata = guideMeta("welcome-email-for-restaurants");
 
-<PageHeader eyebrow="Guide · Outline" title="How to write a welcome email for your restaurant" intro="The first message a new guest gets from you sets the tone for every one after it." />
+<GuideHeader slug="welcome-email-for-restaurants" intro="Send it within a day, thank them like a person, tell one story and ask for one thing. Here's how each part works." />
 
 <Prose>
 
-_This is a starter outline. Expand each section in your own words before publishing._
-
-## Why the welcome email matters
-
-- It arrives while the meal is still fresh in the guest's mind.
-- It's the moment to turn a one-off booking into a relationship.
-- <Placeholder>[STATISTIC ON WELCOME EMAIL OPEN RATES, ONLY WITH A CITED SOURCE]</Placeholder>
-
 ## When to send it
 
-- Within 24 hours of the first visit or sign-up, not the moment they book.
-- Mention the visit if your booking system tells you when it happened.
+Send it within 24 hours of the first visit, while they can still taste it. If someone joins your list without dining, through a website form or a QR code, send it straight away.
 
-## What to include
+Don't send it the moment they book. They haven't eaten with you yet, and the booking confirmation is already in their inbox.
 
-1. A real thank-you, signed by a real person (owner, chef or manager).
-2. One story: the producer behind a dish, the history of the building, the team.
-3. One clear next step: book again, try a signature dish, or join a regular event.
-4. What they'll get from you, and how often, so the next email is expected.
+Automated emails like this one tend to get more response than one-off campaigns. In [Klaviyo's 2026 benchmarks](https://klaviyo.com/au/products/email-marketing/benchmarks), automated flows had a 5.58% click rate against 1.69% for campaigns. Those figures come mostly from online stores, so read them as a direction and not a target for a restaurant.
+
+## What to put in it
+
+1. **A real thank-you from a real person.** The owner, the chef or the manager, by name.
+2. **One story.** The producer behind a dish, the history of the building, why the lamb takes nine hours.
+3. **One next step.** Book again, try a certain dish or come to a regular event. Pick one.
+4. **What happens next.** Tell them what you'll send and how often, so your next email is expected.
 
 ## What to leave out
 
-- Discount codes on the first email (they teach guests to wait for a deal).
-- Five buttons. One is enough.
-- Stock photos. A quick photo of your pass beats a generic plate every time.
+- **A discount.** It teaches a guest who just paid full price to wait for the next one.
+- **Extra buttons.** One is enough. Every other link competes with the one you care about.
+- **Stock photos.** A phone photo of your own pass is more use than someone else's perfect plate.
 
-## A simple template
+## A subject line that gets opened
 
-> Hi [first name], thanks for joining us on [day]. We hope the [dish] lived up to the hype. Next time, ask for [insider tip]. We'd love to see you again soon. [Name]
+Use something only your venue could say. "Welcome to our newsletter" could come from anyone. "You ate the lamb. Now meet the secret seat." could not. If you don't know what they ordered, use a detail every guest would recognise.
 
-## Checklist before you hit send
+## A template to start from
 
-- Consent: did the guest opt in to marketing? See [SMS and email consent basics](/resources/sms-consent-basics).
-- Sender name is your venue, not "noreply".
-- Unsubscribe link works.
+> **Subject:** Thanks for [day], from [name] in the kitchen
+>
+> Hi [first name],
+>
+> Thanks for coming in on [day]. I'm [name], and I run the kitchen at [venue].
+>
+> One thing most people miss on a first visit: [insider tip, such as a seat, an off-menu dish or a quiet night].
+>
+> If you'd like to try it, book here: [link]
+>
+> We'll write about once a month, when the menu changes or something good is on.
+>
+> [Name]
+
+Read it out loud before you use it. If you wouldn't say it at the table, change it.
+
+## Before you switch it on
+
+- Has each guest agreed to marketing? A booking alone may not be enough. See [SMS consent basics](/resources/sms-consent-basics), which covers email too.
+- Is the sender name your venue, and not "noreply"?
+- Does the unsubscribe link work?
+- Have you sent a test to your own phone? Check it there first.
+
+## What to send after it
+
+A welcome email starts the conversation. Next comes the nudge to rebook, and later the [win-back](/resources/win-back-timing) for guests who go quiet.
 
 </Prose>

@@ -10,7 +10,7 @@ Placeholders appear on the site highlighted in **yellow**, so you can spot any y
 - [ ] `[FOUNDER NAME]`: used in `site.founderName`, the About heading, photo alt text and the email sign-off (`emails.signoff`)
 - [ ] `[INSTAGRAM URL]`, `[LINKEDIN URL]`, `[FACEBOOK URL]`: set `href` in `site.social` (links with an empty `href` stay hidden)
 - [ ] `[BOOKING LINK]`: your Cal.com or Calendly URL, set in `site.bookingUrl` **or** the `NEXT_PUBLIC_BOOKING_URL` env var
-- [ ] Production domain: `NEXT_PUBLIC_SITE_URL` (defaults to `https://www.secondservemail.com.au`)
+- [ ] Production domain: `NEXT_PUBLIC_SITE_URL` (defaults to `https://www.secondservemails.com`). Use the `www` address, because the plain one forwards to it
 
 ## 2. Pricing and guarantee (`pricing`, `guarantee`, `calculatorContent`)
 
@@ -20,7 +20,7 @@ Placeholders appear on the site highlighted in **yellow**, so you can spot any y
 - [x] Software and sending costs: billed to the client by the platform
 - [ ] `[MULTI-VENUE PRICING DETAILS]`: pricing card and FAQ
 - [ ] **Confirm the 3x ROI guarantee** (`grandSlam` in `src/content.ts`): list size (2,000), approval time (5 days), and have a lawyer review it
-- [ ] **Approve the guarantee wording.** It is a draft: "Month-to-month. No lock-in. Cancel with 30 days' notice. Your first welcome and win-back flows go live within `[X]` days of onboarding, or `[REMEDY]`."
+- [ ] **Approve the guarantee wording.** It is a draft: "After the first 3 months, leave any time with 30 days' notice. Your first welcome and win-back flows go live within `[X]` days of onboarding, or `[REMEDY]`."
   - [ ] `[X]`: number of days (also in `howItWorks.steps[1].when` → "Weeks 1–[X]", and the FAQ "How long until we see results?")
   - [ ] `[REMEDY]`: what happens if you miss it (e.g. "your next month is free")
 - [ ] Check `cta.riskReversal` ("Free 20-minute call. No obligation, no lock-in contract, no hard sell.") matches how you run calls
@@ -52,12 +52,8 @@ Placeholders appear on the site highlighted in **yellow**, so you can spot any y
 
 ## 6. Resource articles (`src/app/resources/*/page.mdx`)
 
-These are starter outlines. Expand them in your own words before promoting them.
-
-- [ ] `welcome-email-for-restaurants`: `[STATISTIC ON WELCOME EMAIL OPEN RATES, ONLY WITH A CITED SOURCE]` (delete it or cite a source)
-- [ ] `win-back-timing`: `[ADD YOUR OWN DATA OR A CITED BENCHMARK]`
-- [ ] `sms-consent-basics`: review and expand
-- [ ] Remove the "This is a starter outline…" line from each once finished
+- [x] All three guides written (25 December 2026). When you change one, update its `updated` date in `resources` (`src/content.ts`)
+- [ ] Add your own examples from the kitchen or real client results
 
 ## 7. Services and environment (see README → Deploy)
 

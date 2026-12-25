@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { grandSlam, guarantee, legal, pricing, site } from "@/content";
 import { PageHeader, Prose } from "@/components/ui/PageHeader";
 import { T } from "@/components/ui/T";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Terms",
   description: "Terms of use for the Second Serve Emails website and an overview of our service terms.",
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

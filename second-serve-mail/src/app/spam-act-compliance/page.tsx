@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { legal, site } from "@/content";
 import { PageHeader, Prose } from "@/components/ui/PageHeader";
 import { T } from "@/components/ui/T";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Spam Act and consent policy",
   description: "How Second Serve Emails keeps every email and SMS consent-based, identified and easy to unsubscribe from, under the Australian Spam Act 2003.",
-  alternates: { canonical: "/spam-act-compliance" },
-};
+  path: "/spam-act-compliance",
+});
 
 export default function SpamActPage() {
   return (

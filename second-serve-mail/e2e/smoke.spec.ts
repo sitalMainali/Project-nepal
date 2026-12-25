@@ -122,7 +122,7 @@ test.describe("homepage", () => {
 
 test.describe("site", () => {
   test("every page loads and internal links resolve", async ({ page, request }) => {
-    const pages = ["/", "/book", "/reviews", "/privacy", "/terms", "/spam-act-compliance", "/thank-you", "/resources", "/resources/welcome-email-for-restaurants", "/resources/win-back-timing", "/resources/sms-consent-basics"];
+    const pages = ["/", "/book", "/reviews", "/privacy", "/terms", "/spam-act-compliance", "/restaurant-email-marketing", "/thank-you", "/resources", "/resources/welcome-email-for-restaurants", "/resources/win-back-timing", "/resources/sms-consent-basics"];
     const links = new Set<string>();
     for (const p of pages) {
       const res = await page.goto(p);
@@ -134,7 +134,7 @@ test.describe("site", () => {
       const res = await request.get(href);
       expect(res.status(), href).toBeLessThan(400);
     }
-    for (const p of ["/sitemap.xml", "/robots.txt", "/opengraph-image"]) {
+    for (const p of ["/sitemap.xml", "/robots.txt", "/llms.txt", "/opengraph-image"]) {
       expect((await request.get(p)).status(), p).toBe(200);
     }
   });

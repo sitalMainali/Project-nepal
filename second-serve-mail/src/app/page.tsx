@@ -1,4 +1,4 @@
-import { calculatorContent, cta, faqs, reviewsContent, samples } from "@/content";
+import { calculatorContent, cta, faqs, reviewsContent, samples, site } from "@/content";
 import { Hero } from "@/components/sections/Hero";
 import { HowItWorks, Improvement, ProblemStrip, Services } from "@/components/sections/ContentSections";
 import { Calculator } from "@/components/sections/Calculator";
@@ -14,11 +14,20 @@ import { CtaLink } from "@/components/ui/CtaLink";
 import { GuaranteeBadge } from "@/components/ui/GuaranteeBadge";
 import { RiskReversal } from "@/components/ui/RiskReversal";
 import { JsonLd } from "@/components/JsonLd";
-import { faqJsonLd, localBusinessJsonLd, serviceJsonLd } from "@/lib/jsonld";
+import { faqJsonLd, localBusinessJsonLd, serviceJsonLd, websiteJsonLd } from "@/lib/jsonld";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  title: `Brisbane Restaurant Email & SMS Marketing | ${site.name}`,
+  absoluteTitle: true,
+  description: site.description,
+  path: "/",
+});
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={websiteJsonLd()} />
       <JsonLd data={localBusinessJsonLd()} />
       <JsonLd data={serviceJsonLd()} />
       <JsonLd data={faqJsonLd()} />

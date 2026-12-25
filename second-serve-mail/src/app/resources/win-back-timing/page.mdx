@@ -1,44 +1,49 @@
-import { PageHeader, Prose } from "@/components/ui/PageHeader";
+import { GuideHeader, guideMeta } from "@/components/ui/GuideHeader";
+import { Prose } from "@/components/ui/PageHeader";
 
-export const metadata = {
-  title: "Win-back timing: when to message lapsed guests",
-  description: "How to work out when a guest has lapsed for your venue, and how to space restaurant win-back messages without wearing out your list.",
-  alternates: { canonical: "/resources/win-back-timing" },
-};
+export const metadata = guideMeta("win-back-timing");
 
-<PageHeader eyebrow="Guide · Outline" title="Win-back timing: when to message lapsed guests" intro="Too early feels needy. Too late and they've found a new favourite." />
+<GuideHeader slug="win-back-timing" intro="Start at about double a guest's usual gap between visits. Too early feels needy. Too late and they've found a new favourite." />
 
 <Prose>
 
-_This is a starter outline. Expand each section in your own words before publishing._
+## Work out when a guest has lapsed
 
-## Define "lapsed" for your venue
+There's no single number. A neighbourhood café might worry after three weeks, while a special-occasion restaurant might not blink at six months. Your booking data has the answer:
 
-- A neighbourhood café and a special-occasion restaurant have very different visit rhythms.
-- Look at your booking data: how long do regulars usually go between visits?
-- A useful starting point is roughly double your typical gap between visits. <Placeholder>[ADD YOUR OWN DATA OR A CITED BENCHMARK]</Placeholder>
+1. Export your bookings for the last 12 months.
+2. Keep the guests who came at least twice.
+3. Work out the usual gap between their visits. Use the median, so a few extremes don't skew it.
+4. Double it. That's your starting point.
 
-## A three-step win-back sequence
+For example, if your repeat guests usually come back every 30 days, treat someone as lapsed at 60. Doubling is a rule of thumb, so adjust it once you see how people respond.
 
-1. **The friendly nudge.** "We've missed you", plus what's new on the menu. No offer.
-2. **The reason to return.** An event, a seasonal dish or a small, specific offer.
-3. **The graceful goodbye.** Ask if they'd still like to hear from you. Remove them if not.
+Guests who've only been once need their own rule, because they have no gap to measure. Use the same number to begin with.
 
-## Spacing and frequency
+## Send three messages, then stop
 
-- Leave at least a week or two between steps.
-- Pause win-backs for anyone who books in the meantime.
-- Don't overlap win-backs with your monthly campaign in the same week.
+1. **The friendly nudge.** "We've missed you", plus what's new on the menu. No offer yet, because some people only needed reminding.
+2. **The reason to return.** An event, a seasonal dish or a small, specific offer. "Dessert's on us this month" beats "10% off".
+3. **The graceful goodbye.** Ask if they still want to hear from you. If they don't answer, stop sending.
+
+The last one feels wrong, but a smaller list of people who open your emails is worth more than a big one that ignores you.
+
+## Space them out
+
+- Leave one to two weeks between messages.
+- Stop the sequence as soon as the guest books. Nothing looks more automatic than "we miss you" the day after dinner.
+- Keep win-backs clear of your regular campaigns, so nobody gets both in the same week.
 
 ## Email or SMS?
 
-- Email for storytelling and menus.
-- SMS for short, time-sensitive reasons to book. Use it sparingly.
+Use email for the first two messages, because there's room for photos and a story. Save SMS for something short with a deadline, such as a table this Friday. Texts feel more personal, so they wear out their welcome faster, and you need [consent to send them](/resources/sms-consent-basics).
 
-## Measuring it honestly
+## Check that it worked
 
-- Track bookings or redemptions you can trace back to the message.
-- Compare against a small group who didn't get the message, if your list is large enough.
-- Try our [revenue calculator](/#calculator) to set realistic expectations.
+Some lapsed guests would have come back anyway. To see what your messages added, hold back a small random group, about one in ten, and send them nothing. After two months, compare how many people in each group booked.
+
+If your list is too small for that, count the bookings you can trace to the message through its link or a code, and treat the result as a guide.
+
+You can estimate what it might be worth with our [win-back calculator](/#calculator).
 
 </Prose>

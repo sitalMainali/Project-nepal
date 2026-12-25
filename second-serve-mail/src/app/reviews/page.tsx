@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
 import { reviewsContent } from "@/content";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { EarlyResults, TestimonialsGrid, hasSocialProof } from "@/components/sections/Testimonials";
 import { TestimonialForm } from "@/components/forms/TestimonialForm";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Reviews and client results",
   description: "Testimonials and results from Brisbane restaurants and bars working with Second Serve Emails. Real reviews only, published with permission.",
-  alternates: { canonical: "/reviews" },
-};
+  path: "/reviews",
+  // Nothing to find here until there are real reviews, so keep it out of search.
+  index: hasSocialProof,
+});
 
 export default function ReviewsPage() {
   return (
