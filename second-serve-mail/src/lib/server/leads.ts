@@ -110,11 +110,11 @@ export function buildAutoReply(lead: StoredLead) {
 
 // ── Delivery ────────────────────────────────────────────────────────────────
 /**
- * Resend's shared test sender. It works with no DNS setup but only delivers to
- * the Resend account's own address, so sign up with site.email. Auto-replies to
- * visitors need a verified domain and EMAIL_FROM.
+ * secondservemails.com is verified in Resend. The address is send-only (no
+ * mailbox), so every email sets a reply-to. If the domain ever loses its
+ * verification, all form emails fail and visitors see an error.
  */
-const DEFAULT_FROM = `${site.name} <onboarding@resend.dev>`;
+const DEFAULT_FROM = `${site.name} <hello@secondservemails.com>`;
 
 async function sendViaResend(msg: { to: string; subject: string; text: string; html: string; replyTo?: string }) {
   const key = process.env.RESEND_API_KEY;

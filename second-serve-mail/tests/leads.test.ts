@@ -105,7 +105,7 @@ describe("lead delivery on Vercel", () => {
     expect(sent.map((m) => m.to[0])).toEqual([site.email, base.email]);
     expect(sent[0].reply_to).toBe(base.email);
     expect(sent[1].reply_to).toBe(site.email);
-    expect(sent[0].from).toContain("onboarding@resend.dev");
+    expect(sent[0].from).toContain("hello@secondservemails.com");
   });
 
   it("fails when Resend rejects the email and there is no Sheet", async () => {
