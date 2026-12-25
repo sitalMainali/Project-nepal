@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { site } from "@/content";
 import { leadSchema } from "@/lib/schemas";
 import { rateLimit } from "@/lib/server/rate-limit";
 import { verifyTurnstile } from "@/lib/server/turnstile";
@@ -60,7 +61,7 @@ export async function POST(req: Request) {
   } catch (err) {
     console.error("[api/leads] failed", err);
     return NextResponse.json(
-      { ok: false, error: "Something went wrong sending your details. Please try again, or email us directly." },
+      { ok: false, error: `Sorry, that didn't send. Please email us at ${site.email} and we'll reply from there.` },
       { status: 500 },
     );
   }

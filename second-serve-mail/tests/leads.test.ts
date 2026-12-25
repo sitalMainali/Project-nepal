@@ -1,7 +1,8 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { leadSchema } from "@/lib/schemas";
-import { buildAutoReply, buildOwnerEmail, escapeHtml, toStoredLead } from "@/lib/server/leads";
+import { buildAutoReply, buildOwnerEmail, escapeHtml, processLead, toStoredLead } from "@/lib/server/leads";
 import { _resetRateLimit, rateLimit } from "@/lib/server/rate-limit";
+import { site } from "@/content";
 import { DEFAULT_INPUTS } from "@/lib/calculator";
 
 const base = { name: "Alex Smith", email: "alex@example.com", consent: true as const };
@@ -59,6 +60,49 @@ describe("lead emails", () => {
     expect(escapeHtml(`<script>"x" & 'y'</script>`)).toBe("&lt;script&gt;&quot;x&quot; &amp; &#39;y&#39;&lt;/script&gt;");
     const input = leadSchema.parse({ ...base, name: "<b>Evil</b>", type: "audit", venue: "X Bar" });
     expect(buildOwnerEmail(toStoredLead(input)).html).not.toContain("<b>Evil</b>");
+  });
+});
+
+describe("lead delivery on Vercel", () => {
+  const input = leadSchema.parse({ ...base, type: "audit", venue: "X Bar" });
+  const fetchMock = vi.fn();
+
+  beforeEach(() => {
+    vi.stubEnv("VERCEL", "1");
+    for (const k of ["RESEND_API_KEY", "EMAIL_FROM", "LEAD_NOTIFY_EMAIL", "SHEETS_WEBHOOK_URL"]) vi.stubEnv(k, "");
+    fetchMock.mockReset().mockImplementation(async () => new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    for (const m of ["info", "warn", "error"] as const) vi.spyOn(console, m).mockImplementation(() => {});
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("fails instead of claiming success when nothing is set up", async () => {
+    await expect(processLead(input, {})).rejects.toThrow();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("needs only the Resend key to email the site inbox and the visitor", async () => {
+    vi.stubEnv("RESEND_API_KEY", "re_test");
+    await processLead(input, {});
+    const sent = fetchMock.mock.calls.map(([, init]) => JSON.parse(init.body));
+    expect(sent.map((m) => m.to[0])).toEqual([site.email, base.email]);
+    expect(sent[0].reply_to).toBe(base.email);
+    expect(sent[0].from).toContain("@secondservemails.com");
+  });
+
+  it("fails when Resend rejects the email and there is no Sheet", async () => {
+    vi.stubEnv("RESEND_API_KEY", "re_test");
+    fetchMock.mockImplementation(async () => new Response("domain not verified", { status: 403 }));
+    await expect(processLead(input, {})).rejects.toThrow();
+  });
+
+  it("succeeds on the Sheet alone", async () => {
+    vi.stubEnv("SHEETS_WEBHOOK_URL", "https://sheet.example/exec");
+    await expect(processLead(input, {})).resolves.toMatchObject({ venue: "X Bar" });
   });
 });
 
