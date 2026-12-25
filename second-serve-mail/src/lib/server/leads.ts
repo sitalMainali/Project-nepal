@@ -109,7 +109,12 @@ export function buildAutoReply(lead: StoredLead) {
 }
 
 // ── Delivery ────────────────────────────────────────────────────────────────
-const DEFAULT_FROM = `${site.name} <hello@secondservemails.com>`;
+/**
+ * Resend's shared test sender. It works with no DNS setup but only delivers to
+ * the Resend account's own address, so sign up with site.email. Auto-replies to
+ * visitors need a verified domain and EMAIL_FROM.
+ */
+const DEFAULT_FROM = `${site.name} <onboarding@resend.dev>`;
 
 async function sendViaResend(msg: { to: string; subject: string; text: string; html: string; replyTo?: string }) {
   const key = process.env.RESEND_API_KEY;

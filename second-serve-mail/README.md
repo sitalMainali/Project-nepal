@@ -83,7 +83,7 @@ Testimonials are **never auto-published**. They arrive in your Sheet and inbox. 
 1. Push this repository to GitHub.
 2. In Vercel: **Add New → Project**, import the repo, and set **Root Directory** to `second-serve-mail`. Framework is detected as Next.js automatically.
 3. Add the environment variables from `.env.example` (Project → Settings → Environment Variables):
-   - **Resend:** create an account, verify your sending domain (add the DNS records it gives you), create an API key, then set `RESEND_API_KEY`. `EMAIL_FROM` defaults to `hello@secondservemails.com` and `LEAD_NOTIFY_EMAIL` to `site.email`; set them only to change those.
+   - **Resend:** create an account with the `site.email` address, create an API key, then set `RESEND_API_KEY`. Lead emails to that inbox now work. For auto-replies to visitors, also verify your sending domain (add the DNS records it gives you) and set `EMAIL_FROM` (e.g. `Second Serve Emails <hello@secondservemails.com>`). `LEAD_NOTIFY_EMAIL` defaults to `site.email`.
    - **Google Sheet:** follow the steps at the top of `docs/google-sheets-apps-script.js`, then set `SHEETS_WEBHOOK_URL` and `SHEETS_WEBHOOK_SECRET`.
    - **Turnstile:** Cloudflare dashboard → Turnstile → Add site (add your domain, plus `localhost` if you want it in dev). Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`.
    - **Booking:** `NEXT_PUBLIC_BOOKING_URL` = your Cal.com or Calendly event link.

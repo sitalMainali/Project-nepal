@@ -91,7 +91,7 @@ describe("lead delivery on Vercel", () => {
     const sent = fetchMock.mock.calls.map(([, init]) => JSON.parse(init.body));
     expect(sent.map((m) => m.to[0])).toEqual([site.email, base.email]);
     expect(sent[0].reply_to).toBe(base.email);
-    expect(sent[0].from).toContain("@secondservemails.com");
+    expect(sent[0].from).toContain("onboarding@resend.dev");
   });
 
   it("fails when Resend rejects the email and there is no Sheet", async () => {
