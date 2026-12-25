@@ -573,7 +573,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Can you handle multiple venues?",
-    a: "Yes. Each venue gets its own voice, flows and reporting, and we can segment a shared list by venue. [MULTI-VENUE PRICING DETAILS]",
+    a: "Yes. Each venue gets its own voice, flows and reporting, and we can segment a shared list by venue. Pricing is per venue, and we can talk through a group arrangement on your audit call.",
   },
   {
     q: "How do you report results?",
