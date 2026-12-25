@@ -20,7 +20,7 @@ Placeholders appear on the site highlighted in **yellow**, so you can spot any y
 - [x] Software and sending costs: billed to the client by the platform
 - [ ] `[MULTI-VENUE PRICING DETAILS]`: pricing card and FAQ
 - [ ] **Confirm the 3x ROI guarantee** (`grandSlam` in `src/content.ts`): list size (2,000), approval time (5 days), and have a lawyer review it
-- [ ] **Approve the guarantee wording.** It is a draft: "Month-to-month. No lock-in. Cancel with 30 days' notice. Your first welcome and win-back flows go live within `[X]` days of onboarding, or `[REMEDY]`."
+- [ ] **Approve the guarantee wording.** It is a draft: "After the first 3 months, leave any time with 30 days' notice. Your first welcome and win-back flows go live within `[X]` days of onboarding, or `[REMEDY]`."
   - [ ] `[X]`: number of days (also in `howItWorks.steps[1].when` → "Weeks 1–[X]", and the FAQ "How long until we see results?")
   - [ ] `[REMEDY]`: what happens if you miss it (e.g. "your next month is free")
 - [ ] Check `cta.riskReversal` ("Free 20-minute call. No obligation, no lock-in contract, no hard sell.") matches how you run calls

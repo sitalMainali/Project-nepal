@@ -302,9 +302,9 @@ export const comparison = {
       ],
     },
     {
-      label: "Month-to-month, no lock-in",
+      label: "Short commitment",
       cells: [
-        { status: "yes" },
+        { status: "yes", note: "3 months, then 30 days' notice" },
         { status: "yes", note: "Software plans vary" },
         { status: "partly", note: "Fixed terms are common" },
       ],
@@ -486,6 +486,8 @@ export const pricing = {
   /** One-line summary, used in the terms and calculator hint. */
   summary: "Core is $1,800 per venue, per month",
   softwareCosts: "Software and sending costs are billed to you by the platform",
+  /** Must match `legal.paymentTerms`. */
+  commitment: "There's a 3-month minimum, then you can leave any time with 30 days' notice",
   gst: "Prices are in Australian dollars and exclude any GST",
 };
 
@@ -518,8 +520,7 @@ export const guarantee = {
   // DRAFT: approve or edit before launch. The 3x wording lives in `grandSlam`.
   points: [
     "3x your fees in tracked bookings by day 90, or we refund month 3 and keep working for free.",
-    "Month-to-month. No lock-in.",
-    "Cancel with 30 days' notice.",
+    "After the first 3 months, leave any time with 30 days' notice.",
   ],
   note: "The 3x guarantee is measured on tracked bookings, using a method we agree on in writing before we start.",
 };
@@ -564,7 +565,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "What does it cost and are there contracts?",
-    a: `${pricing.summary}. ${pricing.softwareCosts}. ${pricing.gst}. It's month-to-month with no lock-in contract; cancel with 30 days' notice.`,
+    a: `${pricing.summary}. ${pricing.softwareCosts}. ${pricing.gst}. ${pricing.commitment}.`,
   },
   {
     q: "How do you keep improving results?",

@@ -11,6 +11,7 @@ export function GET() {
     "",
     `- Based in: ${site.locality}, ${site.region}, Australia`,
     `- Price: ${pricing.summary}. ${pricing.softwareCosts}. ${pricing.gst}.`,
+    `- Commitment: ${pricing.commitment}.`,
     `- Guarantee: ${grandSlam.body}`,
     ...grandSlam.conditions.map((c) => `  - ${c}`),
     `- Availability: ${pricing.capacity}`,

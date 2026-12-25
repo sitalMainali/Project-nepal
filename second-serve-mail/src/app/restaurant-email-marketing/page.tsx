@@ -43,7 +43,9 @@ export default function RestaurantEmailMarketingPage() {
             </li>
           ))}
         </ul>
-        <p>{pricing.capacity}</p>
+        <p>
+          {pricing.commitment}. {pricing.capacity}
+        </p>
 
         <h2>What 3x looks like in covers</h2>
         <p>{grandSlam.body}</p>
