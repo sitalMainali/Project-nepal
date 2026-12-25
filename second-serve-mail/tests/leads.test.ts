@@ -48,6 +48,19 @@ describe("lead emails", () => {
     expect(buildOwnerEmail(lead).subject).toContain("Calculator breakdown");
   });
 
+  it("no auto-reply contains an unfilled [PLACEHOLDER]", () => {
+    const quote = "It was a genuinely good experience working together.";
+    for (const extra of [
+      { type: "audit" },
+      { type: "health-check", listSize: "Under 1,000", tools: "none", lastSend: "Never" },
+      { type: "calculator", inputs: DEFAULT_INPUTS },
+      { type: "testimonial", role: "Owner", quote, permission: true },
+    ]) {
+      const reply = buildAutoReply(toStoredLead(leadSchema.parse({ ...base, venue: "X Bar", ...extra })));
+      expect(reply.subject + reply.text).not.toMatch(/\[[A-Z ]+\]/);
+    }
+  });
+
   it("strips spam-control fields from stored leads", () => {
     const input = leadSchema.parse({ ...base, type: "audit", venue: "X Bar", turnstileToken: "tok", company_website: "" });
     const lead = toStoredLead(input);
@@ -91,6 +104,7 @@ describe("lead delivery on Vercel", () => {
     const sent = fetchMock.mock.calls.map(([, init]) => JSON.parse(init.body));
     expect(sent.map((m) => m.to[0])).toEqual([site.email, base.email]);
     expect(sent[0].reply_to).toBe(base.email);
+    expect(sent[1].reply_to).toBe(site.email);
     expect(sent[0].from).toContain("onboarding@resend.dev");
   });
 

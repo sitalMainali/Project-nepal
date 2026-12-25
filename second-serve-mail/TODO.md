@@ -7,7 +7,7 @@ Placeholders appear on the site highlighted in **yellow**, so you can spot any y
 - [ ] `[YOUR EMAIL]`: public contact email (footer, privacy, compliance pages)
 - [ ] `[PHONE]`: public phone number
 - [ ] `[ABN]`: shown in the footer, privacy and terms
-- [ ] `[FOUNDER NAME]`: used in `site.founderName`, the About heading, photo alt text and the email sign-off (`emails.signoff`)
+- [ ] `[FOUNDER NAME]`: used in `site.founderName`, the About heading and photo alt text
 - [ ] `[INSTAGRAM URL]`, `[LINKEDIN URL]`, `[FACEBOOK URL]`: set `href` in `site.social` (links with an empty `href` stay hidden)
 - [ ] `[BOOKING LINK]`: your Cal.com or Calendly URL, set in `site.bookingUrl` **or** the `NEXT_PUBLIC_BOOKING_URL` env var
 - [ ] Production domain: `NEXT_PUBLIC_SITE_URL` (defaults to `https://www.secondservemails.com`). Use the `www` address, because the plain one forwards to it

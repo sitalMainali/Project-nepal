@@ -191,7 +191,7 @@ export async function processLead(input: LeadInput, meta: { ip?: string; userAge
 
   // Auto-reply is best effort.
   try {
-    await sendViaResend({ to: lead.email, ...buildAutoReply(lead) });
+    await sendViaResend({ to: lead.email, replyTo: site.email, ...buildAutoReply(lead) });
   } catch (err) {
     console.error("[leads] auto-reply failed", err);
   }
