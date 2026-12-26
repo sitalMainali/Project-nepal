@@ -215,12 +215,10 @@ export function WinBackPopup() {
                 }}
               />
             )}
+            <button type="button" onClick={close} className="winback-decline">
+              {done ? winBackOffer.successClose : winBackOffer.decline}
+            </button>
           </div>
-          <button type="button" onClick={close} aria-label="Close" className="winback-close">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
-              <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-          </button>
         </div>
       )}
     </dialog>

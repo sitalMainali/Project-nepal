@@ -172,13 +172,13 @@ test.describe("site", () => {
   test("win-back pop-up signs up from a link", async ({ page }) => {
     await page.goto("/?winback=1");
     const popup = page.getByTestId("winback-popup");
-    await expect(popup).toBeVisible();
-    await popup.getByRole("button", { name: "Send me all three" }).click();
+    await expect(popup.getByRole("button", { name: "No thanks, my Tuesdays are already full" })).toBeVisible();
+    await popup.getByRole("button", { name: "Claim my 3 emails" }).click();
     await expect(popup.getByText("Please enter a valid email address.")).toBeVisible();
     await popup.getByRole("textbox", { name: "Email" }).fill("chef@example.com");
-    await popup.getByRole("button", { name: "Send me all three" }).click();
+    await popup.getByRole("button", { name: "Claim my 3 emails" }).click();
     await expect(popup.getByRole("heading")).toHaveText("They're in your inbox.");
-    await popup.getByRole("button", { name: "Close" }).click();
+    await popup.getByRole("button", { name: "Back to the site" }).click();
     await expect(popup).toBeHidden();
   });
 
@@ -191,7 +191,7 @@ test.describe("site", () => {
     await expect(popup).toBeHidden();
     await page.clock.runFor(16_000);
     await expect(popup).toBeVisible();
-    await page.keyboard.press("Escape");
+    await popup.getByRole("button", { name: /^No thanks/ }).click();
     await page.clock.runFor(1_000);
     await expect(popup).toBeHidden();
     await page.reload();

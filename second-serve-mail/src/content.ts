@@ -623,13 +623,16 @@ export const healthCheck = {
  * with each sign-up, so keep it accurate and next to the button (Spam Act 2003).
  */
 export const winBackOffer = {
+  /** There is no X, so this line is how people close the pop-up. Keep it easy to see. */
+  decline: "No thanks, my Tuesdays are already full",
   heading: "Steal our *win-back.*",
   body: "Three emails for guests who've gone quiet. Add your venue's name and send.",
   cards: ["We've kept your table warm", "Dessert's on us", "Should we stop writing?"],
-  button: "Send me all three",
+  button: "Claim my 3 emails",
   consent: "You'll also join our email list for restaurant tips and the odd offer from Second Serve Emails. Unsubscribe any time.",
   successHeading: "They're in *your inbox.*",
   successBody: "Can't see them? Check your spam or promotions folder.",
+  successClose: "Back to the site",
 };
 
 // ── Integrations strip (text only) ──────────────────────────────────────────

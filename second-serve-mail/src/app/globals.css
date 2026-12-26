@@ -190,9 +190,11 @@ html:has(.winback[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .winback-art.sent .winback-card-1 { transform: translate3d(-4px, 0, 0) rotate(-6deg); }
 .winback-art.sent .winback-card-2 { transform: rotate(-1deg); }
 .winback-art.sent .winback-card-3 { transform: translate3d(4px, 0, 0) rotate(5deg); }
-@media (max-height: 640px) and (max-width: 767px) { .winback-art { height: 118px; } .winback-card { top: 30px; } }
+/* Short phones: drop the art so the "No thanks" line, the only way out on screen, is in view */
+@media (max-height: 640px) and (max-width: 767px) { .winback-art { display: none; } }
 .winback-body { padding: 26px 22px calc(22px + env(safe-area-inset-bottom)); }
-.winback-close { position: absolute; right: 10px; top: 10px; z-index: 2; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: #F8F3EA; color: #12303A; }
+.winback-decline { display: block; width: 100%; min-height: 44px; margin-top: 8px; font-size: 15px; font-weight: 500; text-align: center; text-decoration: underline; text-underline-offset: 4px; }
+.winback-decline:hover { color: #7A2438; }
 @keyframes winback-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes winback-up { from { transform: translate3d(0, 100%, 0); } to { transform: none; } }
 @keyframes winback-down { from { transform: none; } to { transform: translate3d(0, 100%, 0); } }
