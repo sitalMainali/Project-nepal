@@ -71,11 +71,21 @@ export const testimonialSchema = z.object({
   }),
 });
 
+/** Pop-up sign-up. Email only; submitting under the consent line is the opt-in. */
+export const winBackSchema = z.object({
+  type: z.literal("win-back"),
+  email: base.email,
+  consent: base.consent,
+  company_website: base.company_website,
+  turnstileToken: base.turnstileToken,
+});
+
 export const leadSchema = z.discriminatedUnion("type", [
   auditSchema,
   healthCheckSchema,
   calculatorLeadSchema,
   testimonialSchema,
+  winBackSchema,
 ]);
 
 export type AuditInput = z.infer<typeof auditSchema>;

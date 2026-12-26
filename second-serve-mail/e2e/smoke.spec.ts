@@ -169,6 +169,44 @@ test.describe("site", () => {
     await expect(dialog).toBeHidden();
   });
 
+  test("win-back pop-up signs up from a link", async ({ page }) => {
+    await page.goto("/?winback=1");
+    const popup = page.getByTestId("winback-popup");
+    await expect(popup.getByRole("button", { name: "No thanks, I'll let them forget us" })).toBeVisible();
+    await popup.getByRole("button", { name: "Claim my 3 emails" }).click();
+    await expect(popup.getByText("Please enter a valid email address.")).toBeVisible();
+    await popup.getByRole("textbox", { name: "Email" }).fill("chef@example.com");
+    await popup.getByRole("button", { name: "Claim my 3 emails" }).click();
+    await expect(popup.getByRole("heading")).toHaveText("They're in your inbox.");
+    await popup.getByRole("button", { name: "Back to the site" }).click();
+    await expect(popup).toBeHidden();
+  });
+
+  test("win-back pop-up waits, then stays away once closed", async ({ page }) => {
+    await page.clock.install();
+    await page.goto("/");
+    await page.waitForLoadState("networkidle"); // the timer starts once the page is interactive
+    const popup = page.getByTestId("winback-popup");
+    await page.clock.runFor(30_000);
+    await expect(popup).toBeHidden();
+    await page.clock.runFor(16_000);
+    await expect(popup).toBeVisible();
+    await popup.getByRole("button", { name: /^No thanks/ }).click();
+    await page.clock.runFor(1_000);
+    await expect(popup).toBeHidden();
+    await page.reload();
+    await page.clock.runFor(60_000);
+    await expect(popup).toBeHidden();
+  });
+
+  test("win-back pop-up leaves people alone while they fill in a form", async ({ page }) => {
+    await page.clock.install();
+    await page.goto("/#contact");
+    await page.getByRole("form", { name: "Free audit request" }).getByLabel("Your name").focus();
+    await page.clock.runFor(60_000);
+    await expect(page.getByTestId("winback-popup")).toBeHidden();
+  });
+
   test("API rejects invalid and honeypot submissions", async ({ request }) => {
     const bad = await request.post("/api/leads", { data: { type: "audit", name: "", email: "nope" } });
     expect(bad.status()).toBe(422);

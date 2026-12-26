@@ -2,7 +2,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { breakdownText, sanitiseInputs } from "@/lib/calculator";
 import type { LeadInput } from "@/lib/schemas";
-import { emails, site } from "@/content";
+import { emails, site, winBackOffer } from "@/content";
 
 export type StoredLead = {
   id: string;
@@ -21,11 +21,13 @@ const LABELS: Record<LeadInput["type"], string> = {
   "health-check": "Guest-list health check",
   calculator: "Calculator breakdown",
   testimonial: "Testimonial submission",
+  "win-back": "Mailing list sign-up",
 };
 
 export function toStoredLead(input: LeadInput, meta: { ip?: string; userAgent?: string } = {}): StoredLead {
   // Strip spam-control fields before storing.
-  const { company_website: _hp, turnstileToken: _t, consent: _c, type, name, email, ...rest } = input as LeadInput & {
+  const { company_website: _hp, turnstileToken: _t, consent: _c, type, name = "", email, ...rest } = input as LeadInput & {
+    name?: string;
     company_website?: string;
     turnstileToken?: string;
   };
@@ -34,6 +36,8 @@ export function toStoredLead(input: LeadInput, meta: { ip?: string; userAgent?: 
     details.inputs = sanitiseInputs(input.inputs);
     details.breakdown = breakdownText(input.inputs);
   }
+  // Proof of marketing consent: the exact words they signed up under.
+  if (input.type === "win-back") details.consentWording = winBackOffer.consent;
   return {
     id: crypto.randomUUID(),
     receivedAt: new Date().toISOString(),
@@ -60,7 +64,8 @@ function textToHtml(text: string): string {
 }
 
 function formatDetails(lead: StoredLead): string {
-  const lines = [`Type: ${LABELS[lead.type]}`, `Name: ${lead.name}`, `Email: ${lead.email}`];
+  const lines = [`Type: ${LABELS[lead.type]}`, `Email: ${lead.email}`];
+  if (lead.name) lines.splice(1, 0, `Name: ${lead.name}`);
   if (lead.venue) lines.push(`Venue: ${lead.venue}`);
   for (const [k, v] of Object.entries(lead.details)) {
     if (k === "inputs" || k === "breakdown") continue;
@@ -75,13 +80,17 @@ function formatDetails(lead: StoredLead): string {
 export function buildOwnerEmail(lead: StoredLead) {
   const text = formatDetails(lead);
   return {
-    subject: `New lead: ${LABELS[lead.type]} from ${lead.name}${lead.venue ? ` (${lead.venue})` : ""}`,
+    subject: `New lead: ${LABELS[lead.type]} from ${lead.name || lead.email}${lead.venue ? ` (${lead.venue})` : ""}`,
     text,
     html: textToHtml(text),
   };
 }
 
 export function buildAutoReply(lead: StoredLead) {
+  if (lead.type === "win-back") {
+    const text = `${emails.winBackReply.body}\n\n${emails.signoff}\n\n${site.name}, ABN ${site.abn}, ${site.email}\nYou asked for this on our website and joined our email list. To unsubscribe, reply with "unsubscribe".`;
+    return { subject: emails.winBackReply.subject, text, html: textToHtml(text) };
+  }
   const firstName = lead.name.split(" ")[0];
   const bookingLine = /^https?:\/\//.test(site.bookingUrl) ? `\n\nBook a time: ${site.bookingUrl}` : "";
   const footer =
@@ -116,7 +125,7 @@ export function buildAutoReply(lead: StoredLead) {
  */
 const DEFAULT_FROM = `${site.name} <hello@secondservemails.com>`;
 
-async function sendViaResend(msg: { to: string; subject: string; text: string; html: string; replyTo?: string }) {
+async function sendViaResend(msg: { to: string; subject: string; text: string; html: string; replyTo?: string; headers?: Record<string, string> }) {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM || DEFAULT_FROM;
   if (!key) {
@@ -133,10 +142,34 @@ async function sendViaResend(msg: { to: string; subject: string; text: string; h
       text: msg.text,
       html: msg.html,
       ...(msg.replyTo ? { reply_to: msg.replyTo } : {}),
+      ...(msg.headers ? { headers: msg.headers } : {}),
     }),
   });
   if (!res.ok) throw new Error(`Resend error ${res.status}: ${await res.text()}`);
   return true;
+}
+
+/**
+ * Add a pop-up sign-up to Contacts in Resend, where the owner can see the list
+ * and email it with Broadcasts. Needs an API key with full access: a
+ * "sending access" key can't touch contacts. `unsubscribed` is left out on
+ * purpose, so signing up again never overrides an earlier unsubscribe.
+ */
+async function addToMailingList(email: string): Promise<boolean> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return false;
+  try {
+    const res = await fetch("https://api.resend.com/contacts", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    if (!res.ok) throw new Error(`Resend error ${res.status}: ${await res.text()}`);
+    return true;
+  } catch (err) {
+    console.error("[leads] adding to mailing list failed", err);
+    return false;
+  }
 }
 
 /**
@@ -172,6 +205,13 @@ async function storeLead(lead: StoredLead): Promise<boolean> {
 
 export async function processLead(input: LeadInput, meta: { ip?: string; userAgent?: string }) {
   const lead = toStoredLead(input, meta);
+  const isSignup = lead.type === "win-back";
+  const listed = isSignup && (await addToMailingList(lead.email));
+  if (isSignup) {
+    lead.details.mailingList = listed
+      ? "Added to Contacts in Resend"
+      : "NOT added. Add this address to Contacts in Resend yourself, and check that the API key has full access";
+  }
   const owner = process.env.LEAD_NOTIFY_EMAIL || site.email;
 
   // Storage and owner notification are the critical path: if neither one
@@ -184,16 +224,22 @@ export async function processLead(input: LeadInput, meta: { ip?: string; userAge
   const [stored, notified] = results;
   if (stored.status === "rejected") console.error("[leads] storage failed", stored.reason);
   if (notified.status === "rejected") console.error("[leads] owner email failed", notified.reason);
-  const reached = results.some((r) => r.status === "fulfilled" && r.value);
+  const reached = listed || results.some((r) => r.status === "fulfilled" && r.value);
   if (!reached) {
     throw new Error("Lead could not be stored or delivered");
   }
 
-  // Auto-reply is best effort.
+  // Auto-reply is best effort, except for sign-ups, where it is what they asked for.
   try {
-    await sendViaResend({ to: lead.email, replyTo: site.email, ...buildAutoReply(lead) });
+    await sendViaResend({
+      to: lead.email,
+      replyTo: site.email,
+      ...buildAutoReply(lead),
+      ...(isSignup ? { headers: { "List-Unsubscribe": `<mailto:${site.email}?subject=unsubscribe>` } } : {}),
+    });
   } catch (err) {
     console.error("[leads] auto-reply failed", err);
+    if (isSignup) throw err;
   }
   return lead;
 }

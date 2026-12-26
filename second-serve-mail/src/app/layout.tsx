@@ -9,6 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { HealthCheckPrompt } from "@/components/layout/HealthCheckPrompt";
+import { WinBackPopup } from "@/components/layout/WinBackPopup";
 import { MotionObserver } from "@/components/MotionObserver";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import "./globals.css";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CookieBanner />
         <Suspense fallback={null}>
           <HealthCheckPrompt />
+          <WinBackPopup />
         </Suspense>
         <MotionObserver />
         <SmoothScroll />

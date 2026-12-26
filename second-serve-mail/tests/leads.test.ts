@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { leadSchema } from "@/lib/schemas";
 import { buildAutoReply, buildOwnerEmail, escapeHtml, processLead, toStoredLead } from "@/lib/server/leads";
 import { _resetRateLimit, rateLimit } from "@/lib/server/rate-limit";
-import { site } from "@/content";
+import { site, winBackOffer } from "@/content";
 import { DEFAULT_INPUTS } from "@/lib/calculator";
 
 const base = { name: "Alex Smith", email: "alex@example.com", consent: true as const };
@@ -117,6 +117,57 @@ describe("lead delivery on Vercel", () => {
   it("succeeds on the Sheet alone", async () => {
     vi.stubEnv("SHEETS_WEBHOOK_URL", "https://sheet.example/exec");
     await expect(processLead(input, {})).resolves.toMatchObject({ venue: "X Bar" });
+  });
+});
+
+describe("pop-up sign-up", () => {
+  const input = leadSchema.parse({ type: "win-back", email: "chef@example.com", consent: true });
+  const calls = () => fetchMock.mock.calls.map(([url, init]) => ({ path: new URL(url).pathname, body: JSON.parse(init.body) }));
+  const fetchMock = vi.fn();
+
+  beforeEach(() => {
+    vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("RESEND_API_KEY", "re_test");
+    for (const k of ["EMAIL_FROM", "LEAD_NOTIFY_EMAIL", "SHEETS_WEBHOOK_URL"]) vi.stubEnv(k, "");
+    fetchMock.mockReset().mockImplementation(async () => new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    for (const m of ["info", "warn", "error"] as const) vi.spyOn(console, m).mockImplementation(() => {});
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("saves the contact, tells the owner and sends the three emails with an unsubscribe", async () => {
+    await processLead(input, {});
+    const [contact, owner, reply] = calls();
+    // No `unsubscribed` field, so signing up again can't undo an unsubscribe.
+    expect(contact).toEqual({ path: "/contacts", body: { email: "chef@example.com" } });
+    expect(owner.body.to).toEqual([site.email]);
+    expect(owner.body.text).toContain("Added to Contacts in Resend");
+    expect(owner.body.text).toContain(winBackOffer.consent);
+    expect(reply.body.to).toEqual(["chef@example.com"]);
+    for (const t of ["EMAIL 1", "EMAIL 2", "EMAIL 3", "unsubscribe", site.abn]) expect(reply.body.text).toContain(t);
+    expect(reply.body.headers["List-Unsubscribe"]).toContain(site.email);
+  });
+
+  it("still works when the key can't add contacts, and warns the owner", async () => {
+    fetchMock.mockImplementation(async (url: string) => new Response("{}", { status: url.endsWith("/contacts") ? 401 : 200 }));
+    await processLead(input, {});
+    expect(calls()[1].body.text).toContain("NOT added");
+    expect(calls()).toHaveLength(3);
+  });
+
+  it("shows an error if the three emails can't be sent", async () => {
+    fetchMock.mockImplementation(async (url: string) => new Response("{}", { status: url.endsWith("/contacts") ? 200 : 500 }));
+    await expect(processLead(input, {})).rejects.toThrow();
+  });
+
+  it("needs consent, and leaves every other form off the list", async () => {
+    expect(leadSchema.safeParse({ type: "win-back", email: "chef@example.com" }).success).toBe(false);
+    await processLead(leadSchema.parse({ ...base, type: "audit", venue: "X Bar" }), {});
+    expect(calls().some((c) => c.path === "/contacts")).toBe(false);
   });
 });
 
