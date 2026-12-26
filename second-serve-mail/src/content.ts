@@ -616,6 +616,22 @@ export const healthCheck = {
   ],
 };
 
+// ── Win-back pop-up (visitor sign-up) ───────────────────────────────────────
+/**
+ * Offers three ready-to-use emails in return for joining our own mailing list.
+ * `consent` is the marketing consent people agree to by signing up. It is saved
+ * with each sign-up, so keep it accurate and next to the button (Spam Act 2003).
+ */
+export const winBackOffer = {
+  heading: "Steal our *win-back.*",
+  body: "Three emails for guests who've gone quiet. Add your venue's name and send.",
+  cards: ["We've kept your table warm", "Dessert's on us", "Should we stop writing?"],
+  button: "Send me all three",
+  consent: "You'll also join our email list for restaurant tips and the odd offer from Second Serve Emails. Unsubscribe any time.",
+  successHeading: "They're in *your inbox.*",
+  successBody: "Can't see them? Check your spam or promotions folder.",
+};
+
 // ── Integrations strip (text only) ──────────────────────────────────────────
 export const integrations = {
   heading: "Tools we work with",
@@ -647,6 +663,70 @@ export const emails = {
   calculatorReply: {
     subject: "Your Second Serve revenue estimate",
     intro: "Here's the breakdown you asked for, based on the numbers you entered.",
+  },
+  /** Delivers the pop-up offer. [Brackets] are for the venue to fill in. */
+  winBackReply: {
+    subject: "Your three win-back emails",
+    body: `Hi,
+
+Here are the three emails. Change anything in [brackets], and read each one out loud before you send it. If you wouldn't say it at the table, reword it.
+
+Send them only to guests who agreed to hear from you, and take a guest out of the sequence as soon as they book.
+
+
+EMAIL 1: THE NUDGE
+Send when a guest has been away for about twice their usual gap
+
+Subject: We've kept your table warm
+
+Hi [first name],
+
+It's been a while since we saw you at [venue].
+
+Since your last visit we've put [new dish] on the menu. [One line on what makes it good, in the chef's words.]
+
+If you've been meaning to come back, this is a good week for it: [booking link]
+
+[Your name], [venue]
+
+
+EMAIL 2: THE REASON
+Send 10 days later, if they haven't booked
+
+Subject: Dessert's on us, [first name]
+
+Hi [first name],
+
+Come in for dinner before [date] and dessert is on us. Order any main, pick any dessert, and mention this email when you sit down.
+
+[Quiet night, such as Tuesday] is the best night for a table by [the window, the bar, the kitchen].
+
+Book here: [booking link]
+
+[Your name], [venue]
+
+
+EMAIL 3: THE GOODBYE
+Send two weeks later, if they still haven't booked
+
+Subject: Should we stop writing?
+
+Hi [first name],
+
+We haven't seen you in a while, and we don't want to crowd your inbox.
+
+If you'd still like to hear from us, click here and we'll keep you on the list: [stay link]
+
+If not, there's nothing to do. This is the last one we'll send.
+
+Thanks for eating with us.
+
+[Your name], [venue]
+
+
+Every one of these needs your venue's name, contact details and a working unsubscribe link at the bottom. Your email tool can add those for you.
+
+If you get stuck, reply to this email.`,
   },
   testimonialReply: {
     subject: "Thank you for your testimonial",
@@ -696,7 +776,7 @@ export const resources = [
 
 // ── Legal pages ─────────────────────────────────────────────────────────────
 export const legal = {
-  lastUpdated: "24 December 2026",
+  lastUpdated: "26 December 2026",
   businessName: "Second Serve Emails",
   /** How long enquiry data is kept if someone doesn't become a client. */
   retentionPeriod: "24 months",

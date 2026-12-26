@@ -74,6 +74,8 @@ Every form (audit, health check, calculator breakdown, testimonial) posts to `PO
 6. **Emails you** (`LEAD_NOTIFY_EMAIL`, default `site.email`) via Resend, with reply-to set to the visitor.
 7. **Auto-replies** to the visitor. Calculator requests get the full breakdown, recomputed on the server from the submitted inputs.
 
+**Pop-up sign-ups** (`type: "win-back"`, copy in `winBackOffer` and `emails.winBackReply`) are also added to **Contacts in Resend**, where you can email them with Broadcasts. This needs a Resend API key with full access. If it fails, your notification email says so. To see the pop-up at any time, open the site with `?winback=1`.
+
 If the lead is neither stored nor emailed to you, including because neither is set up, the visitor sees an error and can try again.
 
 Testimonials are **never auto-published**. They arrive in your Sheet and inbox. Once you've confirmed the wording, add them to `testimonials` in `content.ts` yourself.

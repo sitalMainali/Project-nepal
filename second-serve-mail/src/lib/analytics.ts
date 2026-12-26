@@ -10,6 +10,8 @@ export type AnalyticsEvent =
   | "audit_form_submitted"
   | "health_check_submitted"
   | "testimonial_submitted"
+  | "popup_shown"
+  | "popup_submitted"
   | "booking_click"
   | "cta_click";
 

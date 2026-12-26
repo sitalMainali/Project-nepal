@@ -22,7 +22,7 @@ export default function PrivacyPage() {
 
         <h2>What we collect</h2>
         <ul>
-          <li><strong>Forms on this website:</strong> your name, email address, venue name, and anything else you choose to give us (phone number, number of venues, list size, tools you use, messages and testimonials).</li>
+          <li><strong>Forms on this website:</strong> your name, email address, venue name, and anything else you choose to give us (phone number, number of venues, list size, tools you use, messages and testimonials). Our win-back email offer asks only for your email address.</li>
           <li><strong>Calculator:</strong> the numbers you enter stay in your browser. We only receive them if you ask us to email you the breakdown.</li>
           <li><strong>Technical information:</strong> your IP address and browser type when you submit a form, used for spam protection and rate limiting.</li>
           <li><strong>Analytics:</strong> aggregated, anonymous information about which pages are visited, collected without cookies. See <a href="#cookies">Cookies and analytics</a>.</li>
@@ -36,12 +36,15 @@ export default function PrivacyPage() {
           <li>To protect our forms from spam and abuse.</li>
           <li>To understand, in aggregate, how the website is used so we can improve it.</li>
         </ul>
-        <p>Submitting a form does <strong>not</strong> add you to any marketing list. We will only send you marketing if you separately opt in.</p>
+        <p>
+          Asking for our free win-back emails adds you to our own email list, as the sign-up form says. We keep a record of when you signed up and the wording
+          you agreed to, and you can unsubscribe at any time. No other form on this website adds you to a marketing list.
+        </p>
 
         <h2>Who we share it with</h2>
         <p>We don&apos;t sell personal information. We use trusted service providers to run the website and our business, who may store data outside Australia:</p>
         <ul>
-          <li>Website hosting (Vercel) and form email delivery (Resend)</li>
+          <li>Website hosting (Vercel), and form email delivery and our email list (Resend)</li>
           <li>Lead storage (Google Workspace / Google Sheets)</li>
           <li>Spam protection (Cloudflare Turnstile)</li>
           <li>Appointment booking (<T>{legal.bookingProvider}</T>)</li>
@@ -66,7 +69,8 @@ export default function PrivacyPage() {
           We use Vercel Web Analytics to count page visits in aggregate. It sets no cookies and doesn&apos;t identify you. If we add another analytics tool,
           it loads only if you choose &ldquo;Accept analytics&rdquo; in the banner, to measure clicks such as calculator use and form submissions. If you choose
           &ldquo;No thanks&rdquo;, it isn&apos;t loaded. You can change your choice
-          at any time using &ldquo;Cookie settings&rdquo; in the footer. We remember your choice in your browser&apos;s local storage.
+          at any time using &ldquo;Cookie settings&rdquo; in the footer. We remember your choice in your browser&apos;s local storage, along with
+          whether you&apos;ve closed or used our email sign-up, so it doesn&apos;t keep asking.
         </p>
 
         <h2>Complaints</h2>
