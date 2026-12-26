@@ -172,7 +172,7 @@ test.describe("site", () => {
   test("win-back pop-up signs up from a link", async ({ page }) => {
     await page.goto("/?winback=1");
     const popup = page.getByTestId("winback-popup");
-    await expect(popup.getByRole("button", { name: "No thanks, my Tuesdays are already full" })).toBeVisible();
+    await expect(popup.getByRole("button", { name: "No thanks, I'll let them forget us" })).toBeVisible();
     await popup.getByRole("button", { name: "Claim my 3 emails" }).click();
     await expect(popup.getByText("Please enter a valid email address.")).toBeVisible();
     await popup.getByRole("textbox", { name: "Email" }).fill("chef@example.com");

@@ -624,7 +624,7 @@ export const healthCheck = {
  */
 export const winBackOffer = {
   /** There is no X, so this line is how people close the pop-up. Keep it easy to see. */
-  decline: "No thanks, my Tuesdays are already full",
+  decline: "No thanks, I'll let them forget us",
   heading: "Steal our *win-back.*",
   body: "Three emails for guests who've gone quiet. Add your venue's name and send.",
   cards: ["We've kept your table warm", "Dessert's on us", "Should we stop writing?"],
