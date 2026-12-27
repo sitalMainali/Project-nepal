@@ -151,27 +151,44 @@ async function sendViaResend(msg: { to: string; subject: string; text: string; h
   return true;
 }
 
+/** Starts the follow-up series, an Automation in Resend triggered by this event. */
+export const SIGNUP_EVENT = "popup.signup";
+
+async function resend(method: "GET" | "POST", path: string, body?: unknown): Promise<Response> {
+  return fetch(`https://api.resend.com${path}`, {
+    method,
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  });
+}
+
 /**
  * Add a pop-up sign-up to Contacts in Resend, where the owner can see the list
- * and email it with Broadcasts. Needs an API key with full access: a
- * "sending access" key can't touch contacts. `unsubscribed` is left out on
- * purpose, so signing up again never overrides an earlier unsubscribe.
+ * and email it with Broadcasts, and start the follow-up series for people who
+ * are new to the list. Needs an API key with full access: a "sending access"
+ * key can't touch contacts. `unsubscribed` is left out on purpose, so signing
+ * up again never overrides an earlier unsubscribe.
  */
 async function addToMailingList(email: string): Promise<boolean> {
-  const key = process.env.RESEND_API_KEY;
-  if (!key) return false;
+  if (!process.env.RESEND_API_KEY) return false;
+  let isNew = false;
   try {
-    const res = await fetch("https://api.resend.com/contacts", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
-    });
+    isNew = (await resend("GET", `/contacts/${encodeURIComponent(email)}`)).status === 404;
+    const res = await resend("POST", "/contacts", { email });
     if (!res.ok) throw new Error(`Resend error ${res.status}: ${await res.text()}`);
-    return true;
   } catch (err) {
     console.error("[leads] adding to mailing list failed", err);
     return false;
   }
+  if (isNew) {
+    try {
+      const res = await resend("POST", "/events/send", { event: SIGNUP_EVENT, email });
+      if (!res.ok) throw new Error(`Resend error ${res.status}: ${await res.text()}`);
+    } catch (err) {
+      console.error("[leads] starting the follow-up series failed", err);
+    }
+  }
+  return true;
 }
 
 /**
