@@ -19,7 +19,7 @@ const KEY = "ss-winback";
 const QUIET_MS = 30 * 24 * 60 * 60 * 1000;
 const SKIP_PATHS = ["/book", "/thank-you", "/privacy", "/terms", "/spam-act-compliance"];
 
-const MIN_TIME_MS = 12_000;
+const MIN_TIME_MS = 6_000;
 const MIN_SCROLL = 0.4;
 const SCROLL_PAUSE_MS = 700;
 const FALLBACK_MS = 45_000;
