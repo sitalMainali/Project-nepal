@@ -122,14 +122,19 @@ describe("lead delivery on Vercel", () => {
 
 describe("pop-up sign-up", () => {
   const input = leadSchema.parse({ type: "win-back", email: "chef@example.com", consent: true });
-  const calls = () => fetchMock.mock.calls.map(([url, init]) => ({ path: new URL(url).pathname, body: JSON.parse(init.body) }));
+  const calls = () => fetchMock.mock.calls.map(([url, init]) => ({ path: `${init.method} ${new URL(url).pathname}`, body: init.body && JSON.parse(init.body) }));
+  /** Resend, where `known` says whether the visitor is already a contact. */
+  const resend = (known: boolean, status: Record<string, number> = {}) => async (url: string, init: RequestInit) => {
+    const path = new URL(url).pathname;
+    return new Response("{}", { status: status[path] ?? (init.method === "GET" && !known ? 404 : 200) });
+  };
   const fetchMock = vi.fn();
 
   beforeEach(() => {
     vi.stubEnv("VERCEL", "1");
     vi.stubEnv("RESEND_API_KEY", "re_test");
     for (const k of ["EMAIL_FROM", "LEAD_NOTIFY_EMAIL", "SHEETS_WEBHOOK_URL"]) vi.stubEnv(k, "");
-    fetchMock.mockReset().mockImplementation(async () => new Response("{}", { status: 200 }));
+    fetchMock.mockReset().mockImplementation(resend(false));
     vi.stubGlobal("fetch", fetchMock);
     for (const m of ["info", "warn", "error"] as const) vi.spyOn(console, m).mockImplementation(() => {});
   });
@@ -141,9 +146,10 @@ describe("pop-up sign-up", () => {
 
   it("saves the contact, tells the owner and sends the three emails with an unsubscribe", async () => {
     await processLead(input, {});
-    const [contact, owner, reply] = calls();
+    const [, contact, event, owner, reply] = calls();
     // No `unsubscribed` field, so signing up again can't undo an unsubscribe.
-    expect(contact).toEqual({ path: "/contacts", body: { email: "chef@example.com" } });
+    expect(contact).toEqual({ path: "POST /contacts", body: { email: "chef@example.com" } });
+    expect(event).toEqual({ path: "POST /events/send", body: { event: "popup.signup", email: "chef@example.com" } });
     expect(owner.body.to).toEqual([site.email]);
     expect(owner.body.text).toContain("Added to Contacts in Resend");
     expect(owner.body.text).toContain(winBackOffer.consent);
@@ -153,21 +159,34 @@ describe("pop-up sign-up", () => {
   });
 
   it("still works when the key can't add contacts, and warns the owner", async () => {
-    fetchMock.mockImplementation(async (url: string) => new Response("{}", { status: url.endsWith("/contacts") ? 401 : 200 }));
+    fetchMock.mockImplementation(resend(false, { "/contacts": 401, "/contacts/chef%40example.com": 401 }));
     await processLead(input, {});
-    expect(calls()[1].body.text).toContain("NOT added");
-    expect(calls()).toHaveLength(3);
+    const sent = calls().filter((c) => c.path === "POST /emails");
+    expect(sent).toHaveLength(2);
+    expect(sent[0].body.text).toContain("NOT added");
+  });
+
+  it("doesn't restart the follow-up series for someone already on the list", async () => {
+    fetchMock.mockImplementation(resend(true));
+    await processLead(input, {});
+    expect(calls().map((c) => c.path)).not.toContain("POST /events/send");
+  });
+
+  it("still sends the three emails if the follow-up series can't start", async () => {
+    fetchMock.mockImplementation(resend(false, { "/events/send": 500 }));
+    await processLead(input, {});
+    expect(calls().filter((c) => c.path === "POST /emails")).toHaveLength(2);
   });
 
   it("shows an error if the three emails can't be sent", async () => {
-    fetchMock.mockImplementation(async (url: string) => new Response("{}", { status: url.endsWith("/contacts") ? 200 : 500 }));
+    fetchMock.mockImplementation(resend(false, { "/emails": 500 }));
     await expect(processLead(input, {})).rejects.toThrow();
   });
 
   it("needs consent, and leaves every other form off the list", async () => {
     expect(leadSchema.safeParse({ type: "win-back", email: "chef@example.com" }).success).toBe(false);
     await processLead(leadSchema.parse({ ...base, type: "audit", venue: "X Bar" }), {});
-    expect(calls().some((c) => c.path === "/contacts")).toBe(false);
+    expect(calls().some((c) => c.path.includes("/contacts"))).toBe(false);
   });
 });
 
