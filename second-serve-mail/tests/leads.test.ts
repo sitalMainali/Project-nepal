@@ -148,7 +148,7 @@ describe("pop-up sign-up", () => {
     expect(owner.body.text).toContain("Added to Contacts in Resend");
     expect(owner.body.text).toContain(winBackOffer.consent);
     expect(reply.body.to).toEqual(["chef@example.com"]);
-    for (const t of ["EMAIL 1", "EMAIL 2", "EMAIL 3", "unsubscribe", site.abn]) expect(reply.body.text).toContain(t);
+    for (const t of ["EMAIL 1", "EMAIL 2", "EMAIL 3", "P.S.", site.bookingUrl, "unsubscribe", site.abn]) expect(reply.body.text).toContain(t);
     expect(reply.body.headers["List-Unsubscribe"]).toContain(site.email);
   });
 

@@ -88,7 +88,9 @@ export function buildOwnerEmail(lead: StoredLead) {
 
 export function buildAutoReply(lead: StoredLead) {
   if (lead.type === "win-back") {
-    const text = `${emails.winBackReply.body}\n\n${emails.signoff}\n\n${site.name}, ABN ${site.abn}, ${site.email}\nYou asked for this on our website and joined our email list. To unsubscribe, reply with "unsubscribe".`;
+    const { body, ps } = emails.winBackReply;
+    const bookAt = /^https?:\/\//.test(site.bookingUrl) ? site.bookingUrl : `${site.url}/book`;
+    const text = `${body}\n\n${emails.signoff}\n\n${ps}\n\nPick a time: ${bookAt}\n\n\n${site.name}, ABN ${site.abn}, ${site.email}\nYou asked for this on our website and joined our email list. To unsubscribe, reply with "unsubscribe".`;
     return { subject: emails.winBackReply.subject, text, html: textToHtml(text) };
   }
   const firstName = lead.name.split(" ")[0];

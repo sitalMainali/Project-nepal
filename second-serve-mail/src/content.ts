@@ -730,6 +730,14 @@ Thanks for eating with us.
 Every one of these needs your venue's name, contact details and a working unsubscribe link at the bottom. Your email tool can add those for you.
 
 If you get stuck, reply to this email.`,
+    /** Goes under the sign-off, with the booking link after it. */
+    ps: `P.S. Not sure which guests to send these to? Book a free guest-list audit. It's a 20-minute call, and we'll go through:
+
+- who's on your list, and who's gone quiet
+- what your booking system and email tool can already do
+- what you send now, and the first thing worth fixing
+
+You'll get an honest view of what's worth doing, even if you never hire us.`,
   },
   testimonialReply: {
     subject: "Thank you for your testimonial",
