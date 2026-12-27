@@ -19,10 +19,8 @@ const KEY = "ss-winback";
 const QUIET_MS = 30 * 24 * 60 * 60 * 1000;
 const SKIP_PATHS = ["/book", "/thank-you", "/privacy", "/terms", "/spam-act-compliance"];
 
-const MIN_TIME_MS = 6_000;
-const MIN_SCROLL = 0.4;
-const SCROLL_PAUSE_MS = 700;
-const FALLBACK_MS = 45_000;
+const OPEN_AFTER_MS = 6_000;
+const RETRY_MS = 10_000;
 const EXIT_MS = 220;
 
 function remember(value: string) {
@@ -87,9 +85,9 @@ function OfferForm({ onSuccess }: { onSuccess: () => void }) {
 
 /**
  * Pop-up that swaps three win-back emails for a place on our mailing list.
- * Opens once someone has read for a while and paused, or as a desktop visitor
- * heads for the tab bar. Closing it keeps it away for 30 days, and signing up
- * keeps it away for good. A ?winback=1 link always opens it.
+ * Opens 6 seconds after someone arrives, or later if they're filling in a form
+ * or on a page it stays off. Closing it keeps it away for 30 days, and signing
+ * up keeps it away for good. A ?winback=1 link always opens it.
  */
 export function WinBackPopup() {
   const ref = useRef<HTMLDialogElement>(null);
@@ -132,42 +130,18 @@ export function WinBackPopup() {
     }
     if (recentlySeen()) return;
 
-    const start = performance.now();
-    let pause = 0;
-    let fallback = 0;
-
-    const stop = () => {
-      clearTimeout(pause);
-      clearTimeout(fallback);
-      window.removeEventListener("scroll", onScroll);
-      document.documentElement.removeEventListener("mouseleave", onLeave);
-    };
+    let timer = 0;
     const tryOpen = () => {
-      if (recentlySeen()) return stop();
-      if (SKIP_PATHS.includes(pathRef.current) || busy() || document.hidden) return;
-      stop();
+      if (recentlySeen()) return;
+      if (SKIP_PATHS.includes(pathRef.current) || busy() || document.hidden) {
+        timer = window.setTimeout(tryOpen, RETRY_MS);
+        return;
+      }
       open();
     };
-    const early = () => performance.now() - start < MIN_TIME_MS;
-    const onScroll = () => {
-      clearTimeout(pause);
-      pause = window.setTimeout(() => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        if (!early() && max > 0 && window.scrollY / max >= MIN_SCROLL) tryOpen();
-      }, SCROLL_PAUSE_MS);
-    };
-    const onLeave = (e: MouseEvent) => {
-      if (e.clientY <= 0 && !early()) tryOpen();
-    };
-    const onFallback = () => {
-      fallback = window.setTimeout(onFallback, 10_000); // try again later if they're busy
-      tryOpen();
-    };
 
-    fallback = window.setTimeout(onFallback, FALLBACK_MS);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    document.documentElement.addEventListener("mouseleave", onLeave);
-    return stop;
+    timer = window.setTimeout(tryOpen, OPEN_AFTER_MS);
+    return () => clearTimeout(timer);
   }, [forced, open]);
 
   // Following a link inside the pop-up closes it.
