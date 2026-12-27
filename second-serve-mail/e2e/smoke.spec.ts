@@ -187,9 +187,9 @@ test.describe("site", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle"); // the timer starts once the page is interactive
     const popup = page.getByTestId("winback-popup");
-    await page.clock.runFor(30_000);
+    await page.clock.runFor(3_000);
     await expect(popup).toBeHidden();
-    await page.clock.runFor(16_000);
+    await page.clock.runFor(4_000);
     await expect(popup).toBeVisible();
     await popup.getByRole("button", { name: /^No thanks/ }).click();
     await page.clock.runFor(1_000);
