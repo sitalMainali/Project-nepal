@@ -47,7 +47,7 @@ export const site = {
   founderName: "[FOUNDER NAME]",
   /** Leave href empty ("") to hide a social link. */
   social: [
-    { label: "Instagram", href: "" /* [INSTAGRAM URL] */ },
+    { label: "Instagram", href: "https://www.instagram.com/secondservemails" },
     { label: "LinkedIn", href: "" /* [LINKEDIN URL] */ },
     { label: "Facebook", href: "" /* [FACEBOOK URL] */ },
   ],
