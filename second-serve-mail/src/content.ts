@@ -672,6 +672,7 @@ export const emails = {
   /** Delivers the pop-up offer. [Brackets] are for the venue to fill in. */
   winBackReply: {
     subject: "Your three win-back emails",
+    signoff: "Sital Mainali\nSecond Serve Emails",
     body: `Hi,
 
 Here are the three emails. Change anything in [brackets], and read each one out loud before you send it. If you wouldn't say it at the table, reword it.
