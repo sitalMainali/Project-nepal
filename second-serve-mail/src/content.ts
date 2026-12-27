@@ -652,6 +652,8 @@ export const contact = {
 
 // ── Email copy (auto-replies) ───────────────────────────────────────────────
 export const emails = {
+  /** Shown as the sender in the inbox. The follow-up series in Resend sets its own copy of this. */
+  senderName: "Sital | Second Serve Emails",
   signoff: "Cheers,\nSecond Serve Emails\nBrisbane",
   auditReply: {
     subject: "Thanks, we've got your audit request",

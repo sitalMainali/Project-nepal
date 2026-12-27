@@ -125,7 +125,7 @@ export function buildAutoReply(lead: StoredLead) {
  * mailbox), so every email sets a reply-to. If the domain ever loses its
  * verification, all form emails fail and visitors see an error.
  */
-const DEFAULT_FROM = `${site.name} <hello@secondservemails.com>`;
+const DEFAULT_FROM = `${emails.senderName} <hello@secondservemails.com>`;
 
 async function sendViaResend(msg: { to: string; subject: string; text: string; html: string; replyTo?: string; headers?: Record<string, string> }) {
   const key = process.env.RESEND_API_KEY;
