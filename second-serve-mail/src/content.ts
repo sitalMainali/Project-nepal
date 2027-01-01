@@ -191,6 +191,8 @@ export const services = {
       body: "A one-page, plain-English summary each month: what we sent, who opened and clicked, bookings we can trace, and what we'll try next.",
     },
   ],
+  /** Line under the list, linking to the service page. */
+  more: { before: "Here's what ", link: "restaurant email marketing in Brisbane", after: " includes, and what it costs." },
 };
 
 // ── How it works ────────────────────────────────────────────────────────────

@@ -1,4 +1,5 @@
-import { benefits, howItWorks, improvement, integrations, problems, services } from "@/content";
+import Link from "next/link";
+import { benefits, howItWorks, improvement, integrations, problems, servicePage, services } from "@/content";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { T } from "@/components/ui/T";
 
@@ -37,17 +38,26 @@ export function Services() {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading id="services-title" title={services.heading} intro={services.intro} />
         </div>
-        <ol className="fires">
-          {services.items.map((s) => (
-            <li key={s.title} className="fire-row" data-fade>
-              <p className="fire-when">{s.fires}</p>
-              <div>
-                <h3 className="font-serif text-[1.75rem] leading-tight text-ink">{s.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{s.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div>
+          <ol className="fires">
+            {services.items.map((s) => (
+              <li key={s.title} className="fire-row" data-fade>
+                <p className="fire-when">{s.fires}</p>
+                <div>
+                  <h3 className="font-serif text-[1.75rem] leading-tight text-ink">{s.title}</h3>
+                  <p className="mt-2 leading-relaxed text-muted">{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-8 leading-relaxed text-muted">
+            {services.more.before}
+            <Link href={servicePage.path} className="font-semibold text-accent-dark underline underline-offset-2">
+              {services.more.link}
+            </Link>
+            {services.more.after}
+          </p>
+        </div>
       </div>
     </Section>
   );
